@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Source VIP WDU203c - Chí Vỹ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --primary: #3b82f6; 
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --accent: #10b981; 
+            --surface: rgba(255, 255, 255, 0.03);
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius: 16px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: manipulation; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; overflow-x: hidden; position: relative; }
+
+        .ambient-bg { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 40%), radial-gradient(circle at 85% 100%, rgba(14, 165, 233, 0.15) 0%, transparent 40%); filter: blur(40px); }
+
+        /* GIAO DIỆN CHÍNH */
+        #mainHomeView { display: flex; flex-direction: column; min-height: 100vh; }
+        .top-bar { padding: 20px; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; width: 100%;}
+        .top-actions { display: flex; gap: 15px; }
+        
+        .btn-glass { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border); color: var(--text-main); padding: 10px 20px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); cursor: pointer; }
+        .btn-glass:hover { background: var(--surface-hover); border-color: var(--primary); box-shadow: 0 4px 20px var(--primary-glow); }
+        .btn-music.playing { background: rgba(16, 185, 129, 0.15); color: var(--accent); border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+        .btn-quiz.active { background: rgba(59, 130, 246, 0.2); color: var(--primary); border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow); }
+        .btn-exam { background: linear-gradient(135deg, #ef4444, #b91c1c); border: none; color: white; }
+        .btn-exam:hover { background: #dc2626; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4); transform: translateY(-2px); }
+
+        .header-section { text-align: center; padding: 20px 20px 40px; }
+        .super-title { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; text-transform: uppercase; letter-spacing: -1px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.2)); }
+        .vip-badge { display: inline-block; background: linear-gradient(45deg, #3b82f6, #0ea5e9); color: #fff; padding: 4px 12px; border-radius: 20px; font-weight: 900; font-size: 0.9rem; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+
+        .progress-wrapper { max-width: 400px; margin: 20px auto 30px; text-align: left; }
+        .progress-text { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .progress-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .search-container { max-width: 400px; margin: 0 auto; position: relative; }
+        .search-container i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-input { width: 100%; padding: 16px 16px 16px 45px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; color: white; font-size: 1rem; transition: var(--transition); outline: none; }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+
+        .gallery-container { max-width: 1400px; margin: 0 auto; padding: 0 20px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; width: 100%; }
+        .img-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; backdrop-filter: blur(10px); }
+        .img-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+        .img-wrapper { width: 100%; height: 200px; background: rgba(255,255,255,0.02); overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; }
+        .img-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: 0.5s ease; }
+        .img-card img.loaded { opacity: 1; }
+        .img-card:hover img { opacity: 1; transform: scale(1.05); }
+
+        .img-info { padding: 16px; background: rgba(0, 0, 0, 0.4); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); }
+        .img-title { font-weight: 700; font-size: 1.1rem; color: var(--text-main); }
+        .img-badge { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; }
+        .img-card.learned { border-color: var(--accent); background: rgba(16, 185, 129, 0.05); }
+        .img-card.learned .img-badge { background: var(--accent); color: white; }
+
+        /* MODAL XEM ẢNH */
+        .modal { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(15px); display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s ease; }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { position: relative; width: 100%; max-width: 1200px; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .modal-img { max-width: 90%; max-height: calc(100vh - 160px); object-fit: contain; border-radius: 8px; transition: 0.3s; }
+        body.quiz-mode-active .modal-img { clip-path: inset(0 0 15% 0); }
+        body.quiz-mode-active .modal-img.reveal-answer { clip-path: inset(0 0 0 0); }
+
+        .modal-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: white; width: 56px; height: 56px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; z-index: 10; }
+        .btn-prev { left: 20px; } .btn-next { right: 20px; }
+        .btn-close { position: absolute; top: 20px; right: 20px; background: rgba(244, 63, 94, 0.2); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.3); width: 48px; height: 48px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; z-index: 100; }
+        
+        .modal-footer { position: absolute; bottom: 25px; background: rgba(20,20,25,0.85); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); padding: 10px 25px; border-radius: 100px; display: flex; align-items: center; gap: 15px; z-index: 60; }
+        .modal-counter { color: var(--text-muted); font-weight: 600; margin-right: 10px; }
+        .quiz-mode-controls { display: none; gap: 8px; }
+        body.quiz-mode-active .quiz-mode-controls { display: flex; }
+        .btn-option { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .btn-option-wide { width: auto; padding: 0 12px; border-radius: 18px; }
+        .btn-option:hover, .btn-option.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* GIAO DIỆN THI THỬ FPT EOS (FULL 2 BÊN SÁT MÉP) */
+        #fptExamScreen { display: none; background-color: #f0f0f0; color: #000; min-height: 100vh; flex-direction: column; font-family: Tahoma, Arial, sans-serif; font-size: 13px; }
+        .eos-top-bar { background: #f0f0f0; padding: 10px 20px; display: flex; justify-content: space-between; position: relative; }
+        .eos-info-group { display: flex; flex-direction: column; gap: 6px; }
+        .eos-info-row { display: flex; align-items: center; gap: 20px; font-weight: bold; color: #000080; }
+        .eos-info-row span { color: #000; font-weight: normal; }
+        .eos-info-row input[type="text"] { border: 1px solid #7f9db9; padding: 2px 4px; }
+        .eos-info-row select { border: 1px solid #7f9db9; padding: 1px; }
+        
+        .eos-timer-container { display: flex; flex-direction: column; align-items: center; justify-content: center; position: absolute; left: 50%; transform: translateX(-50%); top: 0; }
+        .eos-flag { width: 120px; height: 75px; background: url('https://upload.wikimedia.org/wikipedia/en/thumb/c/c3/Flag_of_France.svg/250px-Flag_of_France.svg.png') no-repeat center/cover; border-bottom: 2px solid #ccc; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .eos-timer-wrapper { display: flex; align-items: baseline; gap: 10px; margin-top: 5px; }
+        .eos-timer-label { font-size: 14px; color: #000; }
+        .eos-timer { font-size: 42px; font-weight: bold; color: #ff0000; font-family: 'Arial Black', Impact, sans-serif; }
+
+        .eos-workspace { 
+            flex: 1; 
+            padding: 0 10px; 
+            width: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            background: #f0f0f0; 
+            margin-top: 10px; 
+        }
+        .eos-tab-title { font-weight: normal; color: #000; margin-bottom: 0; display: inline-block; background: #fff; padding: 4px 15px; border: 1px solid #a0a0a0; border-bottom: none; border-radius: 2px 2px 0 0; width: max-content; font-size: 12px; margin-left: 0; }
+        
+        .eos-exam-box { 
+            background: #ffffff; 
+            border: 1px solid #a0a0a0; 
+            padding: 15px; 
+            width: 100%; 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+            min-height: 550px;
+        }
+        .eos-exam-box::after {
+            content: "";
+            position: absolute;
+            right: 0; top: 0; bottom: 0;
+            width: 4px;
+            background: #ff0000;
+        }
+
+        .eos-question-header { font-weight: bold; color: #000080; margin-bottom: 0; border-bottom: 1px solid #a0a0a0; padding-bottom: 10px; font-size: 14px; }
+        
+        .eos-content-layout { 
+            display: flex; 
+            flex: 1; 
+            align-items: stretch; 
+            margin-top: 15px; 
+        }
+        
+        .eos-options-panel { 
+            width: 120px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            padding-top: 10px; 
+            padding-bottom: 10px; 
+            flex-shrink: 0; 
+        }
+        .eos-options-list { display: flex; flex-direction: column; gap: 10px; }
+        .eos-opt-label { font-weight: bold; color: #000080; margin-bottom: 5px; text-align: center; }
+        .eos-opt-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #000; cursor: pointer; padding-left: 15px; }
+        .eos-opt-row input { margin: 0; cursor: pointer; }
+
+        .btn-next-ques { align-self: center; padding: 4px 15px; background: linear-gradient(to bottom, #f0f0f0, #e0e0e0); border: 1px solid #707070; border-radius: 3px; cursor: pointer; color: #000; font-family: Tahoma; }
+        .btn-next-ques:hover { background: linear-gradient(to bottom, #e0e0e0, #d0d0d0); }
+
+        .eos-question-main { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            background: #fff; 
+            border-left: 1px solid #000; 
+            padding-left: 20px; 
+            padding-bottom: 20px; 
+        }
+        .eos-question-main p { margin-bottom: 15px; font-size: 13px; color: #000; margin-top: 10px; }
+        .eos-question-main img { max-width: 100%; max-height: 450px; object-fit: contain; align-self: flex-start; clip-path: inset(0 0 15% 0); }
+
+        .eos-footer-bar { background: #f0f0f0; padding: 15px 20px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #ccc; }
+        .eos-q-grid { display: flex; flex-wrap: wrap; gap: 2px; }
+        .eos-q-btn { width: 26px; height: 24px; background: #fff; border: 1px solid #a0a0a0; font-size: 11px; cursor: pointer; color: #000; display: flex; align-items: center; justify-content: center; }
+        .eos-q-btn.answered { background: #bfffbf; }
+        .eos-q-btn.current { background: #ffff00; }
+
+        .eos-footer-actions { display: flex; justify-content: space-between; align-items: center; }
+        .eos-finish-group { display: flex; align-items: center; gap: 5px; color: #000080; font-size: 12px; }
+        .eos-btn-action { padding: 4px 20px; border: 1px solid #707070; background: linear-gradient(to bottom, #f0f0f0, #e0e0e0); border-radius: 3px; cursor: pointer; color: #000; }
+        .eos-btn-finish { background: linear-gradient(to bottom, #ffffcc, #ffff99); border-color: #cccc00; margin-right: 10px; font-weight: bold; }
+
+        /* Modal Kết Quả & Xem Lại */
+        .eos-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 9999; }
+        .eos-modal-box { background: #fff; width: 750px; max-height: 90vh; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); color: #000; font-family: Arial, sans-serif; }
+        .eos-modal-body { padding: 30px; overflow-y: auto; max-height: calc(90vh - 70px); }
+        
+        .score-display { text-align: center; margin-bottom: 25px; }
+        .score-display h1 { color: #3b82f6; font-size: 48px; font-weight: bold; margin-bottom: 10px; }
+        .score-display p { color: #475569; font-size: 16px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 10px 0; max-width: 300px; margin: 0 auto; }
+
+        .review-header { color: #dc2626; font-weight: bold; font-size: 16px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .review-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .review-table th, .review-table td { border: 1px solid #e2e8f0; padding: 12px; text-align: center; font-size: 14px; }
+        .review-table th { background: #f8fafc; color: #1e293b; font-weight: bold; }
+        .review-table td.img-link { color: #3b82f6; cursor: pointer; font-weight: 500; }
+        .review-table td.img-link:hover { text-decoration: underline; color: #1d4ed8; }
+        .badge-wrong { background: #fee2e2; color: #991b1b; padding: 4px 12px; border-radius: 4px; font-weight: bold; font-size: 13px; display: inline-block; }
+        .badge-correct { background: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 4px; font-weight: bold; font-size: 13px; display: inline-block; }
+        .status-wrong { color: #dc2626; font-weight: bold; }
+        
+        .eos-modal-footer { padding: 15px 30px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 15px; }
+        .btn-blue { background: #3b82f6; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-blue:hover { background: #2563eb; }
+        .btn-gray { background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-gray:hover { background: #cbd5e1; }
+
+        #reviewImgModal { z-index: 10000; }
+        .review-img-box { background: #fff; padding: 20px; border-radius: 8px; max-width: 900px; width: 90%; color: #000; text-align: center; position: relative; }
+        .review-img-box img { max-width: 100%; max-height: 70vh; object-fit: contain; border: 1px solid #ccc; margin: 15px 0; }
+        .review-info { font-size: 16px; font-weight: bold; display: flex; justify-content: center; gap: 30px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg"></div>
+    <div id="youtubePlayer" style="display: none;"></div>
+
+    <!-- GIAO DIỆN CHÍNH -->
+    <div id="mainHomeView">
+        <div class="top-bar">
+            <a href="index.html" class="btn-glass"><i class="fa-solid fa-arrow-left"></i> Về trang chủ</a>
+            <div class="top-actions">
+                <button id="btnExamMode" class="btn-glass btn-exam"><i class="fa-solid fa-file-signature"></i> <span>Thi Thử EOS (50 Câu)</span></button>
+                <button id="btnToggleQuiz" class="btn-glass btn-quiz"><i class="fa-solid fa-gamepad"></i> <span>Luyện Thi: TẮT</span></button>
+                <button id="btnMusic" class="btn-glass btn-music"><i class="fa-solid fa-music"></i> <span>Lo-Fi: TẮT</span></button>
+            </div>
+        </div>
+
+        <header class="header-section">
+            <div class="vip-badge"><i class="fa-brands fa-java"></i> GÓI VIP WDU203c</div>
+            <h1 class="super-title">KHO TÀI LIỆU WDU203c KIMOCHI</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Coded by <b style="color: white;">Lữ Chí Vỹ</b> • Chúc AE học tốt nhá</p>
+            
+            <div class="progress-wrapper">
+                <div class="progress-text"><span>Tiến độ hoàn thành:</span><span id="progressPercent">0%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="number" id="searchInput" class="search-input" placeholder="Tìm nhanh đến câu hỏi số (VD: 45)...">
+            </div>
+        </header>
+        <main class="gallery-container" id="galleryContainer"></main>
+    </div>
+
+    <!-- Modal xem ảnh & Luyện tập thư viện -->
+    <div class="modal" id="imageModal">
+        <button class="btn-close" id="btnClose"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-content">
+            <button class="modal-btn btn-prev" id="btnPrev"><i class="fa-solid fa-chevron-left"></i></button>
+            <img id="modalImg" class="modal-img" src="" alt="Document">
+            <button class="modal-btn btn-next" id="btnNext"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="modal-footer">
+            <div class="modal-counter" id="modalCounter">1 / 343</div>
+            <div class="quiz-mode-controls">
+                <button class="btn-option" data-opt="A">A</button>
+                <button class="btn-option" data-opt="B">B</button>
+                <button class="btn-option" data-opt="C">C</button>
+                <button class="btn-option" data-opt="D">D</button>
+                <button class="btn-option" data-opt="E">E</button>
+                <button class="btn-option" data-opt="F">F</button>
+                <button class="btn-option btn-option-wide" data-opt="TRUE">TRUE</button>
+                <button class="btn-option btn-option-wide" data-opt="FALSE">FALSE</button>
+            </div>
+            <button class="btn-glass" id="btnMarkLearned" style="padding: 6px 16px; font-size: 0.85rem;"><i class="fa-solid fa-check"></i> <span>Đã hiểu</span></button>
+        </div>
+    </div>
+
+    <!-- GIAO DIỆN THI THỬ FPT EOS (FULL 2 BÊN SÁT MÉP) -->
+    <div id="fptExamScreen">
+        <div class="eos-top-bar">
+            <div class="eos-info-group">
+                <div class="eos-info-row">Machine: <span>WIN-37DT46H7L6A</span> &nbsp;&nbsp; Student: <span>CE200285</span></div>
+                <div class="eos-info-row">Server: <span>Eng_EOS_02022</span> (Exam Code: <span>WDU203c</span>)</div>
+                <div class="eos-info-row">Duration: <span>60 minutes</span> &nbsp;&nbsp;&nbsp;&nbsp; Open Code: <input type="text" style="width: 80px;"> <button style="cursor: pointer; padding: 2px 6px;">Show Question</button></div>
+                <div class="eos-info-row">Q mark: <span style="color:#000080; font-weight:bold;">1</span> &nbsp;&nbsp;&nbsp;&nbsp; Total Marks: <span id="totalMarksText" style="color:#000080; font-weight:bold;">50</span> &nbsp;&nbsp;&nbsp;&nbsp; Font Size: <select><option>10</option><option>12</option></select></div>
+            </div>
+            <div class="eos-timer-container">
+                <div class="eos-flag"></div>
+                <div class="eos-timer-wrapper">
+                    <span class="eos-timer-label">Time Left:</span>
+                    <div class="eos-timer" id="timerDisplay">60:00</div>
+                </div>
+            </div>
+            <div style="align-self: flex-end;">
+                <button class="eos-btn-action" onclick="exitExam()" style="padding: 4px 15px;">Thoát</button>
+            </div>
+        </div>
+
+        <div class="eos-workspace">
+            <span class="eos-tab-title">Multiple Choices</span>
+            <div class="eos-exam-box">
+                <div class="eos-question-header" id="questionHeaderLabel">Multiple choices 1/50</div>
+                
+                <div class="eos-content-layout">
+                    <div class="eos-options-panel">
+                        <div class="eos-options-list">
+                            <div class="eos-opt-label">Answer</div>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="A"> A</label>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="B"> B</label>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="C"> C</label>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="D"> D</label>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="E"> E</label>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="F"> F</label>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="TRUE"> TRUE</label>
+                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="FALSE"> FALSE</label>
+                        </div>
+                        <button class="btn-next-ques" id="btnNextExamQuestion">Next</button>
+                    </div>
+                    
+                    <div class="eos-question-main">
+                        <p>(Choose 1 answer)</p>
+                        <img id="examQuestionImg" src="" alt="Question Image">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="eos-footer-bar">
+            <div class="eos-q-grid" id="eosQuestionGrid"></div>
+            <div class="eos-footer-actions">
+                <div class="eos-finish-group">
+                    <input type="checkbox" id="chkFinish" style="margin:0;">
+                    <label for="chkFinish" style="cursor: pointer;">I want to finish the exam.</label>
+                </div>
+                <div>
+                    <button class="eos-btn-action eos-btn-finish" id="btnSubmitExam">Finish</button>
+                    <button class="eos-btn-action" onclick="exitExam()">Exit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Kết Quả -->
+    <div class="eos-modal-overlay" id="resultModal">
+        <div class="eos-modal-box">
+            <div class="eos-modal-body">
+                <div class="score-display">
+                    <h1 id="modalScoreText">0 / 50</h1>
+                    <p id="modalPointText">Điểm số: 0.0 / 10</p>
+                </div>
+                
+                <div class="review-header">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Chi tiết các câu làm sai:
+                </div>
+                
+                <div style="overflow-x: auto; max-height: 350px;">
+                    <table class="review-table">
+                        <thead>
+                            <tr>
+                                <th>STT Câu</th>
+                                <th>Ảnh Gốc</th>
+                                <th>Bạn Chọn</th>
+                                <th>Đáp Án Chuẩn</th>
+                                <th>Trạng Thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="incorrectTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="eos-modal-footer">
+                <button class="btn-blue" onclick="startExamSession()">Làm Đề Khác</button>
+                <button class="btn-gray" onclick="exitExam()">Về Trang Chủ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Xem Lại Ảnh Câu Sai -->
+    <div class="eos-modal-overlay" id="reviewImgModal">
+        <div class="review-img-box">
+            <button class="btn-close" style="position:absolute; top:-15px; right:-15px;" onclick="document.getElementById('reviewImgModal').style.display='none'"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="reviewImgTitle" style="color:#1e293b; margin-bottom: 10px;">Xem lại Câu gốc</h3>
+            <div class="review-info">
+                <span id="reviewUserAns" style="color: #dc2626;">Bạn chọn: B</span>
+                <span id="reviewCorrectAns" style="color: #166534;">Đáp án chuẩn: D</span>
+            </div>
+            <img id="reviewQImg" src="" alt="Review Image">
+        </div>
+    </div>
+
+<script>
+    const ANSWERS_DATA = {
+        5: 'C', 6: 'B', 7: 'B', 8: 'A', 9: 'B', 10: 'A', 11: 'A', 12: 'B', 13: 'B', 14: 'C', 15: 'B', 16: 'B', 17: 'A', 18: 'A', 19: 'B', 20: 'B', 21: 'A', 22: 'A', 23: 'B', 24: 'E', 25: 'C', 26: 'A', 27: 'A', 28: 'A', 29: 'B', 30: 'C', 31: 'B', 32: 'A', 33: 'A', 34: 'FALSE', 35: 'A', 36: 'A', 37: 'TRUE', 38: 'A', 39: 'TRUE', 40: 'A', 41: 'A', 42: 'A', 43: 'FALSE', 44: 'FALSE', 45: 'A', 46: 'E', 47: 'A', 48: 'TRUE', 49: 'A', 50: 'A', 51: 'TRUE', 52: 'A', 54: 'B', 55: 'B', 56: 'B', 57: 'B', 58: 'A', 59: 'B', 60: 'B', 61: 'B', 62: 'B', 63: 'B', 64: 'B', 65: 'B', 66: 'B', 67: 'B', 68: 'B', 69: 'D', 71: 'TRUE', 72: 'F', 73: 'B', 74: 'B', 75: 'F', 76: 'TRUE', 77: 'F', 78: 'B', 79: 'E', 81: 'C', 82: 'D', 83: 'B', 84: 'C', 85: 'B', 86: 'C', 87: 'C', 88: 'B', 89: 'D', 90: 'D', 91: 'A', 92: 'D', 93: 'A', 94: 'B', 95: 'A', 96: 'C', 97: 'A', 98: 'C', 99: 'D', 100: 'B', 101: 'A', 102: 'D', 103: 'E', 104: 'C', 105: 'D', 106: 'B', 107: 'D', 108: 'C', 110: 'A', 111: 'B', 112: 'A', 113: 'C', 114: 'D', 115: 'D', 116: 'D', 117: 'D', 118: 'E', 119: 'C', 120: 'C', 121: 'C', 122: 'C', 123: 'B', 124: 'D', 125: 'C', 126: 'B', 127: 'E', 128: 'C', 129: 'B', 130: 'A', 131: 'B', 132: 'C', 134: 'C', 135: 'E', 136: 'D', 137: 'D', 138: 'E', 140: 'E', 141: 'A', 142: 'B', 143: 'E', 144: 'C', 145: 'B', 146: 'A', 147: 'D', 148: 'D', 149: 'C', 150: 'C', 152: 'A', 153: 'A', 154: 'A', 155: 'B', 156: 'A', 158: 'A', 159: 'A', 160: 'B', 161: 'A', 162: 'A', 165: 'D', 166: 'D', 167: 'D', 168: 'D', 169: 'D', 170: 'D', 171: 'D', 173: 'B', 174: 'E', 175: 'A', 176: 'C', 177: 'A', 178: 'B', 179: 'C', 180: 'D', 181: 'D', 182: 'E', 183: 'F', 184: 'A', 185: 'D', 187: 'C', 189: 'C', 190: 'A', 191: 'B', 192: 'A', 193: 'B', 195: 'C', 196: 'C', 197: 'D', 198: 'C', 199: 'A', 200: 'A', 201: 'C', 202: 'A', 203: 'C', 205: 'C', 206: 'B', 207: 'C', 208: 'C', 209: 'A', 210: 'C', 211: 'D', 212: 'A', 213: 'B', 214: 'D', 215: 'A', 216: 'B', 217: 'B', 218: 'B', 219: 'E', 220: 'A', 221: 'B', 222: 'B', 223: 'E', 224: 'B', 225: 'B', 227: 'D', 228: 'C', 229: 'D', 230: 'C', 231: 'A', 232: 'D', 233: 'A', 234: 'D', 235: 'B', 236: 'D', 237: 'C', 238: 'C', 239: 'B', 240: 'D', 241: 'B', 242: 'C', 244: 'A', 245: 'A', 246: 'E', 247: 'A', 248: 'B', 252: 'A', 253: 'C', 254: 'B', 255: 'B', 256: 'A', 257: 'B', 258: 'C', 259: 'C', 260: 'B', 261: 'A', 262: 'A', 263: 'C', 264: 'B', 265: 'A', 266: 'B', 267: 'D', 269: 'B', 270: 'A', 271: 'A', 272: 'D', 273: 'B', 275: 'C', 276: 'D', 278: 'A', 279: 'B', 280: 'C', 281: 'A', 282: 'D', 283: 'D', 284: 'D', 285: 'A', 286: 'C', 287: 'D', 288: 'D', 289: 'C', 290: 'A', 291: 'E', 292: 'A', 293: 'D', 295: 'A', 296: 'C', 297: 'B', 298: 'B', 299: 'A', 300: 'A', 301: 'B', 302: 'D', 303: 'A', 304: 'C', 305: 'C', 306: 'C', 307: 'C', 309: 'A', 310: 'E', 311: 'C', 312: 'B', 313: 'E', 314: 'E', 315: 'D', 316: 'D', 318: 'A', 319: 'B', 320: 'B', 321: 'D', 322: 'C', 323: 'D', 325: 'B', 326: 'D', 327: 'D', 328: 'B', 329: 'B', 330: 'C', 331: 'B', 332: 'A', 333: 'A', 334: 'D', 335: 'A', 336: 'D', 337: 'C', 338: 'E', 339: 'C', 340: 'C', 341: 'C', 342: 'C', 343: 'C'
+    };
+
+    const TOTAL_IMAGES = 343;
+    const STORAGE_KEY = 'wdu203c_vip_items';
+    let learnedItems = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const gallery = document.getElementById('galleryContainer');
+        const fragment = document.createDocumentFragment();
+        
+        let counter = 1;
+        while (counter <= TOTAL_IMAGES) {
+            const card = document.createElement('div');
+            card.className = `img-card ${learnedItems.has(counter) ? 'learned' : ''}`;
+            card.dataset.index = counter;
+            card.innerHTML = `<div class="img-wrapper"><img src="img-wdu/wdu (${counter}).png" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
+            card.addEventListener('click', function() {
+                openModal(parseInt(this.dataset.index));
+            });
+            fragment.appendChild(card);
+            counter++;
+        }
+        gallery.appendChild(fragment);
+        updateProgress();
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            document.querySelectorAll('.img-card').forEach(card => card.style.display = (val === '' || card.dataset.index === val) ? 'flex' : 'none');
+        });
+
+        document.getElementById('btnExamMode').addEventListener('click', () => {
+            let validCount = Object.keys(ANSWERS_DATA).length;
+            if (confirm(`Hệ thống sẽ chọn ngẫu nhiên tối đa 50 câu có đáp án chuẩn (${validCount} câu khả dụng). Bắt đầu thi thử EOS ngay chứ?`)) {
+                startExamSession();
+            }
+        });
+
+        const btnToggleQuiz = document.getElementById('btnToggleQuiz');
+        btnToggleQuiz.addEventListener('click', () => {
+            isQuizMode = !isQuizMode;
+            document.body.classList.toggle('quiz-mode-active', isQuizMode);
+            if (isQuizMode) {
+                btnToggleQuiz.classList.add('active');
+                btnToggleQuiz.innerHTML = '<i class="fa-solid fa-gamepad"></i> <span>Luyện Thi: BẬT</span>';
+            } else {
+                btnToggleQuiz.classList.remove('active');
+                btnToggleQuiz.innerHTML = '<i class="fa-solid fa-gamepad"></i> <span>Luyện Thi: TẮT</span>';
+                document.getElementById('modalImg').classList.remove('reveal-answer');
+            }
+        });
+    });
+
+    let currentIndex = 1;
+    let isQuizMode = false;
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCounter = document.getElementById('modalCounter');
+    const btnMarkLearned = document.getElementById('btnMarkLearned');
+
+    function openModal(index) {
+        currentIndex = index;
+        modalImg.src = `img-wdu/wdu (${currentIndex}).png`;
+        modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_IMAGES}`;
+        modalImg.classList.remove('reveal-answer');
+        document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
+        updateMarkBtn();
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('btnClose').addEventListener('click', closeModal);
+    document.getElementById('btnPrev').addEventListener('click', () => { currentIndex = currentIndex > 1 ? currentIndex - 1 : TOTAL_IMAGES; openModal(currentIndex); });
+    document.getElementById('btnNext').addEventListener('click', () => { currentIndex = currentIndex < TOTAL_IMAGES ? currentIndex + 1 : 1; openModal(currentIndex); });
+
+    document.querySelectorAll('.btn-option').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if (!isQuizMode) return;
+            document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
+            e.target.classList.add('selected');
+            modalImg.classList.add('reveal-answer');
+
+            if (!learnedItems.has(currentIndex)) {
+                learnedItems.add(currentIndex);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedItems]));
+                updateProgress();
+                const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
+                if (card) {
+                    card.classList.add('learned');
+                    card.querySelector('.img-badge').textContent = 'Đã học';
+                }
+                updateMarkBtn();
+            }
+        });
+    });
+
+    btnMarkLearned.addEventListener('click', () => {
+        const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
+        const badge = card.querySelector('.img-badge');
+        if (learnedItems.has(currentIndex)) {
+            learnedItems.delete(currentIndex);
+            card.classList.remove('learned');
+            badge.textContent = 'VIP';
+        } else {
+            learnedItems.add(currentIndex);
+            card.classList.add('learned');
+            badge.textContent = 'Đã học';
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedItems]));
+        updateMarkBtn();
+        updateProgress();
+    });
+
+    function updateMarkBtn() {
+        if (learnedItems.has(currentIndex)) {
+            btnMarkLearned.className = "btn-glass active";
+            btnMarkLearned.style.background = "var(--accent)";
+            btnMarkLearned.style.color = "#000";
+            btnMarkLearned.innerHTML = `<i class="fa-solid fa-check-double"></i> <span>Hoàn thành</span>`;
+        } else {
+            btnMarkLearned.className = "btn-glass";
+            btnMarkLearned.style.background = "var(--surface)";
+            btnMarkLearned.style.color = "var(--text-main)";
+            btnMarkLearned.innerHTML = `<i class="fa-solid fa-check"></i> <span>Đã hiểu</span>`;
+        }
+    }
+
+    function updateProgress() {
+        const count = learnedItems.size;
+        const percent = ((count / TOTAL_IMAGES) * 100).toFixed(1);
+        document.getElementById('progressPercent').textContent = `${count}/${TOTAL_IMAGES} (${percent}%)`;
+        document.getElementById('progressFill').style.width = `${percent}%`;
+    }
+
+    /* LOGIC THI THỬ FPT EOS */
+    let examSequence = [];
+    let currentExamStep = 0;
+    let userExamAnswers = {};
+    let timerInterval;
+    let timeLeftSeconds = 60 * 60;
+
+    function startExamSession() {
+        document.getElementById('mainHomeView').style.display = 'none';
+        document.getElementById('resultModal').style.display = 'none';
+        document.getElementById('fptExamScreen').style.display = 'flex';
+
+        let validList = Object.keys(ANSWERS_DATA).map(Number);
+        validList.sort(() => Math.random() - 0.5);
+        examSequence = validList.slice(0, 50);
+
+        currentExamStep = 0;
+        userExamAnswers = {};
+        document.getElementById('totalMarksText').innerText = examSequence.length;
+
+        timeLeftSeconds = 60 * 60;
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timeLeftSeconds--;
+            let m = Math.floor(timeLeftSeconds / 60);
+            let s = timeLeftSeconds % 60;
+            document.getElementById('timerDisplay').innerText = `${m < 10 ? '0':''}${m}:${s < 10 ? '0':''}${s}`;
+            if (timeLeftSeconds <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+            }
+        }, 1000);
+
+        renderExamQuestion();
+        renderQuestionGrid();
+    }
+
+    function exitExam() {
+        if (confirm("Thoát khỏi bài thi thử? Tiến trình hiện tại sẽ bị hủy.")) {
+            clearInterval(timerInterval);
+            document.getElementById('fptExamScreen').style.display = 'none';
+            document.getElementById('resultModal').style.display = 'none';
+            document.getElementById('mainHomeView').style.display = 'flex';
+        }
+    }
+
+    function renderQuestionGrid() {
+        const grid = document.getElementById('eosQuestionGrid');
+        grid.innerHTML = '';
+        
+        let gridIndex = 0;
+        while (gridIndex < examSequence.length) {
+            let origIdx = examSequence[gridIndex];
+            let btn = document.createElement('button');
+            btn.className = 'eos-q-btn';
+            btn.innerText = (gridIndex + 1);
+            if (gridIndex === currentExamStep) btn.classList.add('current');
+            else if (userExamAnswers[origIdx]) btn.classList.add('answered');
+            
+            btn.dataset.stepIndex = gridIndex;
+            btn.onclick = function() {
+                saveCurrentAnswer();
+                currentExamStep = parseInt(this.dataset.stepIndex);
+                renderExamQuestion();
+                renderQuestionGrid();
+            };
+            grid.appendChild(btn);
+            gridIndex++;
+        }
+    }
+
+    function renderExamQuestion() {
+        let origIdx = examSequence[currentExamStep];
+        document.getElementById('questionHeaderLabel').innerText = `Multiple choices ${currentExamStep + 1}/${examSequence.length}`;
+        
+        let imgEl = document.getElementById('examQuestionImg');
+        imgEl.src = `img-wdu/wdu (${origIdx}).png`;
+        imgEl.onerror = function() { this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
+
+        document.querySelectorAll('input[name="eosChoice"]').forEach(radio => {
+            radio.checked = (userExamAnswers[origIdx] === radio.value);
+        });
+    }
+
+    function saveCurrentAnswer() {
+        let origIdx = examSequence[currentExamStep];
+        let checked = document.querySelector('input[name="eosChoice"]:checked');
+        if (checked) userExamAnswers[origIdx] = checked.value;
+    }
+
+    document.getElementById('btnNextExamQuestion').addEventListener('click', () => {
+        saveCurrentAnswer();
+        if (currentExamStep < examSequence.length - 1) {
+            currentExamStep++;
+            renderExamQuestion();
+            renderQuestionGrid();
+        }
+    });
+
+    document.querySelectorAll('input[name="eosChoice"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            saveCurrentAnswer();
+            renderQuestionGrid();
+        });
+    });
+
+    document.getElementById('btnSubmitExam').addEventListener('click', () => {
+        saveCurrentAnswer();
+        let chk = document.getElementById('chkFinish');
+        if (!chk.checked && !confirm("Bạn chưa tích chọn 'I want to finish the exam.'. Vẫn muốn nộp bài chứ?")) return;
+        submitExam();
+    });
+
+    function viewMistake(origIdx, userAns, correctAns) {
+        document.getElementById('reviewImgTitle').innerText = `Xem lại Câu gốc: ${origIdx}`;
+        document.getElementById('reviewQImg').src = `img-wdu/wdu (${origIdx}).png`;
+        document.getElementById('reviewUserAns').innerText = `Bạn chọn: ${userAns}`;
+        document.getElementById('reviewCorrectAns').innerText = `Đáp án chuẩn: ${correctAns}`;
+        document.getElementById('reviewImgModal').style.display = 'flex';
+    }
+
+    function submitExam() {
+        clearInterval(timerInterval);
+        saveCurrentAnswer();
+
+        let score = 0;
+        let total = examSequence.length;
+        let incorrectDetails = [];
+
+        let subIndex = 0;
+        while (subIndex < total) {
+            let origIdx = examSequence[subIndex];
+            let userAns = userExamAnswers[origIdx] || "Chưa chọn";
+            let correctAns = ANSWERS_DATA[origIdx];
+
+            if (userAns === correctAns) {
+                score++;
+            } else {
+                incorrectDetails.push({ stt: subIndex + 1, origIdx: origIdx, userAns: userAns, correctAns: correctAns });
+            }
+            subIndex++;
+        }
+
+        document.getElementById('modalScoreText').innerText = `${score} / ${total}`;
+        document.getElementById('modalPointText').innerText = `Điểm số: ${((score / total) * 10).toFixed(1)} / 10`;
+
+        let tbody = document.getElementById('incorrectTableBody');
+        tbody.innerHTML = '';
+
+        if (incorrectDetails.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="color: #166534; font-weight: bold; padding: 15px;">Tuyệt vời! Bạn đã làm đúng 100% đề thi này!</td></tr>`;
+        } else {
+            incorrectDetails.forEach(item => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>Câu ${item.stt}</b></td>
+                    <td class="img-link" onclick="viewMistake(${item.origIdx}, '${item.userAns}', '${item.correctAns}')">
+                        wdu (${item.origIdx}).png
+                    </td>
+                    <td><span class="badge-wrong">${item.userAns}</span></td>
+                    <td><span class="badge-correct">${item.correctAns}</span></td>
+                    <td class="status-wrong">Sai</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        document.getElementById('resultModal').style.display = 'flex';
+    }
+
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.getElementsByTagName('script')[0].parentNode.insertBefore(tag, document.getElementsByTagName('script')[0]);
+
+    var player; let isPlaying = false;
+    window.onYouTubeIframeAPIReady = function() {
+        player = new YT.Player('youtubePlayer', { height: '0', width: '0', videoId: 'v-92I1wtJV4', playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1, 'playlist': 'v-92I1wtJV4', 'start': 765 }, events: { 'onReady': () => { player.setVolume(30); } } });
+    }
+    document.getElementById('btnMusic').addEventListener('click', function() {
+        if (!player || !player.playVideo) return alert("Đang tải nhạc, chờ xíu!");
+        if (isPlaying) { player.pauseVideo(); this.innerHTML = '<i class="fa-solid fa-music"></i> <span>Lo-Fi: TẮT</span>'; this.classList.remove('playing'); } 
+        else { player.playVideo(); this.innerHTML = '<i class="fa-solid fa-headphones"></i> <span>Đang Chill...</span>'; this.classList.add('playing'); }
+        isPlaying = !isPlaying;
+    });
+</script>
+</body>
+</html>
