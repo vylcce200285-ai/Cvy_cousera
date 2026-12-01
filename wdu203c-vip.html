@@ -74,6 +74,7 @@
         .modal-img { max-width: 90%; max-height: calc(100vh - 160px); object-fit: contain; border-radius: 8px; transition: 0.3s; }
         body.quiz-mode-active .modal-img { clip-path: inset(0 0 15% 0); }
         body.quiz-mode-active .modal-img.reveal-answer { clip-path: inset(0 0 0 0); }
+        body.quiz-mode-active .ai-translation-panel { display: none !important; }
 
         .modal-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: white; width: 56px; height: 56px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; z-index: 10; }
         .btn-prev { left: 20px; } .btn-next { right: 20px; }
@@ -668,6 +669,14 @@
                 document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
             }
             updateQuizAvailability();
+
+            if (isQuizMode) {
+                aiTranslationRequestId++;
+                if (aiTranslationController) aiTranslationController.abort();
+                setAiTranslationText('');
+            } else if (modal.classList.contains('active')) {
+                loadAiTranslation(currentIndex);
+            }
         });
     });
 
@@ -760,6 +769,13 @@
     }
 
     async function loadAiTranslation(questionNumber) {
+        if (isQuizMode) {
+            aiTranslationRequestId++;
+            if (aiTranslationController) aiTranslationController.abort();
+            setAiTranslationText('');
+            return;
+        }
+
         const requestId = ++aiTranslationRequestId;
         if (aiTranslationController) aiTranslationController.abort();
         aiTranslationController = new AbortController();
