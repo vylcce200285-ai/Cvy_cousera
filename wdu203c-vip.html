@@ -264,6 +264,69 @@
             .review-info { flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
         }
 
+        /* iPhone XR and narrow phone layout */
+        @media (max-width: 430px) {
+            html, body { width: 100%; overflow-x: hidden; }
+            body { padding-bottom: env(safe-area-inset-bottom); }
+            .top-bar { padding: 12px; }
+            .top-actions { width: 100%; }
+            .top-actions .btn-glass { min-height: 44px; flex: 1 1 calc(50% - 8px); }
+            .gallery-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 10px 28px; }
+            .img-wrapper { height: 145px; }
+            .img-info { padding: 10px; }
+            .modal-content { height: 100dvh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+            .modal-img { max-width: calc(100vw - 76px); max-height: calc(100dvh - 205px); }
+            .modal-btn { width: 44px; height: 44px; }
+            .btn-prev { left: 4px; }
+            .btn-next { right: 4px; }
+            .btn-close { width: 44px; height: 44px; top: max(10px, env(safe-area-inset-top)); right: 10px; }
+            .modal-footer { bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100vw - 12px); width: calc(100vw - 12px); padding: 8px; gap: 6px; border-radius: 14px; }
+            .modal-counter { font-size: 0.82rem; }
+            .quiz-mode-controls { gap: 6px; }
+            .btn-option { width: 40px; height: 40px; }
+            .btn-option-wide { min-height: 40px; }
+            .quiz-feedback { font-size: 0.78rem; }
+            #fptExamScreen { min-height: 100dvh; }
+            .eos-top-bar { padding: 8px; gap: 8px; }
+            .eos-info-group { width: 100%; gap: 5px; }
+            .eos-info-row { width: 100%; gap: 5px; line-height: 1.35; font-size: 11px; }
+            .eos-info-row input[type="text"] { max-width: 65px; }
+            .eos-info-row select { min-height: 30px; }
+            .eos-timer-container { align-self: center; }
+            .eos-timer { font-size: 26px; }
+            .eos-top-bar > div:last-child { align-self: stretch !important; display: flex; justify-content: flex-end; }
+            .eos-top-bar .eos-btn-action { min-height: 40px; }
+            .eos-workspace { padding: 0 6px; }
+            .eos-exam-box { padding: 8px; }
+            .eos-question-header { font-size: 13px; line-height: 1.4; }
+            .eos-content-layout { gap: 8px; }
+            .eos-options-panel { gap: 8px; }
+            .eos-options-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+            .eos-opt-row { justify-content: center; min-height: 42px; padding: 6px 2px; border: 1px solid #cbd5e1; border-radius: 6px; gap: 4px; font-size: 12px; }
+            .eos-opt-row input { width: 18px; height: 18px; }
+            .eos-opt-label { font-size: 13px; }
+            .btn-next-ques { min-height: 42px; padding: 8px 18px; }
+            .eos-question-main { padding: 8px 0 12px; }
+            .eos-question-main p { margin: 4px 0 8px; font-size: 12px; }
+            .eos-question-main img { max-height: 45dvh; width: 100%; align-self: center; }
+            .eos-footer-bar { padding: 8px; gap: 8px; }
+            .eos-q-grid { max-height: 112px; overflow-y: auto; padding: 2px; }
+            .eos-q-btn { width: 32px; height: 32px; font-size: 12px; }
+            .eos-footer-actions { gap: 8px; }
+            .eos-finish-group { line-height: 1.4; }
+            .eos-finish-group input { width: 20px; height: 20px; }
+            .eos-footer-actions > div:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+            .eos-footer-actions button { min-height: 44px; margin: 0 !important; padding: 8px 10px; }
+            .eos-modal-box { width: calc(100vw - 12px); max-height: calc(100dvh - 20px); }
+            .eos-modal-body { padding: 12px; max-height: calc(100dvh - 90px); }
+            .score-display h1 { font-size: 36px; }
+            .review-header { font-size: 14px; }
+            .review-table { min-width: 560px; }
+            .review-img-box { width: calc(100vw - 16px); max-width: none; padding: 10px; }
+            .review-img-box img { max-height: 55dvh; }
+            .review-info { font-size: 12px; gap: 6px 12px; }
+        }
+
         @media (max-width: 420px) {
             .super-title { font-size: 1.8rem; }
             .gallery-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
