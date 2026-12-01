@@ -1,5 +1,6 @@
 const ALLOWED_ORIGIN = "https://vylc203-ai.github.io";
 const GEMINI_MODEL = "gemini-3.8-flash";
+const GEMINI_API_REVISION = "2026-05-20";
 
 function makeResponse(body, status, origin) {
     const headers = {
@@ -93,25 +94,21 @@ YÊU CẦU BẮT BUỘC:
 7. Không tóm tắt. Mục tiêu là giúp người học hiểu toàn bộ đề bằng tiếng Việt.`;
 
             const geminiResponse = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+                "https://generativelanguage.googleapis.com/v1beta/interactions",
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
-                        "x-goog-api-key": env.GEMINI_API_KEY
+                        "x-goog-api-key": env.GEMINI_API_KEY,
+                        "Api-Revision": GEMINI_API_REVISION
                     },
                     body: JSON.stringify({
-                        contents: [{
-                            role: "user",
-                            parts: [
-                                { text: prompt },
-                                { inline_data: { mime_type: mimeType, data: imageBase64 } }
-                            ]
-                        }],
-                        generationConfig: {
-                            temperature: 0.1,
-                            maxOutputTokens: 6000
-                        }
+                        model: GEMINI_MODEL,
+                        store: false,
+                        input: [
+                            { type: "text", text: prompt },
+                            { type: "image", data: imageBase64, mime_type: mimeType }
+                        ]
                     })
                 }
             );
@@ -124,7 +121,10 @@ YÊU CẦU BẮT BUỘC:
                 }, 502, origin);
             }
 
-            const translation = (geminiData?.candidates?.[0]?.content?.parts || [])
+            const translation = (geminiData?.steps || [])
+                .filter(step => step.type === "model_output")
+                .flatMap(step => step.content || [])
+                .filter(part => part.type === "text")
                 .map(part => part.text || "")
                 .join("\n")
                 .trim();
