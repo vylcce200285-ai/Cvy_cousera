@@ -459,9 +459,67 @@
         document.body.style.overflow = 'auto';
     }
 
+    function navigateLearningQuestion(direction) {
+        currentIndex += direction;
+        if (currentIndex > TOTAL_IMAGES) currentIndex = 1;
+        if (currentIndex < 1) currentIndex = TOTAL_IMAGES;
+        openModal(currentIndex);
+    }
+
     document.getElementById('btnClose').addEventListener('click', closeModal);
-    document.getElementById('btnPrev').addEventListener('click', () => { currentIndex = currentIndex > 1 ? currentIndex - 1 : TOTAL_IMAGES; openModal(currentIndex); });
-    document.getElementById('btnNext').addEventListener('click', () => { currentIndex = currentIndex < TOTAL_IMAGES ? currentIndex + 1 : 1; openModal(currentIndex); });
+    document.getElementById('btnPrev').addEventListener('click', () => navigateLearningQuestion(-1));
+    document.getElementById('btnNext').addEventListener('click', () => navigateLearningQuestion(1));
+
+    document.addEventListener('keydown', (event) => {
+        const activeElement = event.target;
+        const tagName = activeElement && activeElement.tagName;
+
+        // Keep normal keyboard behavior when the user is typing in a form field.
+        if ((activeElement && activeElement.isContentEditable) ||
+            ['INPUT', 'TEXTAREA', 'SELECT'].includes(tagName)) return;
+
+        const reviewModal = document.getElementById('reviewImgModal');
+        if (reviewModal && reviewModal.style.display === 'flex') {
+            if (event.key === 'Escape') reviewModal.style.display = 'none';
+            return;
+        }
+
+        const resultModal = document.getElementById('resultModal');
+        if (resultModal && resultModal.style.display === 'flex') return;
+
+        const examScreen = document.getElementById('fptExamScreen');
+        if (examScreen && examScreen.style.display === 'flex') {
+            if (event.key === 'ArrowLeft' && currentExamStep > 0) {
+                event.preventDefault();
+                saveCurrentAnswer();
+                currentExamStep--;
+                renderExamQuestion();
+                renderQuestionGrid();
+            } else if (event.key === 'ArrowRight' && currentExamStep < examSequence.length - 1) {
+                event.preventDefault();
+                saveCurrentAnswer();
+                currentExamStep++;
+                renderExamQuestion();
+                renderQuestionGrid();
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                event.preventDefault();
+            }
+            return;
+        }
+
+        if (!modal.classList.contains('active')) return;
+
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            navigateLearningQuestion(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            navigateLearningQuestion(1);
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
+            closeModal();
+        }
+    });
 
     document.querySelectorAll('.btn-option').forEach(btn => {
         btn.addEventListener('click', (e) => {
