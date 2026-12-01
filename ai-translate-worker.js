@@ -1,4 +1,4 @@
-const ALLOWED_ORIGIN = "https://vylc203-ai.github.io";
+const ALLOWED_ORIGIN = "https://vylcce200285-ai.github.io";
 const GEMINI_MODEL = "gemini-3.8-flash";
 const GEMINI_API_REVISION = "2026-05-20";
 
