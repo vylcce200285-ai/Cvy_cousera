@@ -335,6 +335,80 @@
             .eos-options-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .eos-footer-actions > div:last-child { flex-wrap: wrap; gap: 8px; }
         }
+    
+        /* AI translation panel */
+        .modal-content {
+            flex-direction: column;
+            gap: 12px;
+            padding: 58px 88px 112px;
+        }
+        .modal-img {
+            max-height: calc(100vh - 350px);
+            max-width: 90%;
+            object-fit: contain;
+        }
+        .modal-btn { top: 32%; }
+        .ai-translation-panel {
+            width: min(920px, 100%);
+            max-height: min(28vh, 250px);
+            min-height: 76px;
+            overflow-y: auto;
+            padding: 12px 16px;
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.96);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+            color: #e2e8f0;
+            z-index: 55;
+        }
+        .ai-translation-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            color: #93c5fd;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .ai-settings-btn {
+            flex-shrink: 0;
+            border: 1px solid rgba(147, 197, 253, 0.4);
+            border-radius: 8px;
+            padding: 6px 10px;
+            background: rgba(59, 130, 246, 0.14);
+            color: #bfdbfe;
+            font: inherit;
+            cursor: pointer;
+        }
+        .ai-translation-content {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #f1f5f9;
+        }
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 56px 44px 145px;
+                gap: 9px;
+            }
+            .modal-img {
+                max-width: calc(100vw - 88px);
+                max-height: 36dvh;
+            }
+            .modal-btn { top: 25%; }
+            .ai-translation-panel {
+                width: 100%;
+                max-height: 32dvh;
+                min-height: 72px;
+                padding: 10px 11px;
+            }
+            .ai-translation-heading { font-size: 0.72rem; }
+            .ai-settings-btn { padding: 6px 8px; font-size: 0.72rem; }
+            .ai-translation-content { font-size: 0.82rem; line-height: 1.45; }
+        }
+
     </style>
 </head>
 <body>
@@ -375,6 +449,13 @@
         <div class="modal-content">
             <button class="modal-btn btn-prev" id="btnPrev"><i class="fa-solid fa-chevron-left"></i></button>
             <img id="modalImg" class="modal-img" src="" alt="Document">
+            <section class="ai-translation-panel" id="aiTranslationPanel" aria-live="polite">
+                <div class="ai-translation-heading">
+                    <span><i class="fa-solid fa-language"></i> AI DỊCH TOÀN BỘ CÂU HỎI</span>
+                    <button type="button" class="ai-settings-btn" id="btnAiSettings">Cài đặt AI</button>
+                </div>
+                <div class="ai-translation-content" id="aiTranslationContent">Khi mở câu hỏi, AI sẽ đọc và dịch toàn bộ nội dung trong ảnh tại đây.</div>
+            </section>
             <button class="modal-btn btn-next" id="btnNext"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
         <div class="modal-footer">
@@ -598,6 +679,157 @@
     const quizFeedback = document.getElementById('quizFeedback');
     const btnMarkLearned = document.getElementById('btnMarkLearned');
 
+
+    const AI_CONFIG_STORAGE_KEY = 'wdu203c_ai_config_v1';
+    const AI_TRANSLATION_CACHE_KEY = 'wdu203c_ai_translations_v1';
+    const aiTranslationContent = document.getElementById('aiTranslationContent');
+    let aiTranslationRequestId = 0;
+    let aiTranslationController = null;
+
+    function readAiConfig() {
+        try {
+            return JSON.parse(localStorage.getItem(AI_CONFIG_STORAGE_KEY) || '{}');
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function readAiTranslationCache() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(AI_TRANSLATION_CACHE_KEY) || '{}');
+            return saved && typeof saved === 'object' ? saved : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function setAiTranslationText(message) {
+        aiTranslationContent.textContent = message;
+    }
+
+    function configureAiTranslation() {
+        const currentConfig = readAiConfig();
+        const endpoint = window.prompt(
+            'Dán URL Cloudflare Worker đã triển khai (ví dụ: https://ten-worker.ten-tai-khoan.workers.dev):',
+            currentConfig.endpoint || ''
+        );
+        if (endpoint === null) return;
+
+        const accessKey = window.prompt(
+            'Nhập Access Key đã tạo trong Cloudflare Worker:',
+            currentConfig.accessKey || ''
+        );
+        if (accessKey === null) return;
+
+        const cleanEndpoint = endpoint.trim().replace(/\/$/, '');
+        if (!cleanEndpoint.startsWith('https://') || !accessKey.trim()) {
+            setAiTranslationText('Thông tin chưa hợp lệ. Cần URL HTTPS của Worker và Access Key.');
+            return;
+        }
+
+        try {
+            localStorage.setItem(AI_CONFIG_STORAGE_KEY, JSON.stringify({
+                endpoint: cleanEndpoint,
+                accessKey: accessKey.trim()
+            }));
+            setAiTranslationText('Đã lưu cấu hình AI. Đang dịch câu hiện tại...');
+            loadAiTranslation(currentIndex);
+        } catch (error) {
+            setAiTranslationText('Không thể lưu cấu hình trên trình duyệt này.');
+        }
+    }
+
+    function imageToBase64(blob) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                if (typeof reader.result !== 'string') {
+                    reject(new Error('Không đọc được ảnh câu hỏi.'));
+                    return;
+                }
+                const commaIndex = reader.result.indexOf(',');
+                if (commaIndex < 0) {
+                    reject(new Error('Định dạng ảnh không hợp lệ.'));
+                    return;
+                }
+                resolve(reader.result.slice(commaIndex + 1));
+            };
+            reader.onerror = () => reject(new Error('Không thể tải ảnh để dịch.'));
+            reader.readAsDataURL(blob);
+        });
+    }
+
+    async function loadAiTranslation(questionNumber) {
+        const requestId = ++aiTranslationRequestId;
+        if (aiTranslationController) aiTranslationController.abort();
+        aiTranslationController = new AbortController();
+
+        const cache = readAiTranslationCache();
+        const cachedTranslation = cache[String(questionNumber)];
+        if (cachedTranslation) {
+            setAiTranslationText(cachedTranslation);
+            return;
+        }
+
+        const config = readAiConfig();
+        if (!config.endpoint || !config.accessKey) {
+            setAiTranslationText('Chưa kết nối AI. Bấm “Cài đặt AI” để nhập URL Worker và Access Key. Sau khi cấu hình, AI sẽ tự dịch toàn bộ ảnh này.');
+            return;
+        }
+
+        setAiTranslationText('AI đang đọc ảnh và dịch toàn bộ câu hỏi cùng các lựa chọn. Vui lòng chờ...');
+        try {
+            const imageResponse = await fetch(modalImg.src, { signal: aiTranslationController.signal });
+            if (!imageResponse.ok) throw new Error('Không tải được ảnh câu hỏi.');
+            const imageBlob = await imageResponse.blob();
+            const mimeType = imageBlob.type || 'image/png';
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(mimeType)) {
+                throw new Error('Ảnh câu hỏi không thuộc định dạng PNG, JPG hoặc WebP.');
+            }
+
+            const imageBase64 = await imageToBase64(imageBlob);
+            const apiResponse = await fetch(config.endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-App-Access': config.accessKey
+                },
+                body: JSON.stringify({
+                    questionNumber,
+                    mimeType,
+                    imageBase64
+                }),
+                signal: aiTranslationController.signal
+            });
+
+            const result = await apiResponse.json().catch(() => ({}));
+            if (!apiResponse.ok) {
+                throw new Error(result.error || 'AI chưa thể dịch ảnh này. Hãy kiểm tra cấu hình Worker.');
+            }
+            if (!result.translation || typeof result.translation !== 'string') {
+                throw new Error('AI không trả về được bản dịch hợp lệ.');
+            }
+
+            cache[String(questionNumber)] = result.translation;
+            try {
+                localStorage.setItem(AI_TRANSLATION_CACHE_KEY, JSON.stringify(cache));
+            } catch (storageError) {
+                console.warn('Không thể lưu bộ nhớ đệm bản dịch:', storageError);
+            }
+
+            if (requestId === aiTranslationRequestId) {
+                setAiTranslationText(result.translation);
+            }
+        } catch (error) {
+            if (error.name === 'AbortError') return;
+            if (requestId === aiTranslationRequestId) {
+                setAiTranslationText('Không dịch được câu này: ' + error.message + '\nBạn có thể bấm Cài đặt AI để kiểm tra lại URL và Access Key.');
+            }
+        }
+    }
+
+    document.getElementById('btnAiSettings').addEventListener('click', configureAiTranslation);
+
     function openModal(index) {
         currentIndex = index;
         modalImg.src = `img-wdu/wdu (${currentIndex}).png`;
@@ -608,11 +840,14 @@
         updateMarkBtn();
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
+        loadAiTranslation(currentIndex);
     }
 
     function closeModal() {
         modal.classList.remove('active');
         document.body.style.overflow = 'auto';
+        aiTranslationRequestId++;
+        if (aiTranslationController) aiTranslationController.abort();
     }
 
     function navigateLearningQuestion(direction) {
