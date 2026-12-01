@@ -1,0 +1,143 @@
+const ALLOWED_ORIGIN = "https://vylc203-ai.github.io";
+const GEMINI_MODEL = "gemini-3.8-flash";
+
+function makeResponse(body, status, origin) {
+    const headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Vary": "Origin"
+    };
+
+    if (origin === ALLOWED_ORIGIN) {
+        headers["Access-Control-Allow-Origin"] = ALLOWED_ORIGIN;
+        headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
+        headers["Access-Control-Allow-Headers"] = "Content-Type, X-App-Access";
+        headers["Access-Control-Max-Age"] = "86400";
+    }
+
+    return new Response(JSON.stringify(body), { status, headers });
+}
+
+export default {
+    async fetch(request, env) {
+        const origin = request.headers.get("Origin") || "";
+
+        if (origin !== ALLOWED_ORIGIN) {
+            return new Response("Forbidden", { status: 403 });
+        }
+
+        if (request.method === "OPTIONS") {
+            return new Response(null, {
+                status: 204,
+                headers: {
+                    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+                    "Access-Control-Allow-Methods": "POST, OPTIONS",
+                    "Access-Control-Allow-Headers": "Content-Type, X-App-Access",
+                    "Access-Control-Max-Age": "86400",
+                    "Vary": "Origin"
+                }
+            });
+        }
+
+        if (request.method !== "POST") {
+            return makeResponse({ error: "Method not allowed." }, 405, origin);
+        }
+
+        if (!env.GEMINI_API_KEY || !env.APP_ACCESS_KEY) {
+            return makeResponse({ error: "Worker chưa được cấu hình đủ Secret." }, 503, origin);
+        }
+
+        const suppliedAccessKey = request.headers.get("X-App-Access") || "";
+        if (suppliedAccessKey !== env.APP_ACCESS_KEY) {
+            return makeResponse({ error: "Access Key không đúng." }, 401, origin);
+        }
+
+        try {
+            const body = await request.json();
+            const imageBase64 = body.imageBase64;
+            const mimeType = body.mimeType;
+            const questionNumber = Number(body.questionNumber);
+
+            if (!Number.isInteger(questionNumber) || questionNumber < 1 || questionNumber > 343) {
+                return makeResponse({ error: "Số câu hỏi không hợp lệ." }, 400, origin);
+            }
+
+            if (!["image/png", "image/jpeg", "image/webp"].includes(mimeType)) {
+                return makeResponse({ error: "Ảnh phải ở định dạng PNG, JPG hoặc WebP." }, 400, origin);
+            }
+
+            if (typeof imageBase64 !== "string" || imageBase64.length < 100 ||
+                imageBase64.length > 7 * 1024 * 1024 ||
+                !/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
+                return makeResponse({ error: "Dung lượng ảnh không hợp lệ hoặc quá lớn." }, 413, origin);
+            }
+
+            const prompt = `Bạn là trợ lý dịch tài liệu học WDU203c từ tiếng Anh sang tiếng Việt.
+
+Hãy đọc trực tiếp toàn bộ chữ nhìn thấy trong ảnh câu hỏi số ${questionNumber} và dịch đầy đủ sang tiếng Việt.
+
+YÊU CẦU BẮT BUỘC:
+1. Dịch toàn bộ câu hỏi, đoạn văn, chỉ dẫn, tiêu đề, chú thích và mọi phần chữ có liên quan.
+2. Dịch TẤT CẢ lựa chọn trả lời (A, B, C, D, E, F, TRUE/FALSE hoặc các lựa chọn khác), không được bỏ sót lựa chọn nào.
+3. Giữ nguyên thứ tự, nhãn lựa chọn, số liệu, công thức, tên riêng, từ khóa chuyên ngành và cấu trúc của đề.
+4. Trình bày rõ ràng theo dạng:
+   CÂU HỎI:
+   [bản dịch đầy đủ]
+
+   CÁC LỰA CHỌN:
+   A. [bản dịch]
+   B. [bản dịch]
+   ...
+5. Nếu ảnh có bảng, sơ đồ hoặc chữ trong hình, hãy mô tả/dịch phần chữ đọc được và giữ quan hệ giữa các mục.
+6. Không giải câu hỏi, không chọn đáp án đúng, không tự thêm kiến thức hoặc suy đoán phần chữ bị mờ. Chỗ không đọc rõ hãy ghi [không đọc rõ trong ảnh].
+7. Không tóm tắt. Mục tiêu là giúp người học hiểu toàn bộ đề bằng tiếng Việt.`;
+
+            const geminiResponse = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": env.GEMINI_API_KEY
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            role: "user",
+                            parts: [
+                                { text: prompt },
+                                { inline_data: { mime_type: mimeType, data: imageBase64 } }
+                            ]
+                        }],
+                        generationConfig: {
+                            temperature: 0.1,
+                            maxOutputTokens: 6000
+                        }
+                    })
+                }
+            );
+
+            const geminiData = await geminiResponse.json().catch(() => ({}));
+            if (!geminiResponse.ok) {
+                const providerMessage = geminiData?.error?.message || "Gemini API request failed.";
+                return makeResponse({
+                    error: "Gemini API báo lỗi: " + String(providerMessage).slice(0, 350)
+                }, 502, origin);
+            }
+
+            const translation = (geminiData?.candidates?.[0]?.content?.parts || [])
+                .map(part => part.text || "")
+                .join("\n")
+                .trim();
+
+            if (!translation) {
+                return makeResponse({ error: "AI không đọc được nội dung trong ảnh này." }, 422, origin);
+            }
+
+            return makeResponse({ translation }, 200, origin);
+        } catch (error) {
+            return makeResponse({
+                error: "Không xử lý được yêu cầu: " + String(error?.message || error).slice(0, 250)
+            }, 500, origin);
+        }
+    }
+};
