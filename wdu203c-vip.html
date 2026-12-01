@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Source VIP WDU203c - Chí Vỹ</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -210,6 +210,68 @@
         .review-img-box { background: #fff; padding: 20px; border-radius: 8px; max-width: 900px; width: 90%; color: #000; text-align: center; position: relative; }
         .review-img-box img { max-width: 100%; max-height: 70vh; object-fit: contain; border: 1px solid #ccc; margin: 15px 0; }
         .review-info { font-size: 16px; font-weight: bold; display: flex; justify-content: center; gap: 30px; margin-bottom: 10px; }
+        .quiz-feedback { display: none; max-width: 280px; font-size: 0.82rem; font-weight: 700; text-align: center; }
+        .quiz-feedback:not(:empty) { display: block; }
+        .quiz-feedback.correct { color: #34d399; }
+        .quiz-feedback.incorrect { color: #f87171; }
+        .quiz-feedback.unavailable { color: #fbbf24; }
+
+        @media (max-width: 768px) {
+            .top-bar { padding: 14px; flex-direction: column; align-items: stretch; gap: 12px; }
+            .top-bar > .btn-glass { justify-content: center; }
+            .top-actions { flex-wrap: wrap; justify-content: center; gap: 8px; }
+            .top-actions .btn-glass { flex: 1 1 145px; justify-content: center; padding: 9px 10px; font-size: 0.82rem; }
+            .header-section { padding: 18px 14px 28px; }
+            .gallery-container { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; padding: 0 12px 40px; }
+            .img-wrapper { height: 150px; }
+            .img-info { padding: 12px; }
+            .img-title { font-size: 0.95rem; }
+            .modal-content { height: 100vh; height: 100dvh; }
+            .modal-img { max-width: calc(100vw - 88px); max-height: calc(100dvh - 190px); }
+            .modal-btn { width: 40px; height: 40px; font-size: 1.1rem; }
+            .btn-prev { left: 5px; }
+            .btn-next { right: 5px; }
+            .btn-close { top: 10px; right: 10px; }
+            .modal-footer { bottom: 10px; max-width: calc(100vw - 16px); padding: 8px 10px; gap: 8px; border-radius: 16px; flex-wrap: wrap; justify-content: center; }
+            .modal-counter { width: 100%; text-align: center; margin: 0; }
+            .quiz-mode-controls { flex-wrap: wrap; justify-content: center; }
+            .quiz-feedback { width: 100%; max-width: none; }
+            .eos-top-bar { padding: 10px; flex-direction: column; gap: 10px; }
+            .eos-info-row { flex-wrap: wrap; gap: 6px 10px; font-size: 12px; }
+            .eos-timer-container { position: static; order: -1; transform: none; flex-direction: row; gap: 12px; }
+            .eos-flag { width: 52px; height: 34px; }
+            .eos-timer-wrapper { margin-top: 0; }
+            .eos-timer { font-size: 28px; }
+            .eos-workspace { padding: 0 8px; margin-top: 5px; }
+            .eos-exam-box { padding: 10px; min-height: 0; }
+            .eos-content-layout { flex-direction: column; gap: 10px; margin-top: 10px; }
+            .eos-options-panel { width: 100%; padding: 0; gap: 10px; }
+            .eos-options-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+            .eos-opt-label { grid-column: 1 / -1; margin: 0; text-align: left; }
+            .eos-opt-row { padding: 4px; gap: 6px; }
+            .btn-next-ques { align-self: flex-end; }
+            .eos-question-main { border-left: 0; border-top: 1px solid #ccc; padding: 10px 0 15px; }
+            .eos-question-main img { max-height: 50vh; }
+            .eos-footer-bar { padding: 10px; }
+            .eos-q-btn { width: 30px; height: 28px; }
+            .eos-footer-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+            .eos-finish-group { justify-content: center; }
+            .eos-footer-actions > div:last-child { display: flex; justify-content: flex-end; }
+            .eos-modal-box { width: calc(100vw - 20px); max-height: 90vh; }
+            .eos-modal-body { padding: 16px; }
+            .review-table th, .review-table td { padding: 8px; font-size: 12px; }
+            .review-img-box { width: calc(100vw - 24px); padding: 14px; }
+            .review-info { flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
+        }
+
+        @media (max-width: 420px) {
+            .super-title { font-size: 1.8rem; }
+            .gallery-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .btn-option { width: 32px; height: 32px; }
+            .btn-option-wide { width: auto; padding: 0 9px; }
+            .eos-options-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .eos-footer-actions > div:last-child { flex-wrap: wrap; gap: 8px; }
+        }
     </style>
 </head>
 <body>
@@ -264,6 +326,7 @@
                 <button class="btn-option btn-option-wide" data-opt="TRUE">TRUE</button>
                 <button class="btn-option btn-option-wide" data-opt="FALSE">FALSE</button>
             </div>
+            <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite"></div>
             <button class="btn-glass" id="btnMarkLearned" style="padding: 6px 16px; font-size: 0.85rem;"><i class="fa-solid fa-check"></i> <span>Đã hiểu</span></button>
         </div>
     </div>
@@ -272,7 +335,7 @@
     <div id="fptExamScreen">
         <div class="eos-top-bar">
             <div class="eos-info-group">
-                <div class="eos-info-row">Machine: <span>WIN-37DT46H7L6A</span> &nbsp;&nbsp; Student: <span>CE200285</span></div>
+                <div class="eos-info-row">Machine: <span>LOCAL-PRACTICE</span> &nbsp;&nbsp; Student: <span>Learner</span></div>
                 <div class="eos-info-row">Server: <span>Eng_EOS_02022</span> (Exam Code: <span>WDU203c</span>)</div>
                 <div class="eos-info-row">Duration: <span>60 minutes</span> &nbsp;&nbsp;&nbsp;&nbsp; Open Code: <input type="text" style="width: 80px;"> <button style="cursor: pointer; padding: 2px 6px;">Show Question</button></div>
                 <div class="eos-info-row">Q mark: <span style="color:#000080; font-weight:bold;">1</span> &nbsp;&nbsp;&nbsp;&nbsp; Total Marks: <span id="totalMarksText" style="color:#000080; font-weight:bold;">50</span> &nbsp;&nbsp;&nbsp;&nbsp; Font Size: <select><option>10</option><option>12</option></select></div>
@@ -388,7 +451,30 @@
 
     const TOTAL_IMAGES = 343;
     const STORAGE_KEY = 'wdu203c_vip_items';
-    let learnedItems = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
+
+    function loadLearnedItems() {
+        try {
+            const savedItems = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (!Array.isArray(savedItems)) return new Set();
+
+            return new Set(savedItems
+                .map(Number)
+                .filter(index => Number.isInteger(index) && index >= 1 && index <= TOTAL_IMAGES));
+        } catch (error) {
+            console.warn('Could not load saved learning progress:', error);
+            return new Set();
+        }
+    }
+
+    function saveLearnedItems() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedItems]));
+        } catch (error) {
+            console.warn('Could not save learning progress:', error);
+        }
+    }
+
+    let learnedItems = loadLearnedItems();
 
     document.addEventListener('DOMContentLoaded', () => {
         const gallery = document.getElementById('galleryContainer');
@@ -399,7 +485,7 @@
             const card = document.createElement('div');
             card.className = `img-card ${learnedItems.has(counter) ? 'learned' : ''}`;
             card.dataset.index = counter;
-            card.innerHTML = `<div class="img-wrapper"><img src="img-wdu/wdu (${counter}).png" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
+            card.innerHTML = `<div class="img-wrapper"><img src="img-wdu/wdu (${counter}).png" loading="lazy" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
             card.addEventListener('click', function() {
                 openModal(parseInt(this.dataset.index));
             });
@@ -411,7 +497,10 @@
 
         document.getElementById('searchInput').addEventListener('input', (e) => {
             const val = e.target.value.trim();
-            document.querySelectorAll('.img-card').forEach(card => card.style.display = (val === '' || card.dataset.index === val) ? 'flex' : 'none');
+            const normalizedValue = val === '' ? '' : String(Number(val));
+            document.querySelectorAll('.img-card').forEach(card => {
+                card.style.display = (normalizedValue === '' || card.dataset.index === normalizedValue) ? 'flex' : 'none';
+            });
         });
 
         document.getElementById('btnExamMode').addEventListener('click', () => {
@@ -432,7 +521,9 @@
                 btnToggleQuiz.classList.remove('active');
                 btnToggleQuiz.innerHTML = '<i class="fa-solid fa-gamepad"></i> <span>Luyện Thi: TẮT</span>';
                 document.getElementById('modalImg').classList.remove('reveal-answer');
+                document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
             }
+            updateQuizAvailability();
         });
     });
 
@@ -449,6 +540,7 @@
         modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_IMAGES}`;
         modalImg.classList.remove('reveal-answer');
         document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
+        updateQuizAvailability();
         updateMarkBtn();
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -464,6 +556,24 @@
         if (currentIndex > TOTAL_IMAGES) currentIndex = 1;
         if (currentIndex < 1) currentIndex = TOTAL_IMAGES;
         openModal(currentIndex);
+    }
+
+    function setQuizFeedback(message, state = '') {
+        quizFeedback.textContent = message;
+        quizFeedback.className = `quiz-feedback ${state}`.trim();
+    }
+
+    function updateQuizAvailability() {
+        const hasAnswer = Object.prototype.hasOwnProperty.call(ANSWERS_DATA, currentIndex);
+        document.querySelectorAll('.btn-option').forEach(btn => {
+            btn.disabled = isQuizMode && !hasAnswer;
+        });
+
+        if (isQuizMode && !hasAnswer) {
+            setQuizFeedback('Ảnh này không có đáp án chấm tự động. Bạn có thể tự đánh dấu đã học.', 'unavailable');
+        } else {
+            setQuizFeedback('');
+        }
     }
 
     document.getElementById('btnClose').addEventListener('click', closeModal);
@@ -522,28 +632,44 @@
     });
 
     document.querySelectorAll('.btn-option').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             if (!isQuizMode) return;
-            document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
-            e.target.classList.add('selected');
+
+            const correctAnswer = ANSWERS_DATA[currentIndex];
+            if (!correctAnswer) {
+                setQuizFeedback('Ảnh này không có đáp án chấm tự động.', 'unavailable');
+                return;
+            }
+
+            document.querySelectorAll('.btn-option').forEach(option => option.classList.remove('selected'));
+            btn.classList.add('selected');
             modalImg.classList.add('reveal-answer');
 
-            if (!learnedItems.has(currentIndex)) {
-                learnedItems.add(currentIndex);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedItems]));
-                updateProgress();
-                const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
-                if (card) {
-                    card.classList.add('learned');
-                    card.querySelector('.img-badge').textContent = 'Đã học';
+            if (btn.dataset.opt === correctAnswer) {
+                setQuizFeedback('Chính xác! Câu này đã được đánh dấu đã học.', 'correct');
+
+                if (!learnedItems.has(currentIndex)) {
+                    learnedItems.add(currentIndex);
+                    saveLearnedItems();
+                    updateProgress();
+
+                    const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
+                    if (card) {
+                        card.classList.add('learned');
+                        card.querySelector('.img-badge').textContent = 'Đã học';
+                    }
+                    updateMarkBtn();
                 }
-                updateMarkBtn();
+            } else {
+                setQuizFeedback('Chưa chính xác. Hãy xem đáp án trong ảnh rồi thử lại.', 'incorrect');
             }
         });
     });
 
     btnMarkLearned.addEventListener('click', () => {
         const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
+        if (!card) return;
+
         const badge = card.querySelector('.img-badge');
         if (learnedItems.has(currentIndex)) {
             learnedItems.delete(currentIndex);
@@ -554,7 +680,7 @@
             card.classList.add('learned');
             badge.textContent = 'Đã học';
         }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedItems]));
+        saveLearnedItems();
         updateMarkBtn();
         updateProgress();
     });
@@ -587,26 +713,56 @@
     let timerInterval;
     let timeLeftSeconds = 60 * 60;
 
+    function shuffleArray(items) {
+        const shuffled = [...items];
+        for (let index = shuffled.length - 1; index > 0; index--) {
+            const randomIndex = Math.floor(Math.random() * (index + 1));
+            [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+        }
+        return shuffled;
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeftSeconds / 60);
+        const seconds = timeLeftSeconds % 60;
+        document.getElementById('timerDisplay').innerText =
+            `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    let examSubmitted = false;
+
     function startExamSession() {
+        // Only entries with a declared answer are exam questions. Image-only items stay out.
+        const validList = Object.keys(ANSWERS_DATA)
+            .map(Number)
+            .filter(questionNumber =>
+                Number.isInteger(questionNumber) &&
+                questionNumber >= 1 &&
+                questionNumber <= TOTAL_IMAGES &&
+                ['A', 'B', 'C', 'D', 'E', 'F', 'TRUE', 'FALSE'].includes(ANSWERS_DATA[questionNumber])
+            );
+
+        if (validList.length === 0) {
+            alert('Chưa có câu hỏi nào được khai báo đáp án để tạo đề thi.');
+            return;
+        }
+
         document.getElementById('mainHomeView').style.display = 'none';
         document.getElementById('resultModal').style.display = 'none';
         document.getElementById('fptExamScreen').style.display = 'flex';
 
-        let validList = Object.keys(ANSWERS_DATA).map(Number);
-        validList.sort(() => Math.random() - 0.5);
-        examSequence = validList.slice(0, 50);
-
+        examSequence = shuffleArray(validList).slice(0, Math.min(50, validList.length));
         currentExamStep = 0;
         userExamAnswers = {};
+        examSubmitted = false;
         document.getElementById('totalMarksText').innerText = examSequence.length;
 
         timeLeftSeconds = 60 * 60;
+        updateTimerDisplay();
         clearInterval(timerInterval);
         timerInterval = setInterval(() => {
             timeLeftSeconds--;
-            let m = Math.floor(timeLeftSeconds / 60);
-            let s = timeLeftSeconds % 60;
-            document.getElementById('timerDisplay').innerText = `${m < 10 ? '0':''}${m}:${s < 10 ? '0':''}${s}`;
+            updateTimerDisplay();
             if (timeLeftSeconds <= 0) {
                 clearInterval(timerInterval);
                 submitExam();
@@ -652,12 +808,14 @@
     }
 
     function renderExamQuestion() {
+        if (!examSequence.length || currentExamStep < 0 || currentExamStep >= examSequence.length) return;
+
         let origIdx = examSequence[currentExamStep];
         document.getElementById('questionHeaderLabel').innerText = `Multiple choices ${currentExamStep + 1}/${examSequence.length}`;
         
         let imgEl = document.getElementById('examQuestionImg');
         imgEl.src = `img-wdu/wdu (${origIdx}).png`;
-        imgEl.onerror = function() { this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
+        imgEl.onerror = function() { this.onerror = null; this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
 
         document.querySelectorAll('input[name="eosChoice"]').forEach(radio => {
             radio.checked = (userExamAnswers[origIdx] === radio.value);
@@ -665,6 +823,8 @@
     }
 
     function saveCurrentAnswer() {
+        if (!examSequence.length || currentExamStep < 0 || currentExamStep >= examSequence.length) return;
+
         let origIdx = examSequence[currentExamStep];
         let checked = document.querySelector('input[name="eosChoice"]:checked');
         if (checked) userExamAnswers[origIdx] = checked.value;
@@ -702,6 +862,8 @@
     }
 
     function submitExam() {
+        if (examSubmitted || examSequence.length === 0) return;
+        examSubmitted = true;
         clearInterval(timerInterval);
         saveCurrentAnswer();
 
