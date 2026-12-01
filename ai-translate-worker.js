@@ -1,5 +1,5 @@
 const ALLOWED_ORIGIN = "https://vylcce200285-ai.github.io";
-const GEMINI_MODEL = "gemini-3.8-flash";
+const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 const GEMINI_API_REVISION = "2026-05-20";
 
 function makeResponse(body, status, origin) {
@@ -93,41 +93,71 @@ YÊU CẦU BẮT BUỘC:
 6. Không giải câu hỏi, không chọn đáp án đúng, không tự thêm kiến thức hoặc suy đoán phần chữ bị mờ. Chỗ không đọc rõ hãy ghi [không đọc rõ trong ảnh].
 7. Không tóm tắt. Mục tiêu là giúp người học hiểu toàn bộ đề bằng tiếng Việt.`;
 
-            const geminiResponse = await fetch(
-                "https://generativelanguage.googleapis.com/v1beta/interactions",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "x-goog-api-key": env.GEMINI_API_KEY,
-                        "Api-Revision": GEMINI_API_REVISION
-                    },
-                    body: JSON.stringify({
-                        model: GEMINI_MODEL,
-                        store: false,
-                        input: [
-                            { type: "text", text: prompt },
-                            { type: "image", data: imageBase64, mime_type: mimeType }
-                        ]
-                    })
-                }
-            );
+            let translation = "";
+            let lastProviderError = "";
+            let lastProviderStatus = 502;
 
-            const geminiData = await geminiResponse.json().catch(() => ({}));
-            if (!geminiResponse.ok) {
-                const providerMessage = geminiData?.error?.message || "Gemini API request failed.";
-                return makeResponse({
-                    error: "Gemini API báo lỗi: " + String(providerMessage).slice(0, 350)
-                }, 502, origin);
+            for (const model of GEMINI_MODELS) {
+                let geminiResponse;
+
+                try {
+                    geminiResponse = await fetch(
+                        "https://generativelanguage.googleapis.com/v1beta/interactions",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "x-goog-api-key": env.GEMINI_API_KEY,
+                                "Api-Revision": GEMINI_API_REVISION
+                            },
+                            body: JSON.stringify({
+                                model,
+                                store: false,
+                                input: [
+                                    { type: "text", text: prompt },
+                                    { type: "image", data: imageBase64, mime_type: mimeType }
+                                ]
+                            })
+                        }
+                    );
+                } catch (networkError) {
+                    lastProviderError = String(networkError?.message || networkError);
+                    lastProviderStatus = 502;
+                    continue;
+                }
+
+                const geminiData = await geminiResponse.json().catch(() => ({}));
+                if (!geminiResponse.ok) {
+                    lastProviderError = geminiData?.error?.message || "Gemini API request failed.";
+                    lastProviderStatus = geminiResponse.status;
+
+                    // Try the lighter backup model for temporary capacity or server errors.
+                    if ([429, 500, 502, 503, 504].includes(geminiResponse.status)) {
+                        continue;
+                    }
+
+                    return makeResponse({
+                        error: "Gemini API báo lỗi (" + model + "): " + String(lastProviderError).slice(0, 350)
+                    }, 502, origin);
+                }
+
+                translation = (geminiData?.steps || [])
+                    .filter(step => step.type === "model_output")
+                    .flatMap(step => step.content || [])
+                    .filter(part => part.type === "text")
+                    .map(part => part.text || "")
+                    .join("\n")
+                    .trim();
+
+                if (translation) break;
+                lastProviderError = "AI không trả về nội dung văn bản.";
             }
 
-            const translation = (geminiData?.steps || [])
-                .filter(step => step.type === "model_output")
-                .flatMap(step => step.content || [])
-                .filter(part => part.type === "text")
-                .map(part => part.text || "")
-                .join("\n")
-                .trim();
+            if (!translation) {
+                return makeResponse({
+                    error: "Hai model Gemini hiện chưa xử lý được yêu cầu. Có thể dịch vụ đang quá tải hoặc đã chạm giới hạn sử dụng. Thử lại sau ít phút. Chi tiết: " + String(lastProviderError).slice(0, 250)
+                }, 503, origin);
+            }
 
             if (!translation) {
                 return makeResponse({ error: "AI không đọc được nội dung trong ảnh này." }, 422, origin);
