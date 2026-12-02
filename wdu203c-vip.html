@@ -734,7 +734,8 @@
     const TOTAL_IMAGES = 358;
     // Question numbers match image file numbers: question 1 uses wdu (1).png.
     function getWduImagePath(questionNumber) {
-        const fileNumber = Number(questionNumber);
+        // The image folder is numbered in reverse: file 358 is question 1.
+        const fileNumber = TOTAL_IMAGES + 1 - Number(questionNumber);
         return `img-wdu/wdu (${fileNumber}).png`;
     }
     const STORAGE_KEY = 'wdu203c_vip_items';
