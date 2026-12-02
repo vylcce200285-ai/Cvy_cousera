@@ -1,9 +1,11 @@
 /**
  * Warm up shared OCR + Vietnamese translations for WDU203c.
  *
- * Required environment variables:
- *   WDU_WORKER_URL     Cloudflare Worker URL
+ * Required environment variable:
  *   WDU_APP_ACCESS_KEY The same APP_ACCESS_KEY configured in the Worker
+ *
+ * Optional:
+ *   WDU_WORKER_URL     Overrides the default Cloudflare Worker URL
  *
  * Optional:
  *   WDU_START=1
@@ -75,13 +77,14 @@ for (let questionNumber = START; questionNumber <= END; questionNumber++) {
             questionNumber,
             source: data.source || "unknown",
             cached: Boolean(data.cached),
+            sharedCache: Boolean(data.sharedCache),
             extractedText: data.extractedText || "",
             translation: data.translation
         };
 
         results.push(item);
         console.log(
-            `  OK | source: ${item.source} | cache hit: ${item.cached} | ${item.translation.length} translated characters`
+            `  OK | source: ${item.source} | cache hit: ${item.cached} | shared KV: ${item.sharedCache} | ${item.translation.length} translated characters`
         );
     } catch (error) {
         console.error(`  FAILED | ${error.message}`);
