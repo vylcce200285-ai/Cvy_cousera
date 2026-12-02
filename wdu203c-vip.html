@@ -732,12 +732,13 @@
     };
 
     const TOTAL_IMAGES = 358;
-    // Keep website question numbers aligned with the original image filenames.
+    // Reverse the file sequence: website question 1 uses wdu (358).png.
     function getWduImagePath(questionNumber) {
-        const fileNumber = Number(questionNumber);
-        if (!Number.isInteger(fileNumber) || fileNumber < 1 || fileNumber > TOTAL_IMAGES) {
+        const question = Number(questionNumber);
+        if (!Number.isInteger(question) || question < 1 || question > TOTAL_IMAGES) {
             return '';
         }
+        const fileNumber = TOTAL_IMAGES + 1 - question;
         return `img-wdu/wdu (${fileNumber}).png`;
     }
     const STORAGE_KEY = 'wdu203c_vip_items';
