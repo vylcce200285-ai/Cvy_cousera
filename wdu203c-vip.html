@@ -732,9 +732,9 @@
     };
 
     const TOTAL_IMAGES = 358;
-    // File names are reversed: wdu (358).png is question 1, and wdu (1).png is question 358.
+    // Question numbers match image file numbers: question 1 uses wdu (1).png.
     function getWduImagePath(questionNumber) {
-        const fileNumber = TOTAL_IMAGES + 1 - Number(questionNumber);
+        const fileNumber = Number(questionNumber);
         return `img-wdu/wdu (${fileNumber}).png`;
     }
     const STORAGE_KEY = 'wdu203c_vip_items';
