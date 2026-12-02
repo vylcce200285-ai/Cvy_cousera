@@ -38,6 +38,24 @@
         .btn-quiz.active { background: rgba(59, 130, 246, 0.2); color: var(--primary); border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow); }
         .btn-exam { background: linear-gradient(135deg, #ef4444, #b91c1c); border: none; color: white; }
         .btn-exam:hover { background: #dc2626; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4); transform: translateY(-2px); }
+        .btn-range-exam { background: linear-gradient(135deg, #6532d2, #4f46e5); border: none; color: #fff; }
+        .btn-range-exam:hover { background: #5b35c5; box-shadow: 0 4px 20px rgba(101, 50, 210, 0.4); transform: translateY(-2px); }
+
+        .range-exam-overlay { position: fixed; inset: 0; z-index: 9998; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px); }
+        .range-exam-panel { width: min(480px, 100%); padding: 26px; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 20px; background: #101b32; color: #f8fafc; box-shadow: 0 24px 70px rgba(0,0,0,0.45); }
+        .range-exam-panel h2 { margin: 0 0 8px; font-size: 1.35rem; }
+        .range-exam-description { margin: 0 0 22px; color: #aab8cf; font-size: 0.9rem; line-height: 1.5; }
+        .range-exam-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .range-exam-field { display: flex; flex-direction: column; gap: 7px; color: #dbeafe; font-size: 0.88rem; font-weight: 700; }
+        .range-exam-field input { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid #475569; border-radius: 10px; outline: none; background: #0b1222; color: #fff; font-size: 1rem; }
+        .range-exam-field input:focus { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,0.18); }
+        .range-exam-preview { margin: 17px 0 8px; color: #c4b5fd; font-size: 0.9rem; font-weight: 700; }
+        .range-exam-hint { margin: 0; color: #94a3b8; font-size: 0.8rem; line-height: 1.5; }
+        .range-exam-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+        .range-exam-actions button { min-height: 42px; padding: 0 17px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .range-exam-cancel { border: 1px solid #475569; background: transparent; color: #e2e8f0; }
+        .range-exam-start { border: 1px solid #7651d5; background: #6532d2; color: #fff; }
+        .range-exam-start:hover { background: #7547df; }
 
         .header-section { text-align: center; padding: 20px 20px 40px; }
         .super-title { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; text-transform: uppercase; letter-spacing: -1px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.2)); }
@@ -488,6 +506,7 @@
             <a href="index.html" class="btn-glass"><i class="fa-solid fa-arrow-left"></i> Về trang chủ</a>
             <div class="top-actions">
                 <button id="btnExamMode" class="btn-glass btn-exam"><i class="fa-solid fa-file-signature"></i> <span>Thi Thử EOS (50 Câu)</span></button>
+                <button id="btnRangeExam" class="btn-glass btn-range-exam"><i class="fa-solid fa-list-ol"></i> <span>Thi Theo Khoảng Câu</span></button>
                 <button id="btnToggleQuiz" class="btn-glass btn-quiz"><i class="fa-solid fa-gamepad"></i> <span>Luyện Thi: TẮT</span></button>
                 <button id="btnMusic" class="btn-glass btn-music"><i class="fa-solid fa-music"></i> <span>Lo-Fi: TẮT</span></button>
             </div>
@@ -542,13 +561,37 @@
         </div>
     </div>
 
+    <!-- Thi theo khoảng câu -->
+    <div class="range-exam-overlay" id="rangeExamSetup" role="dialog" aria-modal="true" aria-labelledby="rangeExamTitle">
+        <div class="range-exam-panel">
+            <h2 id="rangeExamTitle"><i class="fa-solid fa-list-ol"></i> Thi theo khoảng câu</h2>
+            <p class="range-exam-description">Chọn phạm vi câu hỏi bạn muốn luyện. Hệ thống sẽ lấy tất cả câu có đáp án trong phạm vi đó và xáo trộn thứ tự như bài thi EOS.</p>
+            <div class="range-exam-fields">
+                <label class="range-exam-field" for="rangeStartQuestion">
+                    Câu bắt đầu
+                    <input type="number" id="rangeStartQuestion" min="1" max="343" value="1" inputmode="numeric">
+                </label>
+                <label class="range-exam-field" for="rangeEndQuestion">
+                    Câu kết thúc
+                    <input type="number" id="rangeEndQuestion" min="1" max="343" value="50" inputmode="numeric">
+                </label>
+            </div>
+            <p class="range-exam-preview" id="rangeExamPreview" aria-live="polite">Đang kiểm tra số câu khả dụng...</p>
+            <p class="range-exam-hint">Các ảnh chưa được khai báo đáp án sẽ tự động bỏ qua. Số câu thi không bị giới hạn 50 câu.</p>
+            <div class="range-exam-actions">
+                <button type="button" class="range-exam-cancel" id="btnCloseRangeExam">Hủy</button>
+                <button type="button" class="range-exam-start" id="btnStartRangeExam"><i class="fa-solid fa-play"></i> Bắt đầu thi</button>
+            </div>
+        </div>
+    </div>
+
     <!-- GIAO DIỆN THI THỬ FPT EOS (FULL 2 BÊN SÁT MÉP) -->
     <div id="fptExamScreen">
         <div class="eos-top-bar">
             <div class="eos-info-group">
                 <div class="eos-info-row">Machine: <span>LOCAL-PRACTICE</span> &nbsp;&nbsp; Student: <span>Learner</span></div>
                 <div class="eos-info-row">Server: <span>Eng_EOS_02022</span> (Exam Code: <span>WDU203c</span>)</div>
-                <div class="eos-info-row">Duration: <span>60 minutes</span> &nbsp;&nbsp;&nbsp;&nbsp; Open Code: <input type="text" style="width: 80px;"> <button style="cursor: pointer; padding: 2px 6px;">Show Question</button></div>
+                <div class="eos-info-row">Duration: <span id="examDurationText">60 minutes</span> &nbsp;&nbsp;&nbsp;&nbsp; Open Code: <input type="text" style="width: 80px;"> <button style="cursor: pointer; padding: 2px 6px;">Show Question</button></div>
                 <div class="eos-info-row">Q mark: <span style="color:#000080; font-weight:bold;">1</span> &nbsp;&nbsp;&nbsp;&nbsp; Total Marks: <span id="totalMarksText" style="color:#000080; font-weight:bold;">50</span> &nbsp;&nbsp;&nbsp;&nbsp; Font Size: <select><option>10</option><option>12</option></select></div>
             </div>
             <div class="eos-timer-container">
@@ -636,7 +679,7 @@
                 </div>
             </div>
             <div class="eos-modal-footer">
-                <button class="btn-blue" onclick="startExamSession()">Làm Đề Khác</button>
+                <button class="btn-blue" onclick="startAnotherExam()">Làm Đề Khác</button>
                 <button class="btn-gray" onclick="exitExam()">Về Trang Chủ</button>
             </div>
         </div>
@@ -715,10 +758,19 @@
         });
 
         document.getElementById('btnExamMode').addEventListener('click', () => {
-            let validCount = Object.keys(ANSWERS_DATA).length;
+            const validCount = getValidExamQuestions().length;
             if (confirm(`Hệ thống sẽ chọn ngẫu nhiên tối đa 50 câu có đáp án chuẩn (${validCount} câu khả dụng). Bắt đầu thi thử EOS ngay chứ?`)) {
                 startExamSession();
             }
+        });
+
+        document.getElementById('btnRangeExam').addEventListener('click', openRangeExamSetup);
+        document.getElementById('btnCloseRangeExam').addEventListener('click', closeRangeExamSetup);
+        document.getElementById('btnStartRangeExam').addEventListener('click', startRangeExamSession);
+        document.getElementById('rangeStartQuestion').addEventListener('input', updateRangeExamPreview);
+        document.getElementById('rangeEndQuestion').addEventListener('input', updateRangeExamPreview);
+        document.getElementById('rangeExamSetup').addEventListener('click', (event) => {
+            if (event.target.id === 'rangeExamSetup') closeRangeExamSetup();
         });
 
         const btnToggleQuiz = document.getElementById('btnToggleQuiz');
@@ -1157,35 +1209,72 @@
     }
 
     let examSubmitted = false;
+    let currentExamMode = 'eos';
+    let currentRangeStart = 1;
+    let currentRangeEnd = 50;
 
-    function startExamSession() {
-        // Only entries with a declared answer are exam questions. Image-only items stay out.
-        const validList = Object.keys(ANSWERS_DATA)
+    function getValidExamQuestions(startQuestion = 1, endQuestion = TOTAL_IMAGES) {
+        return Object.keys(ANSWERS_DATA)
             .map(Number)
             .filter(questionNumber =>
                 Number.isInteger(questionNumber) &&
+                questionNumber >= startQuestion &&
+                questionNumber <= endQuestion &&
                 questionNumber >= 1 &&
                 questionNumber <= TOTAL_IMAGES &&
                 ['A', 'B', 'C', 'D', 'E', 'F', 'TRUE', 'FALSE'].includes(ANSWERS_DATA[questionNumber])
             );
+    }
 
-        if (validList.length === 0) {
-            alert('Chưa có câu hỏi nào được khai báo đáp án để tạo đề thi.');
+    function openRangeExamSetup() {
+        document.getElementById('rangeExamSetup').style.display = 'flex';
+        updateRangeExamPreview();
+    }
+
+    function closeRangeExamSetup() {
+        document.getElementById('rangeExamSetup').style.display = 'none';
+    }
+
+    function updateRangeExamPreview() {
+        const startValue = Number(document.getElementById('rangeStartQuestion').value);
+        const endValue = Number(document.getElementById('rangeEndQuestion').value);
+        const preview = document.getElementById('rangeExamPreview');
+
+        if (!Number.isInteger(startValue) || !Number.isInteger(endValue) ||
+            startValue < 1 || endValue > TOTAL_IMAGES || endValue < 1 ||
+            startValue > TOTAL_IMAGES || startValue > endValue) {
+            preview.textContent = `Vui lòng chọn khoảng từ 1 đến ${TOTAL_IMAGES}, trong đó câu bắt đầu không lớn hơn câu kết thúc.`;
+            return;
+        }
+
+        const count = getValidExamQuestions(startValue, endValue).length;
+        preview.textContent = `Có ${count} câu có đáp án trong khoảng ${startValue}–${endValue}.`;
+    }
+
+    function launchExamSession(questionList) {
+        if (!Array.isArray(questionList) || questionList.length === 0) {
+            alert('Khoảng câu này chưa có câu hỏi được khai báo đáp án.');
             return;
         }
 
         document.getElementById('mainHomeView').style.display = 'none';
+        document.getElementById('rangeExamSetup').style.display = 'none';
         document.getElementById('resultModal').style.display = 'none';
         document.getElementById('fptExamScreen').style.display = 'flex';
 
-        examSequence = shuffleArray(validList).slice(0, Math.min(50, validList.length));
+        examSequence = [...questionList];
         currentExamStep = 0;
         userExamAnswers = {};
         examSubmitted = false;
         document.getElementById('totalMarksText').innerText = examSequence.length;
 
-        timeLeftSeconds = 60 * 60;
+        // Keep the EOS ratio: 60 minutes for 50 questions.
+        const examDurationMinutes = Math.max(1, Math.ceil(examSequence.length * 60 / 50));
+        document.getElementById('examDurationText').innerText = `${examDurationMinutes} minutes`;
+        timeLeftSeconds = examDurationMinutes * 60;
+        document.getElementById('chkFinish').checked = false;
         updateTimerDisplay();
+
         clearInterval(timerInterval);
         timerInterval = setInterval(() => {
             timeLeftSeconds--;
@@ -1198,6 +1287,50 @@
 
         renderExamQuestion();
         renderQuestionGrid();
+    }
+
+    function startExamSession() {
+        const validList = getValidExamQuestions();
+        if (validList.length === 0) {
+            alert('Chưa có câu hỏi nào được khai báo đáp án để tạo đề thi.');
+            return;
+        }
+
+        currentExamMode = 'eos';
+        launchExamSession(shuffleArray(validList).slice(0, Math.min(50, validList.length)));
+    }
+
+    function startRangeExamSession() {
+        const startQuestion = Number(document.getElementById('rangeStartQuestion').value);
+        const endQuestion = Number(document.getElementById('rangeEndQuestion').value);
+
+        if (!Number.isInteger(startQuestion) || !Number.isInteger(endQuestion) ||
+            startQuestion < 1 || endQuestion > TOTAL_IMAGES ||
+            endQuestion < 1 || startQuestion > TOTAL_IMAGES ||
+            startQuestion > endQuestion) {
+            alert(`Vui lòng nhập khoảng câu hợp lệ từ 1 đến ${TOTAL_IMAGES}.`);
+            return;
+        }
+
+        const validList = getValidExamQuestions(startQuestion, endQuestion);
+        if (validList.length === 0) {
+            alert('Trong khoảng câu bạn chọn không có câu nào được khai báo đáp án.');
+            return;
+        }
+
+        currentExamMode = 'range';
+        currentRangeStart = startQuestion;
+        currentRangeEnd = endQuestion;
+        launchExamSession(shuffleArray(validList));
+    }
+
+    function startAnotherExam() {
+        if (currentExamMode === 'range') {
+            const validList = getValidExamQuestions(currentRangeStart, currentRangeEnd);
+            launchExamSession(shuffleArray(validList));
+            return;
+        }
+        startExamSession();
     }
 
     function exitExam() {
