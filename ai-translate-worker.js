@@ -20,7 +20,7 @@ function getGitHubHeaders(token) {
 }
 
 function decodeGitHubFileContent(encodedContent) {
-    const binary = atob(String(encodedContent || "").replace(/\\s/g, ""));
+    const binary = atob(String(encodedContent || "").replace(/\s/g, ""));
     const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
     return new TextDecoder().decode(bytes);
 }
@@ -144,8 +144,8 @@ export default {
             return makeResponse({ error: "Method not allowed." }, 405, origin);
         }
 
-        if (!env.GEMINI_API_KEY || !env.APP_ACCESS_KEY) {
-            return makeResponse({ error: "Worker chưa được cấu hình đủ Secret." }, 503, origin);
+        if (!env.APP_ACCESS_KEY) {
+            return makeResponse({ error: "Worker chưa được cấu hình APP_ACCESS_KEY." }, 503, origin);
         }
 
         const suppliedAccessKey = request.headers.get("X-App-Access") || "";
@@ -161,16 +161,6 @@ export default {
 
             if (!Number.isInteger(questionNumber) || questionNumber < 1 || questionNumber > 343) {
                 return makeResponse({ error: "Số câu hỏi không hợp lệ." }, 400, origin);
-            }
-
-            if (!["image/png", "image/jpeg", "image/webp"].includes(mimeType)) {
-                return makeResponse({ error: "Ảnh phải ở định dạng PNG, JPG hoặc WebP." }, 400, origin);
-            }
-
-            if (typeof imageBase64 !== "string" || imageBase64.length < 100 ||
-                imageBase64.length > 7 * 1024 * 1024 ||
-                !/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
-                return makeResponse({ error: "Dung lượng ảnh không hợp lệ hoặc quá lớn." }, 413, origin);
             }
 
             // Reuse a shared translation committed to the repository before calling Gemini.
@@ -189,6 +179,23 @@ export default {
                     // GitHub cache is optional. Continue with Gemini if GitHub is temporarily unavailable.
                     console.warn("GitHub translation cache read failed:", cacheReadError);
                 }
+            }
+
+            // Shared translations can still be served even if the Gemini key is temporarily unavailable.
+            if (!env.GEMINI_API_KEY) {
+                return makeResponse({
+                    error: "Worker chưa được cấu hình GEMINI_API_KEY và câu này chưa có trong kho bản dịch chung."
+                }, 503, origin);
+            }
+
+            if (!["image/png", "image/jpeg", "image/webp"].includes(mimeType)) {
+                return makeResponse({ error: "Ảnh phải ở định dạng PNG, JPG hoặc WebP." }, 400, origin);
+            }
+
+            if (typeof imageBase64 !== "string" || imageBase64.length < 100 ||
+                imageBase64.length > 7 * 1024 * 1024 ||
+                !/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
+                return makeResponse({ error: "Dung lượng ảnh không hợp lệ hoặc quá lớn." }, 413, origin);
             }
 
             const prompt = `Bạn là trợ lý dịch tài liệu học WDU203c từ tiếng Anh sang tiếng Việt.
