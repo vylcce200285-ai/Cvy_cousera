@@ -270,21 +270,26 @@ export default {
             const cacheKey = await getCacheKey(questionNumber, mimeType, imageBase64);
 
             if (env.TRANSLATION_CACHE) {
-                const cachedValue = await env.TRANSLATION_CACHE.get(cacheKey);
-                if (cachedValue) {
-                    try {
-                        const cached = JSON.parse(cachedValue);
-                        if (typeof cached.translation === "string" && cached.translation.trim()) {
-                            return makeResponse({
-                                translation: cached.translation,
-                                source: cached.source || "shared-cache",
-                                cached: true,
-                                sharedCache: true
-                            }, 200, origin);
+                try {
+                    const cachedValue = await env.TRANSLATION_CACHE.get(cacheKey);
+                    if (cachedValue) {
+                        try {
+                            const cached = JSON.parse(cachedValue);
+                            if (typeof cached.translation === "string" && cached.translation.trim()) {
+                                return makeResponse({
+                                    translation: cached.translation,
+                                    source: cached.source || "shared-cache",
+                                    cached: true,
+                                    sharedCache: true
+                                }, 200, origin);
+                            }
+                        } catch (cacheError) {
+                            // Ignore a malformed cache entry and regenerate the translation.
                         }
-                    } catch (cacheError) {
-                        // Ignore a malformed cache entry and regenerate the translation.
                     }
+                } catch (cacheReadError) {
+                    // A temporary cache read issue should not block translation.
+                    console.warn("Translation KV read failed:", cacheReadError);
                 }
             }
 
@@ -309,20 +314,27 @@ export default {
                 }, 503, origin);
             }
 
+            let sharedCache = false;
             if (env.TRANSLATION_CACHE) {
-                await env.TRANSLATION_CACHE.put(cacheKey, JSON.stringify({
-                    translation: result.translation,
-                    source,
-                    questionNumber,
-                    savedAt: new Date().toISOString()
-                }));
+                try {
+                    await env.TRANSLATION_CACHE.put(cacheKey, JSON.stringify({
+                        translation: result.translation,
+                        source,
+                        questionNumber,
+                        savedAt: new Date().toISOString()
+                    }));
+                    sharedCache = true;
+                } catch (cacheWriteError) {
+                    // Return a valid translation even when saving to KV temporarily fails.
+                    console.warn("Translation KV write failed:", cacheWriteError);
+                }
             }
 
             return makeResponse({
                 translation: result.translation,
                 source,
                 cached: false,
-                sharedCache: Boolean(env.TRANSLATION_CACHE),
+                sharedCache,
                 extractedText: result.extractedText || ""
             }, 200, origin);
         } catch (error) {
