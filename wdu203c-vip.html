@@ -1301,6 +1301,17 @@
     let currentRangeStart = 1;
     let currentRangeEnd = 50;
 
+    function isValidAnswerKey(questionNumber) {
+        const answer = ANSWERS_DATA[questionNumber];
+        const values = Array.isArray(answer) ? answer : [answer];
+        const allowedValues = ['A', 'B', 'C', 'D', 'E', 'F', 'TRUE', 'FALSE'];
+
+        return values.length >= 1 &&
+            values.length <= 2 &&
+            values.every(value => allowedValues.includes(value)) &&
+            new Set(values).size === values.length;
+    }
+
     function getValidExamQuestions(startQuestion = 1, endQuestion = TOTAL_IMAGES) {
         return Object.keys(ANSWERS_DATA)
             .map(Number)
@@ -1310,7 +1321,7 @@
                 questionNumber <= endQuestion &&
                 questionNumber >= 1 &&
                 questionNumber <= TOTAL_IMAGES &&
-                ['A', 'B', 'C', 'D', 'E', 'F', 'TRUE', 'FALSE'].includes(ANSWERS_DATA[questionNumber])
+                isValidAnswerKey(questionNumber)
             );
     }
 
