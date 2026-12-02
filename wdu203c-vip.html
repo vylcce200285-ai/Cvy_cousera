@@ -428,7 +428,12 @@
             margin-bottom: 14px;
             flex-shrink: 0;
         }
-        .ai-settings-btn {
+        .ai-translation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .ai-action-btn {
             flex-shrink: 0;
             border: 1px solid rgba(147, 197, 253, 0.4);
             border-radius: 8px;
@@ -490,7 +495,7 @@
                 padding: 10px 11px;
             }
             .ai-translation-heading { font-size: 0.72rem; margin-bottom: 8px; }
-            .ai-settings-btn { padding: 6px 8px; font-size: 0.72rem; }
+            .ai-action-btn { padding: 6px 8px; font-size: 0.72rem; }
             .ai-translation-content { font-size: 0.82rem; line-height: 1.45; }
         }
 
@@ -538,7 +543,10 @@
             <section class="ai-translation-panel" id="aiTranslationPanel" aria-live="polite">
                 <div class="ai-translation-heading">
                     <span><i class="fa-solid fa-language"></i> AI DỊCH TOÀN BỘ CÂU HỎI</span>
-                    <button type="button" class="ai-settings-btn" id="btnAiSettings">Cài đặt AI</button>
+                    <div class="ai-translation-actions">
+                        <button type="button" class="ai-action-btn" id="btnAiRetry" hidden>Thử lại</button>
+                        <button type="button" class="ai-action-btn" id="btnAiSettings">Cài đặt AI</button>
+                    </div>
                 </div>
                 <div class="ai-translation-content" id="aiTranslationContent">Khi mở câu hỏi, AI sẽ đọc và dịch toàn bộ nội dung trong ảnh tại đây.</div>
             </section>
@@ -789,9 +797,7 @@
             updateQuizAvailability();
 
             if (isQuizMode) {
-                aiTranslationRequestId++;
-                clearAiTranslationSchedule();
-                if (aiTranslationController) aiTranslationController.abort();
+                cancelAiTranslationView();
                 setAiTranslationText('');
             } else if (modal.classList.contains('active')) {
                 loadAiTranslation(currentIndex);
@@ -818,52 +824,72 @@
 
     const AI_CONFIG_STORAGE_KEY = 'wdu203c_ai_config_v1';
     const AI_TRANSLATION_CACHE_KEY = 'wdu203c_ai_translations_v1';
-    const aiTranslationContent = document.getElementById('aiTranslationContent');
-    let aiTranslationRequestId = 0;
-    let aiTranslationController = null;
-    let aiTranslationScheduleTimer = null;
     const AI_TRANSLATION_MIN_INTERVAL_MS = 5000;
     const AI_TRANSLATION_LAST_REQUEST_KEY = 'wdu203c_ai_last_request_v1';
     const AI_TRANSLATION_COOLDOWN_KEY = 'wdu203c_ai_cooldown_until_v1';
+    const aiTranslationContent = document.getElementById('aiTranslationContent');
+    const btnAiRetry = document.getElementById('btnAiRetry');
+    const aiTranslations = new Map();
+    const pendingAiTranslations = new Map();
+    let aiTranslationController = null;
+    let aiTranslationScheduleTimer = null;
+    let aiTranslationLastRequestAt = 0;
+    let aiTranslationCooldownUntil = 0;
 
-    function clearAiTranslationSchedule() {
-        if (aiTranslationScheduleTimer !== null) {
-            clearTimeout(aiTranslationScheduleTimer);
-            aiTranslationScheduleTimer = null;
-        }
+    function cancelAiTranslationView() {
+        clearTimeout(aiTranslationScheduleTimer);
+        aiTranslationScheduleTimer = null;
+        aiTranslationController?.abort();
+        aiTranslationController = null;
     }
 
     function getAiTranslationWaitMs() {
+        let lastRequestAt = aiTranslationLastRequestAt;
+        let cooldownUntil = aiTranslationCooldownUntil;
         try {
-            const lastRequestAt = Number(localStorage.getItem(AI_TRANSLATION_LAST_REQUEST_KEY)) || 0;
-            const cooldownUntil = Number(localStorage.getItem(AI_TRANSLATION_COOLDOWN_KEY)) || 0;
-            const intervalWait = Math.max(0, AI_TRANSLATION_MIN_INTERVAL_MS - (Date.now() - lastRequestAt));
-            const providerWait = Math.max(0, cooldownUntil - Date.now());
-            return Math.max(intervalWait, providerWait);
+            lastRequestAt = Math.max(lastRequestAt, Number(localStorage.getItem(AI_TRANSLATION_LAST_REQUEST_KEY)) || 0);
+            cooldownUntil = Math.max(cooldownUntil, Number(localStorage.getItem(AI_TRANSLATION_COOLDOWN_KEY)) || 0);
         } catch (error) {
-            return 0;
+            // Keep pacing the requests when browser storage is unavailable.
         }
+        return Math.max(0, Math.max(lastRequestAt + AI_TRANSLATION_MIN_INTERVAL_MS, cooldownUntil) - Date.now());
     }
 
     function readAiConfig() {
         try {
-            return JSON.parse(localStorage.getItem(AI_CONFIG_STORAGE_KEY) || '{}');
+            return JSON.parse(localStorage.getItem(AI_CONFIG_STORAGE_KEY)) || {};
         } catch (error) {
             return {};
         }
     }
 
-    function readAiTranslationCache() {
+    function getSavedAiTranslation(questionNumber) {
+        const inMemory = aiTranslations.get(questionNumber);
+        if (inMemory) return inMemory;
+
         try {
-            const saved = JSON.parse(localStorage.getItem(AI_TRANSLATION_CACHE_KEY) || '{}');
-            return saved && typeof saved === 'object' ? saved : {};
+            const saved = localStorage.getItem(`${AI_TRANSLATION_CACHE_KEY}:${questionNumber}`);
+            if (saved?.trim()) return saved;
+
+            const legacy = JSON.parse(localStorage.getItem(AI_TRANSLATION_CACHE_KEY))?.[questionNumber];
+            return typeof legacy === 'string' ? legacy.trim() : '';
         } catch (error) {
-            return {};
+            return '';
         }
     }
 
-    function setAiTranslationText(message) {
+    function saveAiTranslation(questionNumber, translation) {
+        aiTranslations.set(questionNumber, translation);
+        try {
+            localStorage.setItem(`${AI_TRANSLATION_CACHE_KEY}:${questionNumber}`, translation);
+        } catch (error) {
+            console.warn('Không thể lưu bộ nhớ đệm bản dịch:', error);
+        }
+    }
+
+    function setAiTranslationText(message, canRetry = false) {
         aiTranslationContent.textContent = message;
+        btnAiRetry.hidden = !canRetry;
     }
 
     function configureAiTranslation() {
@@ -875,8 +901,7 @@
         if (endpoint === null) return;
 
         const accessKey = window.prompt(
-            'Nhập Access Key đã tạo trong Cloudflare Worker:',
-            currentConfig.accessKey || ''
+            'Nhập giá trị của Secret APP_ACCESS_KEY trong Worker ở URL vừa nhập:'
         );
         if (accessKey === null) return;
 
@@ -918,23 +943,11 @@
         });
     }
 
-    function loadAiTranslation(questionNumber) {
-        if (isQuizMode) {
-            aiTranslationRequestId++;
-            clearAiTranslationSchedule();
-            if (aiTranslationController) aiTranslationController.abort();
-            setAiTranslationText('');
-            return;
-        }
+    function loadAiTranslation(questionNumber, canAutoRetry = true) {
+        cancelAiTranslationView();
+        if (isQuizMode || !modal.classList.contains('active')) return;
 
-        const requestId = ++aiTranslationRequestId;
-        clearAiTranslationSchedule();
-        if (aiTranslationController) aiTranslationController.abort();
-        const controller = new AbortController();
-        aiTranslationController = controller;
-
-        const cache = readAiTranslationCache();
-        const cachedTranslation = cache[String(questionNumber)];
+        const cachedTranslation = getSavedAiTranslation(questionNumber);
         if (cachedTranslation) {
             setAiTranslationText(cachedTranslation);
             return;
@@ -946,95 +959,128 @@
             return;
         }
 
-        const waitMs = getAiTranslationWaitMs();
+        const requestKey = JSON.stringify([questionNumber, config.endpoint, config.accessKey]);
+        const pending = pendingAiTranslations.get(requestKey);
+        const waitMs = pending ? 0 : getAiTranslationWaitMs();
         if (waitMs > 0) {
             setAiTranslationText(`Đang chờ lượt dịch để tránh vượt giới hạn Gemini (còn khoảng ${Math.ceil(waitMs / 1000)} giây)...`);
             aiTranslationScheduleTimer = setTimeout(() => {
-                aiTranslationScheduleTimer = null;
-                if (requestId !== aiTranslationRequestId || isQuizMode ||
-                    !modal.classList.contains('active') || controller.signal.aborted) return;
-                requestAiTranslation(questionNumber, requestId, config, controller.signal);
-            }, waitMs);
+                loadAiTranslation(questionNumber, canAutoRetry);
+            }, Math.min(waitMs, 60000));
             return;
         }
 
-        requestAiTranslation(questionNumber, requestId, config, controller.signal);
+        const controller = new AbortController();
+        aiTranslationController = controller;
+        setAiTranslationText('AI đang đọc ảnh và dịch toàn bộ câu hỏi cùng các lựa chọn. Vui lòng chờ...');
+        const translation = pending || requestAiTranslation(questionNumber, requestKey, config, controller.signal);
+        translation.then(text => {
+            if (!controller.signal.aborted) setAiTranslationText(text);
+        }).catch(error => {
+            if (controller.signal.aborted) return;
+            if (canAutoRetry && error.retryAfterMs > 0 && error.retryAfterMs <= 60000) {
+                loadAiTranslation(questionNumber, false);
+                return;
+            }
+            setAiTranslationText('Không dịch được câu này: ' + error.message, error.status !== 401);
+        });
     }
 
-    async function requestAiTranslation(questionNumber, requestId, config, signal) {
-        setAiTranslationText('AI đang đọc ảnh và dịch toàn bộ câu hỏi cùng các lựa chọn. Vui lòng chờ...');
+    async function requestAiTranslation(questionNumber, requestKey, config, viewSignal) {
+        const imageResponse = await fetch(`img-wdu/wdu (${questionNumber}).png`, {
+            signal: AbortSignal.any([viewSignal, AbortSignal.timeout(15000)])
+        });
+        if (!imageResponse.ok) throw new Error('Không tải được ảnh câu hỏi.');
+        const imageBlob = await imageResponse.blob();
+        const mimeType = imageBlob.type.split(';')[0] || 'image/png';
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(mimeType)) {
+            throw new Error('Ảnh câu hỏi không thuộc định dạng PNG, JPG hoặc WebP.');
+        }
+
+        const imageBase64 = await imageToBase64(imageBlob);
+        viewSignal.throwIfAborted();
+        const cachedTranslation = getSavedAiTranslation(questionNumber);
+        if (cachedTranslation) return cachedTranslation;
+
+        const pending = pendingAiTranslations.get(requestKey);
+        if (pending) return pending;
+
+        aiTranslationLastRequestAt = Date.now();
         try {
-            const imageResponse = await fetch(modalImg.src, { signal });
-            if (!imageResponse.ok) throw new Error('Không tải được ảnh câu hỏi.');
-            const imageBlob = await imageResponse.blob();
-            const mimeType = imageBlob.type || 'image/png';
-            if (!['image/png', 'image/jpeg', 'image/webp'].includes(mimeType)) {
-                throw new Error('Ảnh câu hỏi không thuộc định dạng PNG, JPG hoặc WebP.');
-            }
+            localStorage.setItem(AI_TRANSLATION_LAST_REQUEST_KEY, String(aiTranslationLastRequestAt));
+        } catch (error) {
+            console.warn('Không thể lưu thời gian yêu cầu dịch:', error);
+        }
 
-            const imageBase64 = await imageToBase64(imageBlob);
-            if (signal.aborted || requestId !== aiTranslationRequestId) return;
+        // Keep an already submitted translation alive so it can be saved after navigation.
+        const translation = fetchAiTranslation(questionNumber, config, mimeType, imageBase64);
+        pendingAiTranslations.set(requestKey, translation);
+        try {
+            return await translation;
+        } finally {
+            pendingAiTranslations.delete(requestKey);
+        }
+    }
 
-            try {
-                localStorage.setItem(AI_TRANSLATION_LAST_REQUEST_KEY, String(Date.now()));
-            } catch (storageError) {
-                console.warn('Không thể lưu thời gian yêu cầu dịch:', storageError);
-            }
-
-            const apiResponse = await fetch(config.endpoint, {
+    async function fetchAiTranslation(questionNumber, config, mimeType, imageBase64) {
+        const timeout = AbortSignal.timeout(75000);
+        let apiResponse;
+        let result;
+        try {
+            apiResponse = await fetch(config.endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-App-Access': config.accessKey
                 },
                 body: JSON.stringify({ questionNumber, mimeType, imageBase64 }),
-                signal
+                signal: timeout
             });
-
-            const result = await apiResponse.json().catch(() => ({}));
-            if (!apiResponse.ok) {
-                const providerError = result.error || 'AI chưa thể dịch ảnh này.';
-                const retryMatch = providerError.match(/retry in ([0-9]+(?:\.[0-9]+)?)s/i);
-                if (retryMatch) {
-                    const retryMs = Math.ceil(Number(retryMatch[1]) * 1000);
-                    try {
-                        localStorage.setItem(AI_TRANSLATION_COOLDOWN_KEY, String(Date.now() + retryMs));
-                    } catch (storageError) {
-                        console.warn('Không thể lưu thời gian chờ Gemini:', storageError);
-                    }
-                }
-
-                if (/user location is not supported/i.test(providerError)) {
-                    throw new Error('Gemini đang từ chối vị trí IP đầu ra của Cloudflare Worker. Không phải lỗi Access Key. Cần chuyển backend sang máy chủ có IP được Google hỗ trợ hoặc yêu cầu Google kiểm tra IP nhà cung cấp.');
-                }
-                if (apiResponse.status === 429 || /rate.?limit|quota exceeded/i.test(providerError)) {
-                    throw new Error('Gemini đang giới hạn số lượt dịch. Trang đã tự giãn cách các yêu cầu; hãy đợi hết thời gian thông báo rồi thử lại.');
-                }
-                throw new Error(providerError);
-            }
-
-            if (!result.translation || typeof result.translation !== 'string') {
-                throw new Error('AI không trả về bản dịch hợp lệ.');
-            }
-
-            cache[String(questionNumber)] = result.translation;
-            try {
-                localStorage.setItem(AI_TRANSLATION_CACHE_KEY, JSON.stringify(cache));
-            } catch (storageError) {
-                console.warn('Không thể lưu bộ nhớ đệm bản dịch:', storageError);
-            }
-
-            if (requestId === aiTranslationRequestId) setAiTranslationText(result.translation);
+            result = await apiResponse.json().catch(() => null);
         } catch (error) {
-            if (error.name === 'AbortError') return;
-            if (requestId === aiTranslationRequestId) {
-                setAiTranslationText('Không dịch được câu này: ' + error.message +
-                    '\nNếu lỗi liên quan đến vị trí IP, cần xử lý máy chủ Worker; không cần nhập lại Access Key.');
-            }
+            if (!timeout.aborted) throw new Error('Không kết nối được với Worker. Kiểm tra kết nối hoặc URL trong Cài đặt AI.');
         }
+
+        if (timeout.aborted) throw new Error('AI phản hồi quá lâu.');
+
+        if (apiResponse.status === 401) {
+            const error = new Error('Access Key không đúng. Bấm “Cài đặt AI”, kiểm tra URL Worker và nhập lại giá trị APP_ACCESS_KEY của Worker đó.');
+            error.status = apiResponse.status;
+            throw error;
+        }
+
+        if (!apiResponse.ok) {
+            const message = typeof result?.error === 'string' ? result.error : `Worker báo lỗi (${apiResponse.status}).`;
+            const error = new Error(message);
+            const retryMatch = message.match(/retry in ([0-9]+(?:\.[0-9]+)?)s/i);
+            const retrySeconds = result?.retryAfterSeconds ?? Number(retryMatch?.[1]);
+            const rateLimited = apiResponse.status === 429 || /rate.?limit|quota exceeded/i.test(message);
+            const serviceUnavailable = apiResponse.status === 503 && result?.retryable !== false;
+            const gatewayError = !result && [502, 504].includes(apiResponse.status);
+            if (rateLimited || serviceUnavailable || gatewayError) {
+                error.retryAfterMs = Number.isFinite(retrySeconds) && retrySeconds > 0
+                    ? Math.ceil(retrySeconds * 1000)
+                    : rateLimited ? 30000 : 8000;
+                aiTranslationCooldownUntil = Math.max(aiTranslationCooldownUntil, Date.now() + error.retryAfterMs);
+                try {
+                    const cooldownUntil = Number(localStorage.getItem(AI_TRANSLATION_COOLDOWN_KEY)) || 0;
+                    localStorage.setItem(AI_TRANSLATION_COOLDOWN_KEY, String(Math.max(cooldownUntil, aiTranslationCooldownUntil)));
+                } catch (storageError) {
+                    console.warn('Không thể lưu thời gian chờ Gemini:', storageError);
+                }
+            }
+            throw error;
+        }
+
+        const translation = typeof result?.translation === 'string' ? result.translation.trim() : '';
+        if (!translation) throw new Error('AI không trả về bản dịch hợp lệ.');
+
+        saveAiTranslation(questionNumber, translation);
+        return translation;
     }
 
     document.getElementById('btnAiSettings').addEventListener('click', configureAiTranslation);
+    btnAiRetry.addEventListener('click', () => loadAiTranslation(currentIndex));
 
     function openModal(index) {
         clearQuizAutoAdvance();
@@ -1052,11 +1098,9 @@
 
     function closeModal() {
         clearQuizAutoAdvance();
-        clearAiTranslationSchedule();
+        cancelAiTranslationView();
         modal.classList.remove('active');
         document.body.style.overflow = 'auto';
-        aiTranslationRequestId++;
-        if (aiTranslationController) aiTranslationController.abort();
     }
 
     function navigateLearningQuestion(direction) {
