@@ -1028,11 +1028,11 @@
             if (requestId === aiTranslationRequestId) {
                 let cacheNotice = '';
                 if (result.source === 'github-cache') {
-                    cacheNotice = '\\n\\n✓ Bản dịch được lấy từ kho chung GitHub.';
+                    cacheNotice = '\n\n✓ Bản dịch được lấy từ kho chung GitHub.';
                 } else if (result.savedToGitHub) {
-                    cacheNotice = '\\n\\n✓ Đã lưu bản dịch vào kho chung GitHub để mọi người cùng sử dụng.';
+                    cacheNotice = '\n\n✓ Đã lưu bản dịch vào kho chung GitHub để mọi người cùng sử dụng.';
                 } else {
-                    cacheNotice = '\\n\\nBản dịch hiện chỉ được lưu trên trình duyệt này. Cần cấu hình GITHUB_TOKEN trong Cloudflare Worker để chia sẻ lên GitHub.';
+                    cacheNotice = '\n\nBản dịch hiện chỉ được lưu trên trình duyệt này. Cần cấu hình GITHUB_TOKEN trong Cloudflare Worker để chia sẻ lên GitHub.';
                 }
                 setAiTranslationText(result.translation + cacheNotice);
             }
