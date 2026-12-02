@@ -15,7 +15,7 @@
 
 import { writeFile } from "node:fs/promises";
 
-const WORKER_URL = process.env.WDU_WORKER_URL;
+const WORKER_URL = process.env.WDU_WORKER_URL || "https://wdu203c-ai-translator.vylcce200285.workers.dev";
 const ACCESS_KEY = process.env.WDU_APP_ACCESS_KEY;
 const START = Number(process.env.WDU_START || 1);
 const END = Number(process.env.WDU_END || 10);
@@ -49,7 +49,7 @@ for (let questionNumber = START; questionNumber <= END; questionNumber++) {
             throw new Error(`Image download failed (HTTP ${imageResponse.status}).`);
         }
 
-        const mimeType = imageResponse.headers.get("content-type")?.split(";")[0] || "image/png";
+        const downloadedType = imageResponse.headers.get("content-type")?.split(";")[0] || "";\n        const mimeType = ["image/png", "image/jpeg", "image/webp"].includes(downloadedType)\n            ? downloadedType\n            : "image/png";
         const imageBytes = Buffer.from(await imageResponse.arrayBuffer());
         const imageBase64 = imageBytes.toString("base64");
 
