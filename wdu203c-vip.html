@@ -768,6 +768,8 @@
         const btnToggleQuiz = document.getElementById('btnToggleQuiz');
         btnToggleQuiz.addEventListener('click', () => {
             isQuizMode = !isQuizMode;
+            clearQuizAutoAdvance();
+            quizAnswerLocked = false;
             document.body.classList.toggle('quiz-mode-active', isQuizMode);
             if (isQuizMode) {
                 btnToggleQuiz.classList.add('active');
@@ -787,6 +789,7 @@
     let currentIndex = 1;
     let isQuizMode = false;
     let quizAutoAdvanceTimer = null;
+    let quizAnswerLocked = false;
 
     function clearQuizAutoAdvance() {
         if (quizAutoAdvanceTimer !== null) {
@@ -809,6 +812,7 @@
 
     function openModal(index) {
         clearQuizAutoAdvance();
+        quizAnswerLocked = false;
         currentIndex = index;
         modalImg.src = `img-wdu/wdu (${currentIndex}).png`;
         modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_IMAGES}`;
@@ -823,6 +827,7 @@
 
     function closeModal() {
         clearQuizAutoAdvance();
+        quizAnswerLocked = false;
         loadAiTranslation(null);
         modal.classList.remove('active');
         document.body.style.overflow = 'auto';
@@ -840,7 +845,7 @@
         let nextIndex = currentIndex + 1;
 
         while (nextIndex <= TOTAL_IMAGES) {
-            if (Object.prototype.hasOwnProperty.call(ANSWERS_DATA, nextIndex)) {
+            if (isValidAnswerKey(nextIndex)) {
                 openModal(nextIndex);
                 return;
             }
@@ -849,7 +854,7 @@
 
         nextIndex = 1;
         while (nextIndex < currentIndex) {
-            if (Object.prototype.hasOwnProperty.call(ANSWERS_DATA, nextIndex)) {
+            if (isValidAnswerKey(nextIndex)) {
                 openModal(nextIndex);
                 return;
             }
@@ -934,11 +939,11 @@
 
     document.querySelectorAll('.btn-option').forEach(btn => {
         btn.addEventListener('click', () => {
-            if (!isQuizMode) return;
+            if (!isQuizMode || quizAnswerLocked) return;
             clearQuizAutoAdvance();
 
             const correctAnswer = ANSWERS_DATA[currentIndex];
-            if (!correctAnswer) {
+            if (!correctAnswer || !isValidAnswerKey(currentIndex)) {
                 setQuizFeedback('Ảnh này không có đáp án chấm tự động.', 'unavailable');
                 return;
             }
@@ -970,35 +975,46 @@
                 }
             }
 
-            modalImg.classList.add('reveal-answer');
             const selected = normalizeExamAnswer(selectedValues);
             const correct = normalizeExamAnswer(correctAnswer);
             const isCorrect = selected.length === correct.length &&
                 selected.every((value, index) => value === correct[index]);
 
-            if (isCorrect) {
-                setQuizFeedback('Chính xác! Đang chuyển sang câu tiếp theo...', 'correct');
-                if (!learnedItems.has(currentIndex)) {
-                    learnedItems.add(currentIndex);
-                    saveLearnedItems();
-                    updateProgress();
-                    const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
-                    if (card) {
-                        card.classList.add('learned');
-                        card.querySelector('.img-badge').textContent = 'Đã học';
-                    }
-                    updateMarkBtn();
-                }
-
-                document.querySelectorAll('.btn-option').forEach(option => { option.disabled = true; });
-                quizAutoAdvanceTimer = setTimeout(() => {
-                    quizAutoAdvanceTimer = null;
-                    if (!isQuizMode || !modal.classList.contains('active')) return;
-                    navigateToNextQuizQuestion();
-                }, 650);
-            } else {
-                setQuizFeedback('Chưa chính xác. Bỏ chọn đáp án sai rồi thử lại nhé.', 'incorrect');
+            if (!isCorrect) {
+                modalImg.classList.remove('reveal-answer');
+                setQuizFeedback('Chưa chính xác. Bạn vẫn ở câu này, hãy chọn lại đáp án nhé.', 'incorrect');
+                return;
             }
+
+            modalImg.classList.add('reveal-answer');
+            quizAnswerLocked = true;
+            setQuizFeedback('Chính xác! Đang chuyển sang câu tiếp theo...', 'correct');
+
+            if (!learnedItems.has(currentIndex)) {
+                learnedItems.add(currentIndex);
+                saveLearnedItems();
+                updateProgress();
+                const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
+                if (card) {
+                    card.classList.add('learned');
+                    const badge = card.querySelector('.img-badge');
+                    if (badge) badge.textContent = 'Đã học';
+                }
+                updateMarkBtn();
+            }
+
+            document.querySelectorAll('.btn-option').forEach(option => { option.disabled = true; });
+
+            const answeredQuestion = currentIndex;
+            quizAutoAdvanceTimer = setTimeout(() => {
+                quizAutoAdvanceTimer = null;
+                if (!isQuizMode || !modal.classList.contains('active') || currentIndex !== answeredQuestion) {
+                    quizAnswerLocked = false;
+                    return;
+                }
+                quizAnswerLocked = false;
+                navigateToNextQuizQuestion();
+            }, 650);
         });
     });
 
