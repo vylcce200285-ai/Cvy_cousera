@@ -732,6 +732,11 @@
     };
 
     const TOTAL_IMAGES = 358;
+    // File names are reversed: wdu (358).png is question 1, and wdu (1).png is question 358.
+    function getWduImagePath(questionNumber) {
+        const fileNumber = TOTAL_IMAGES + 1 - Number(questionNumber);
+        return `img-wdu/wdu (${fileNumber}).png`;
+    }
     const STORAGE_KEY = 'wdu203c_vip_items';
 
     function loadLearnedItems() {
@@ -767,7 +772,7 @@
             const card = document.createElement('div');
             card.className = `img-card ${learnedItems.has(counter) ? 'learned' : ''}`;
             card.dataset.index = counter;
-            card.innerHTML = `<div class="img-wrapper"><img src="img-wdu/wdu (${counter}).png" loading="lazy" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
+            card.innerHTML = `<div class="img-wrapper"><img src="${getWduImagePath(counter)}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
             card.addEventListener('click', function() {
                 openModal(parseInt(this.dataset.index));
             });
@@ -1022,7 +1027,7 @@
     }
 
     async function requestAiTranslation(questionNumber, requestKey, config, viewSignal) {
-        const imageResponse = await fetch(`img-wdu/wdu (${questionNumber}).png`, {
+        const imageResponse = await fetch(`${getWduImagePath(questionNumber)}`, {
             signal: AbortSignal.any([viewSignal, AbortSignal.timeout(15000)])
         });
         if (!imageResponse.ok) throw new Error('Không tải được ảnh câu hỏi.');
@@ -1121,7 +1126,7 @@
         clearQuizAutoAdvance();
         quizAnswerLocked = false;
         currentIndex = index;
-        modalImg.src = `img-wdu/wdu (${currentIndex}).png`;
+        modalImg.src = `${getWduImagePath(currentIndex)}`;
         modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_IMAGES}`;
         modalImg.classList.remove('reveal-answer');
         document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
@@ -1586,7 +1591,7 @@
         document.getElementById('eosAnswerInstruction').textContent = `Answer (Choose ${expectedAnswerCount})`;
         document.getElementById('eosQuestionInstruction').textContent = expectedAnswerCount === 1 ? '(Choose 1 answer)' : '(Choose 2 answers)';
         const imgEl = document.getElementById('examQuestionImg');
-        imgEl.src = `img-wdu/wdu (${origIdx}).png`;
+        imgEl.src = `${getWduImagePath(origIdx)}`;
         imgEl.onerror = function() { this.onerror = null; this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
         const savedAnswers = normalizeExamAnswer(userExamAnswers[origIdx] || []);
         document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
@@ -1644,7 +1649,7 @@
 
     function viewMistake(origIdx, userAns, correctAns) {
         document.getElementById('reviewImgTitle').innerText = `Xem lại Câu gốc: ${origIdx}`;
-        document.getElementById('reviewQImg').src = `img-wdu/wdu (${origIdx}).png`;
+        document.getElementById('reviewQImg').src = `${getWduImagePath(origIdx)}`;
         document.getElementById('reviewUserAns').innerText = `Bạn chọn: ${userAns}`;
         document.getElementById('reviewCorrectAns').innerText = `Đáp án chuẩn: ${correctAns}`;
         document.getElementById('reviewImgModal').style.display = 'flex';
