@@ -1,0 +1,16 @@
+{
+    "name": "study-translations",
+    "main": "shared-translation-worker.mjs",
+    "compatibility_date": "2026-12-01",
+    "triggers": { "crons": ["* * * * *"] },
+    "vars": {
+        "STUDY_SITE_URL": "https://vylcce200285-ai.github.io/Cvy_cousera/",
+        "TRANSLATION_BATCH_SIZE": "4"
+    },
+    "d1_databases": [
+        { "binding": "TRANSLATIONS_DB", "database_name": "study-translations", "database_id": "replace-with-d1-id" }
+    ],
+    "r2_buckets": [
+        { "binding": "TRANSLATION_IMAGES", "bucket_name": "study-translation-images" }
+    ]
+}

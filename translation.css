@@ -1,0 +1,71 @@
+.study-translation-link {
+    display: inline-block;
+    padding: .45rem .75rem;
+    border: 1px solid #7696cd;
+    border-radius: .65rem;
+    background: #14213b;
+    color: #dbeafe;
+    font: 600 .82rem/1.25 system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+.study-translation-link[hidden] { display: none; }
+.study-translation-link:hover { background: #1f3762; }
+.quiz-mode-active .study-translation-ungraded,
+body:has(#btnToggleQuiz.active) .study-translation-ungraded { display: none; }
+.study-translation-library { margin: 1rem 0 0; }
+.study-translation-dialog {
+    box-sizing: border-box;
+    width: min(42rem, calc(100% - 2rem));
+    max-height: 80vh;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid #5875ad;
+    border-radius: 1rem;
+    background: #101b31;
+    color: #e2e8f0;
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+.study-translation-dialog::backdrop { background: #020817b8; }
+.study-translation-dialog form { float: right; }
+.study-translation-dialog h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.study-translation-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.translation-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #0a1223;
+    color: #e4eefc;
+    font: 1rem/1.55 system-ui, sans-serif;
+}
+.translation-page main { width: min(56rem, calc(100% - 2rem)); margin: 2rem auto; }
+.translation-page h1 { margin: .9rem 0; }
+.translation-page h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.translation-page section,
+.translation-page article {
+    box-sizing: border-box;
+    margin: 1rem 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #2b4169;
+    border-radius: 1rem;
+    background: #111e34;
+}
+.translation-page label { display: block; margin-bottom: .25rem; }
+.translation-page input {
+    box-sizing: border-box;
+    display: block;
+    width: min(100%, 30rem);
+    margin-bottom: 1rem;
+    border: 1px solid #526d99;
+    border-radius: .5rem;
+    padding: .6rem;
+    background: #0a1427;
+    color: inherit;
+    font: inherit;
+}
+.translation-page button:disabled { opacity: .55; cursor: default; }
+.translation-page p[role=status] { min-height: 1.6em; color: #b6d0fa; }
+.translation-page table { border-collapse: collapse; width: 100%; }
+.translation-page th, .translation-page td { text-align: start; padding: .45rem; border-bottom: 1px solid #2b4169; }
+.translation-page .table-scroll { overflow-x: auto; }
+.translation-page img { max-width: 100%; max-height: 65vh; display: block; margin: .75rem auto; }
+.translation-page [hidden] { display: none; }

@@ -215,8 +215,11 @@
             .classic-opt-item input { margin: 0;}
         }
     </style>
+    <link rel="stylesheet" href="translation.css">
+    <script defer src="translation-config.js"></script>
+    <script defer src="study-translations.js"></script>
 </head>
-<body>
+<body data-translation-course="swe202c">
     <div class="ambient-bg" id="ambientBg"></div>
     <div id="youtubePlayer" style="display: none;"></div>
 
@@ -242,6 +245,7 @@
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="number" id="searchInput" class="search-input" placeholder="Tìm nhanh đến câu hỏi số (VD: 15)...">
             </div>
+            <p class="study-translation-library"><a class="study-translation-link" href="translation-library.html?course=swe202c">Bản dịch đề bổ sung</a></p>
         </header>
 
         <main class="gallery-container" id="galleryContainer"></main>
@@ -269,6 +273,7 @@
         
         <div class="footer-pill">
             <div class="modal-counter" id="modalCounter">Câu 1 / 40</div>
+            <button type="button" class="study-translation-link" id="sweTranslation" data-translation-question>Bản dịch</button>
             <div class="action-controls">
                 <button class="btn-mark" id="btnMarkLearned"><i class="fa-solid fa-check"></i> <span>Đã hiểu</span></button>
             </div>
@@ -2759,6 +2764,7 @@ A. The neural network has memorized the training data instead of generalizing. |
             
             const q = quizData[currentIndex - 1];
             qTextEl.textContent = `Câu ${currentIndex}: ${q.question}`;
+            document.getElementById('sweTranslation').dataset.translationQuestion = currentIndex;
             modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_QUESTIONS}`;
             updateMarkButtonUI();
 

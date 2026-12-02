@@ -167,8 +167,11 @@
             .btn-close { top: 10px; right: 10px; width: 40px; height: 40px; font-size: 1.2rem; }
         }
     </style>
+    <link rel="stylesheet" href="translation.css">
+    <script defer src="translation-config.js"></script>
+    <script defer src="study-translations.js"></script>
 </head>
-<body>
+<body data-translation-course="pro192">
     <div class="ambient-bg"></div>
     <div class="bg-grid"></div>
 
@@ -226,6 +229,7 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="number" id="searchInput" class="search-input" placeholder="Tìm nhanh đến câu hỏi số (VD: 45)...">
         </div>
+        <p class="study-translation-library"><a class="study-translation-link" href="translation-library.html?course=pro192">Bản dịch đề bổ sung</a></p>
     </header>
 
     <main class="gallery-container" id="galleryContainer"></main>
@@ -240,6 +244,7 @@
         
         <div class="modal-footer">
             <div class="modal-counter" id="modalCounter">1 / 406</div>
+            <button type="button" class="study-translation-link study-translation-ungraded" id="questionTranslation" data-translation-question>Bản dịch</button>
             
             <div class="quiz-mode-controls" id="quizModeControls">
                 <button class="btn-option" data-opt="A">A</button>
@@ -596,6 +601,7 @@
         }
         
         function updateModalView(initialLoad = false) { 
+            document.getElementById('questionTranslation').dataset.translationQuestion = currentIndex;
             if(initialLoad) modalImg.src = `img-pro/pro (${currentIndex}).png`;
             resetQuizButtons();
             currentQuizSelections.clear(); 

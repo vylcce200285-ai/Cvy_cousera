@@ -207,8 +207,11 @@
         .review-img-box img { max-width: 100%; max-height: 70vh; object-fit: contain; border: 1px solid #ccc; margin: 15px 0; }
         .review-info { font-size: 16px; font-weight: bold; display: flex; justify-content: center; gap: 30px; margin-bottom: 10px; }
     </style>
+    <link rel="stylesheet" href="translation.css">
+    <script defer src="translation-config.js"></script>
+    <script defer src="study-translations.js"></script>
 </head>
-<body>
+<body data-translation-course="swt301">
     <div class="ambient-bg"></div>
     <div id="youtubePlayer" style="display: none;"></div>
 
@@ -236,6 +239,7 @@
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="number" id="searchInput" class="search-input" placeholder="Tìm nhanh đến câu hỏi số (VD: 45)...">
             </div>
+            <p class="study-translation-library"><a class="study-translation-link" href="translation-library.html?course=swt301">Bản dịch đề bổ sung</a></p>
         </header>
         <main class="gallery-container" id="galleryContainer"></main>
     </div>
@@ -250,6 +254,7 @@
         </div>
         <div class="modal-footer">
             <div class="modal-counter" id="modalCounter">1 / 354</div>
+            <button type="button" class="study-translation-link study-translation-ungraded" id="questionTranslation" data-translation-question>Bản dịch</button>
             <div class="quiz-mode-controls">
                 <button class="btn-option" data-opt="A">A</button>
                 <button class="btn-option" data-opt="B">B</button>
@@ -432,6 +437,7 @@
 
     function openModal(index) {
         currentIndex = index;
+        document.getElementById('questionTranslation').dataset.translationQuestion = currentIndex;
         modalImg.src = `img-swt/swt (${currentIndex}).png`;
         modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_IMAGES}`;
         modalImg.classList.remove('reveal-answer');

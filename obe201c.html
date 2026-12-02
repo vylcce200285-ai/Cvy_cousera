@@ -135,8 +135,11 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes shakeX { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
     </style>
+    <link rel="stylesheet" href="translation.css">
+    <script defer src="translation-config.js"></script>
+    <script defer src="study-translations.js"></script>
 </head>
-<body>
+<body data-translation-course="obe201c">
 
     <div id="menuScreen">
         <h2>Kho dữ liệu OBE201c</h2>
@@ -154,6 +157,7 @@
         <button class="btn-mode btn-exam" onclick="startApp('exam')" id="btnEx" disabled>
             <i class="fa-solid fa-desktop"></i> Thi Thử EOS (50 Câu)
         </button>
+        <a class="study-translation-link" href="translation-library.html?course=obe201c">Bản dịch đề bổ sung</a>
     </div>
 
     <div id="listScreen" class="screen-container">
@@ -176,6 +180,7 @@
                 <div class="pb-q-title" id="pbQTitle">Câu hỏi 1</div>
                 <div class="pb-q-text" id="pbQText">Nội dung câu hỏi...</div>
                 <div class="pb-options" id="pbQOptions"></div>
+                <button type="button" class="study-translation-link" id="basicTranslation" data-translation-question>Bản dịch</button>
             </div>
             <div class="pb-answer-panel">
                 <div style="font-size: 14px; color: #64748b; font-weight: bold; text-transform: uppercase;">Đáp án đúng</div>
@@ -208,6 +213,7 @@
                     <div class="fc-q-text" id="fcQText">Nội dung...</div>
                 </div>
                 <div class="fc-options-grid" id="fcOptionsGrid"></div>
+                <button type="button" class="study-translation-link" id="flashcardTranslation" data-translation-question>Bản dịch</button>
             </div>
         </div>
 
@@ -5187,7 +5193,7 @@ B
                 for(const [key, val] of Object.entries(q.options)) {
                     html += `<div><b>${key}.</b> ${val}</div>`;
                 }
-                html += `</div><div class="pl-ans">ĐÁP ÁN: ${q.answer}</div></div>`;
+                html += `</div><div class="pl-ans">ĐÁP ÁN: ${q.answer}</div><button type="button" class="study-translation-link" data-translation-question="${index + 1}">Bản dịch</button></div>`;
             });
             document.getElementById('plContent').innerHTML = html;
         }
@@ -5220,6 +5226,7 @@ B
                 document.getElementById('pbProgress').innerText = `Câu ${currentIndex + 1} / ${total}`;
                 document.getElementById('pbQTitle').innerText = `Câu hỏi ${currentIndex + 1}`;
                 document.getElementById('pbQText').innerText = data.q;
+                document.getElementById('basicTranslation').dataset.translationQuestion = currentIndex + 1;
                 
                 let optsHTML = '';
                 for(const [key, val] of Object.entries(data.options)) {
@@ -5242,6 +5249,7 @@ B
                 }
 
                 document.getElementById('fcQText').innerText = data.q;
+                document.getElementById('flashcardTranslation').dataset.translationQuestion = currentIndex + 1;
                 
                 let optsHTML = '';
                 for(const [key, val] of Object.entries(data.options)) {

@@ -1,6 +1,7 @@
 const ALLOWED_ORIGIN = "https://vylcce200285-ai.github.io";
 const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 const GEMINI_API_REVISION = "2026-05-20";
+const GEMINI_TIMEOUT_MS = 30000;
 
 const GITHUB_REPOSITORY = "vylcce200285-ai/Cvy_cousera";
 const GITHUB_CACHE_BRANCH = "translations-cache";
@@ -119,6 +120,117 @@ function makeResponse(body, status, origin) {
     return new Response(JSON.stringify(body), { status, headers });
 }
 
+function getRateLimitWaitSeconds(response, data) {
+    const header = response.headers.get("Retry-After");
+    const headerSeconds = /^\d+$/.test(header || "")
+        ? Number(header)
+        : (Date.parse(header) - Date.now()) / 1000;
+    const retryInfo = data?.error?.details?.find(detail => detail["@type"] === "type.googleapis.com/google.rpc.RetryInfo");
+    const delay = retryInfo?.retryDelay?.match(/^(\d+(?:\.\d+)?)s$/);
+    const messageDelay = data?.error?.message?.match(/retry in ([0-9]+(?:\.[0-9]+)?)s/i);
+    const seconds = Math.max(headerSeconds || 0, Number(delay?.[1]) || 0, Number(messageDelay?.[1]) || 0);
+    return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 0;
+}
+
+export async function translateWithGemini(apiKey, prompt, source, models = GEMINI_MODELS) {
+    let lastProviderError = "";
+    let rateLimited = false;
+    let retryAfterSeconds = 0;
+
+    for (const model of models) {
+        const timeout = AbortSignal.timeout(GEMINI_TIMEOUT_MS);
+        let geminiResponse;
+        let geminiData;
+
+        try {
+            geminiResponse = await fetch(
+                "https://generativelanguage.googleapis.com/v1beta/interactions",
+                {
+                    method: "POST",
+                    signal: timeout,
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": apiKey,
+                        "Api-Revision": GEMINI_API_REVISION
+                    },
+                    body: JSON.stringify({
+                        model,
+                        store: false,
+                        input: [
+                            { type: "text", text: prompt },
+                            source
+                        ]
+                    })
+                }
+            );
+            geminiData = await geminiResponse.json().catch(() => null);
+            timeout.throwIfAborted();
+        } catch (networkError) {
+            lastProviderError = timeout.aborted
+                ? "Gemini phản hồi quá lâu."
+                : String(networkError?.message || networkError);
+            continue;
+        }
+
+        if (!geminiResponse.ok) {
+            lastProviderError = geminiData?.error?.message || "Gemini API request failed.";
+
+            if (/user location is not supported/i.test(lastProviderError)) {
+                return {
+                    status: 502,
+                    providerBlocked: true,
+                    error: "Gemini đang từ chối vị trí IP của Cloudflare Worker. Cần kiểm tra khu vực của Worker đang gọi Gemini."
+                };
+            }
+
+            if (geminiResponse.status === 429) {
+                rateLimited = true;
+                retryAfterSeconds = Math.max(retryAfterSeconds, getRateLimitWaitSeconds(geminiResponse, geminiData));
+                continue;
+            }
+
+            if ([404, 500, 502, 503, 504].includes(geminiResponse.status)) {
+                continue;
+            }
+
+            return {
+                status: 502,
+                providerBlocked: [401, 403].includes(geminiResponse.status) || /api key (?:not valid|expired)/i.test(lastProviderError),
+                error: "Gemini API báo lỗi (" + model + "): " + String(lastProviderError).slice(0, 350)
+            };
+        }
+
+        if (geminiData?.status && geminiData.status !== "completed") {
+            lastProviderError = "Gemini chưa hoàn tất bản dịch (" + geminiData.status + ").";
+            continue;
+        }
+
+        const translation = (geminiData?.steps || [])
+            .filter(step => step.type === "model_output")
+            .flatMap(step => step.content || [])
+            .filter(part => part.type === "text")
+            .map(part => part.text || "")
+            .join("\n")
+            .trim();
+
+        if (translation) return { status: 200, translation };
+        lastProviderError = "AI không trả về nội dung văn bản.";
+    }
+
+    if (rateLimited) {
+        return {
+            status: 429,
+            error: "Gemini đang giới hạn số lượt dịch. Vui lòng chờ rồi thử lại.",
+            retryAfterSeconds: retryAfterSeconds || 30
+        };
+    }
+
+    return {
+        status: 503,
+        error: "Gemini chưa xử lý được yêu cầu. " + String(lastProviderError).slice(0, 250)
+    };
+}
+
 export default {
     async fetch(request, env) {
         const origin = request.headers.get("Origin") || "";
@@ -145,7 +257,7 @@ export default {
         }
 
         if (!env.APP_ACCESS_KEY) {
-            return makeResponse({ error: "Worker chưa được cấu hình APP_ACCESS_KEY." }, 503, origin);
+            return makeResponse({ error: "Worker chưa được cấu hình APP_ACCESS_KEY.", retryable: false }, 503, origin);
         }
 
         const suppliedAccessKey = request.headers.get("X-App-Access") || "";
@@ -155,6 +267,7 @@ export default {
 
         try {
             const body = await request.json();
+            const cacheOnly = body.cacheOnly === true;
             const imageBase64 = body.imageBase64;
             const mimeType = body.mimeType;
             const questionNumber = Number(body.questionNumber);
@@ -181,10 +294,13 @@ export default {
                 }
             }
 
+            if (cacheOnly) return makeResponse({ error: "Câu này chưa có trong kho bản dịch chung." }, 404, origin);
+
             // Shared translations can still be served even if the Gemini key is temporarily unavailable.
             if (!env.GEMINI_API_KEY) {
                 return makeResponse({
-                    error: "Worker chưa được cấu hình GEMINI_API_KEY và câu này chưa có trong kho bản dịch chung."
+                    error: "Worker chưa được cấu hình GEMINI_API_KEY và câu này chưa có trong kho bản dịch chung.",
+                    retryable: false
                 }, 503, origin);
             }
 
@@ -218,88 +334,23 @@ YÊU CẦU BẮT BUỘC:
 6. Không giải câu hỏi, không chọn đáp án đúng, không tự thêm kiến thức hoặc suy đoán phần chữ bị mờ. Chỗ không đọc rõ hãy ghi [không đọc rõ trong ảnh].
 7. Không tóm tắt. Mục tiêu là giúp người học hiểu toàn bộ đề bằng tiếng Việt.`;
 
-            let translation = "";
-            let lastProviderError = "";
-            let lastProviderStatus = 502;
-
-            for (const model of GEMINI_MODELS) {
-                let geminiResponse;
-
-                try {
-                    geminiResponse = await fetch(
-                        "https://generativelanguage.googleapis.com/v1beta/interactions",
-                        {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json",
-                                "x-goog-api-key": env.GEMINI_API_KEY,
-                                "Api-Revision": GEMINI_API_REVISION
-                            },
-                            body: JSON.stringify({
-                                model,
-                                store: false,
-                                input: [
-                                    { type: "text", text: prompt },
-                                    { type: "image", data: imageBase64, mime_type: mimeType }
-                                ]
-                            })
-                        }
-                    );
-                } catch (networkError) {
-                    lastProviderError = String(networkError?.message || networkError);
-                    lastProviderStatus = 502;
-                    continue;
-                }
-
-                const geminiData = await geminiResponse.json().catch(() => ({}));
-                if (!geminiResponse.ok) {
-                    lastProviderError = geminiData?.error?.message || "Gemini API request failed.";
-                    lastProviderStatus = geminiResponse.status;
-
-                    // Try the lighter backup model for temporary capacity or server errors.
-                    if (/user location is not supported/i.test(lastProviderError)) {
-                        return makeResponse({
-                            error: "Google Gemini đang từ chối vị trí IP đầu ra của Cloudflare Worker. Đây không phải lỗi Access Key và không có nghĩa Việt Nam bị chặn. Hãy kiểm tra IP egress của nhà cung cấp hoặc chuyển phần gọi Gemini sang máy chủ tại khu vực Google hỗ trợ."
-                        }, 502, origin);
-                    }
-
-                    if ([429, 500, 502, 503, 504].includes(geminiResponse.status)) {
-                        continue;
-                    }
-
-                    return makeResponse({
-                        error: "Gemini API báo lỗi (" + model + "): " + String(lastProviderError).slice(0, 350)
-                    }, 502, origin);
-                }
-
-                translation = (geminiData?.steps || [])
-                    .filter(step => step.type === "model_output")
-                    .flatMap(step => step.content || [])
-                    .filter(part => part.type === "text")
-                    .map(part => part.text || "")
-                    .join("\n")
-                    .trim();
-
-                if (translation) break;
-                lastProviderError = "AI không trả về nội dung văn bản.";
-            }
-
-            if (!translation) {
-                return makeResponse({
-                    error: "Hai model Gemini hiện chưa xử lý được yêu cầu. Có thể dịch vụ đang quá tải hoặc đã chạm giới hạn sử dụng. Thử lại sau ít phút. Chi tiết: " + String(lastProviderError).slice(0, 250)
-                }, 503, origin);
-            }
+            const { status, translation, error, retryAfterSeconds } = await translateWithGemini(env.GEMINI_API_KEY, prompt, {
+                type: "image", data: imageBase64, mime_type: mimeType
+            });
+            if (!translation) return makeResponse({ error, retryAfterSeconds }, status, origin);
 
             let savedToGitHub = false;
             let responseTranslation = translation;
+            let cached = false;
 
             if (env.GITHUB_TOKEN) {
                 try {
                     const saveResult = await saveSharedTranslation(questionNumber, translation, env.GITHUB_TOKEN);
-                    savedToGitHub = saveResult.saved;
+                    savedToGitHub = saveResult.saved || saveResult.conflict;
 
                     if (saveResult.conflict && saveResult.translation) {
                         responseTranslation = saveResult.translation;
+                        cached = true;
                     }
                 } catch (cacheWriteError) {
                     // The learner still gets the translation even when GitHub cannot save it.
@@ -309,8 +360,8 @@ YÊU CẦU BẮT BUỘC:
 
             return makeResponse({
                 translation: responseTranslation,
-                source: "gemini",
-                cached: false,
+                source: cached ? "github-cache" : "gemini",
+                cached,
                 savedToGitHub
             }, 200, origin);
         } catch (error) {

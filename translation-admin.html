@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản trị bản dịch</title>
+    <link rel="stylesheet" href="translation.css">
+    <script defer src="translation-config.js"></script>
+    <script defer src="translation-admin.js"></script>
+</head>
+<body class="translation-page">
+    <main>
+        <a class="study-translation-link" href="index.html">Trang chủ</a>
+        <h1>Quản trị bản dịch</h1>
+        <section id="sign-in">
+            <form id="sign-in-form">
+                <label for="admin-key">Mã quản trị bản dịch</label>
+                <input id="admin-key" type="password" autocomplete="current-password" required>
+                <button class="study-translation-link" type="submit">Đăng nhập</button>
+            </form>
+        </section>
+        <div id="workspace" hidden>
+            <section>
+                <h2>Tải ảnh đề</h2>
+                <form id="upload-form">
+                    <label for="upload-course">Mã môn</label>
+                    <input id="upload-course" list="course-list" maxlength="24" pattern="[A-Za-z0-9]{2,24}" required placeholder="Ví dụ WDU203c">
+                    <datalist id="course-list"></datalist>
+                    <label for="upload-images">Ảnh PNG hoặc JPG, tối đa 5 MB mỗi ảnh</label>
+                    <input id="upload-images" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple required>
+                    <button class="study-translation-link" type="submit">Tải lên và dịch</button>
+                    <a class="study-translation-link" id="course-library" hidden>Mở thư viện bản dịch</a>
+                </form>
+            </section>
+            <section>
+                <h2>Tiến độ dịch</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Môn</th><th>Đề cũ</th><th>Hoàn tất</th><th>Đang chờ</th><th>Đang dịch</th><th>Gặp lỗi</th></tr></thead>
+                        <tbody id="course-status"></tbody>
+                    </table>
+                </div>
+                <p id="queue-error"></p>
+                <button class="study-translation-link" type="button" id="sign-out">Đăng xuất</button>
+            </section>
+        </div>
+        <p id="admin-message" role="status"></p>
+    </main>
+</body>
+</html>
