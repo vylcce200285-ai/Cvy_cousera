@@ -2,6 +2,106 @@ const ALLOWED_ORIGIN = "https://vylcce200285-ai.github.io";
 const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 const GEMINI_API_REVISION = "2026-05-20";
 
+const GITHUB_REPOSITORY = "vylcce200285-ai/Cvy_cousera";
+const GITHUB_CACHE_BRANCH = "translations-cache";
+const GITHUB_CACHE_FOLDER = "translations/wdu203c";
+
+function getTranslationPath(questionNumber) {
+    return `${GITHUB_CACHE_FOLDER}/question-${String(questionNumber).padStart(3, "0")}.json`;
+}
+
+function getGitHubHeaders(token) {
+    return {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json"
+    };
+}
+
+function decodeGitHubFileContent(encodedContent) {
+    const binary = atob(String(encodedContent || "").replace(/\\s/g, ""));
+    const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+}
+
+function encodeGitHubFileContent(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    for (let index = 0; index < bytes.length; index++) {
+        binary += String.fromCharCode(bytes[index]);
+    }
+    return btoa(binary);
+}
+
+async function readSharedTranslation(questionNumber, token) {
+    const path = getTranslationPath(questionNumber);
+    const url = `https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${path}?ref=${encodeURIComponent(GITHUB_CACHE_BRANCH)}`;
+    const response = await fetch(url, {
+        method: "GET",
+        headers: getGitHubHeaders(token)
+    });
+
+    if (response.status === 404) return null;
+    if (!response.ok) {
+        throw new Error(`GitHub cache read failed (HTTP ${response.status}).`);
+    }
+
+    const file = await response.json();
+    const saved = JSON.parse(decodeGitHubFileContent(file.content));
+
+    if (Number(saved.questionNumber) !== questionNumber ||
+        typeof saved.translation !== "string" ||
+        !saved.translation.trim()) {
+        throw new Error("GitHub cache file has an invalid format.");
+    }
+
+    return saved;
+}
+
+async function saveSharedTranslation(questionNumber, translation, token) {
+    const path = getTranslationPath(questionNumber);
+    const url = `https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${path}`;
+    const payload = {
+        message: `Save WDU203c Vietnamese translation for question ${questionNumber}`,
+        content: encodeGitHubFileContent(JSON.stringify({
+            questionNumber,
+            translation,
+            source: "Gemini",
+            savedAt: new Date().toISOString()
+        }, null, 2)),
+        branch: GITHUB_CACHE_BRANCH
+    };
+
+    const response = await fetch(url, {
+        method: "PUT",
+        headers: getGitHubHeaders(token),
+        body: JSON.stringify(payload)
+    });
+
+    if (response.ok) {
+        return { saved: true, conflict: false };
+    }
+
+    // Two learners may translate the same question at the same time.
+    // If one request wins the first commit, reuse its saved result.
+    if (response.status === 409 || response.status === 422) {
+        const existing = await readSharedTranslation(questionNumber, token);
+        if (existing) {
+            return {
+                saved: false,
+                conflict: true,
+                translation: existing.translation
+            };
+        }
+    }
+
+    const details = await response.json().catch(() => ({}));
+    throw new Error(
+        `GitHub cache write failed (HTTP ${response.status}): ${String(details.message || "Unknown error").slice(0, 180)}`
+    );
+}
+
 function makeResponse(body, status, origin) {
     const headers = {
         "Content-Type": "application/json; charset=utf-8",
@@ -71,6 +171,24 @@ export default {
                 imageBase64.length > 7 * 1024 * 1024 ||
                 !/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
                 return makeResponse({ error: "Dung lượng ảnh không hợp lệ hoặc quá lớn." }, 413, origin);
+            }
+
+            // Reuse a shared translation committed to the repository before calling Gemini.
+            if (env.GITHUB_TOKEN) {
+                try {
+                    const sharedTranslation = await readSharedTranslation(questionNumber, env.GITHUB_TOKEN);
+                    if (sharedTranslation) {
+                        return makeResponse({
+                            translation: sharedTranslation.translation,
+                            source: "github-cache",
+                            cached: true,
+                            savedToGitHub: true
+                        }, 200, origin);
+                    }
+                } catch (cacheReadError) {
+                    // GitHub cache is optional. Continue with Gemini if GitHub is temporarily unavailable.
+                    console.warn("GitHub translation cache read failed:", cacheReadError);
+                }
             }
 
             const prompt = `Bạn là trợ lý dịch tài liệu học WDU203c từ tiếng Anh sang tiếng Việt.
@@ -165,7 +283,29 @@ YÊU CẦU BẮT BUỘC:
                 }, 503, origin);
             }
 
-            return makeResponse({ translation }, 200, origin);
+            let savedToGitHub = false;
+            let responseTranslation = translation;
+
+            if (env.GITHUB_TOKEN) {
+                try {
+                    const saveResult = await saveSharedTranslation(questionNumber, translation, env.GITHUB_TOKEN);
+                    savedToGitHub = saveResult.saved;
+
+                    if (saveResult.conflict && saveResult.translation) {
+                        responseTranslation = saveResult.translation;
+                    }
+                } catch (cacheWriteError) {
+                    // The learner still gets the translation even when GitHub cannot save it.
+                    console.warn("GitHub translation cache write failed:", cacheWriteError);
+                }
+            }
+
+            return makeResponse({
+                translation: responseTranslation,
+                source: "gemini",
+                cached: false,
+                savedToGitHub
+            }, 200, origin);
         } catch (error) {
             return makeResponse({
                 error: "Không xử lý được yêu cầu: " + String(error?.message || error).slice(0, 250)
