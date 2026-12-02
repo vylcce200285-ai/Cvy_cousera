@@ -132,6 +132,12 @@ YÊU CẦU BẮT BUỘC:
                     lastProviderStatus = geminiResponse.status;
 
                     // Try the lighter backup model for temporary capacity or server errors.
+                    if (/user location is not supported/i.test(lastProviderError)) {
+                        return makeResponse({
+                            error: "Google Gemini đang từ chối vị trí IP đầu ra của Cloudflare Worker. Đây không phải lỗi Access Key và không có nghĩa Việt Nam bị chặn. Hãy kiểm tra IP egress của nhà cung cấp hoặc chuyển phần gọi Gemini sang máy chủ tại khu vực Google hỗ trợ."
+                        }, 502, origin);
+                    }
+
                     if ([429, 500, 502, 503, 504].includes(geminiResponse.status)) {
                         continue;
                     }
@@ -157,10 +163,6 @@ YÊU CẦU BẮT BUỘC:
                 return makeResponse({
                     error: "Hai model Gemini hiện chưa xử lý được yêu cầu. Có thể dịch vụ đang quá tải hoặc đã chạm giới hạn sử dụng. Thử lại sau ít phút. Chi tiết: " + String(lastProviderError).slice(0, 250)
                 }, 503, origin);
-            }
-
-            if (!translation) {
-                return makeResponse({ error: "AI không đọc được nội dung trong ảnh này." }, 422, origin);
             }
 
             return makeResponse({ translation }, 200, origin);
