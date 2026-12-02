@@ -204,8 +204,11 @@
             .modal-counter { order: -1; }
         }
     </style>
+    <link rel="stylesheet" href="translation.css">
+    <script defer src="translation-config.js"></script>
+    <script defer src="study-translations.js"></script>
 </head>
-<body>
+<body data-translation-course="nwc204">
 
     <div class="ambient-bg"></div>
 
@@ -236,6 +239,7 @@
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="number" id="searchInput" class="search-input" placeholder="Nhập số câu để tìm nhanh (VD: 45)...">
             </div>
+            <p class="study-translation-library"><a class="study-translation-link" href="translation-library.html?course=nwc204">Bản dịch đề bổ sung</a></p>
         </header>
 
         <main class="gallery-container" id="galleryContainer"></main>
@@ -315,6 +319,7 @@
 
             <div class="modal-footer">
                 <div class="modal-counter" id="modalCounter">1 / 308</div>
+                <button type="button" class="study-translation-link study-translation-ungraded" id="questionTranslation" data-translation-question>Bản dịch</button>
                 
                 <div class="quiz-mode-controls" id="quizModeControls">
                     <button class="btn-option-quiz" data-opt="A">A</button>
@@ -453,6 +458,7 @@
         }
 
         function updateModalView() {
+            document.getElementById('questionTranslation').dataset.translationQuestion = currentIndex;
             modalImg.src = `img-csd/csd_${String(currentIndex).padStart(3, '0')}.png`;
             document.getElementById('modalCounter').textContent = `${currentIndex} / ${TOTAL_IMAGES}`;
             

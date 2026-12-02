@@ -32,6 +32,105 @@ function getRateLimitWaitSeconds(response, data) {
     return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : 0;
 }
 
+export async function translateWithGemini(apiKey, prompt, source, models = GEMINI_MODELS) {
+    let lastProviderError = "";
+    let rateLimited = false;
+    let retryAfterSeconds = 0;
+
+    for (const model of models) {
+        const timeout = AbortSignal.timeout(GEMINI_TIMEOUT_MS);
+        let geminiResponse;
+        let geminiData;
+
+        try {
+            geminiResponse = await fetch(
+                "https://generativelanguage.googleapis.com/v1beta/interactions",
+                {
+                    method: "POST",
+                    signal: timeout,
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": apiKey,
+                        "Api-Revision": GEMINI_API_REVISION
+                    },
+                    body: JSON.stringify({
+                        model,
+                        store: false,
+                        input: [
+                            { type: "text", text: prompt },
+                            source
+                        ]
+                    })
+                }
+            );
+            geminiData = await geminiResponse.json().catch(() => null);
+            timeout.throwIfAborted();
+        } catch (networkError) {
+            lastProviderError = timeout.aborted
+                ? "Gemini phản hồi quá lâu."
+                : String(networkError?.message || networkError);
+            continue;
+        }
+
+        if (!geminiResponse.ok) {
+            lastProviderError = geminiData?.error?.message || "Gemini API request failed.";
+
+            if (/user location is not supported/i.test(lastProviderError)) {
+                return {
+                    status: 502,
+                    providerBlocked: true,
+                    error: "Gemini đang từ chối vị trí IP của Cloudflare Worker. Cần kiểm tra khu vực của Worker đang gọi Gemini."
+                };
+            }
+
+            if (geminiResponse.status === 429) {
+                rateLimited = true;
+                retryAfterSeconds = Math.max(retryAfterSeconds, getRateLimitWaitSeconds(geminiResponse, geminiData));
+                continue;
+            }
+
+            if ([404, 500, 502, 503, 504].includes(geminiResponse.status)) {
+                continue;
+            }
+
+            return {
+                status: 502,
+                providerBlocked: [401, 403].includes(geminiResponse.status) || /api key (?:not valid|expired)/i.test(lastProviderError),
+                error: "Gemini API báo lỗi (" + model + "): " + String(lastProviderError).slice(0, 350)
+            };
+        }
+
+        if (geminiData?.status && geminiData.status !== "completed") {
+            lastProviderError = "Gemini chưa hoàn tất bản dịch (" + geminiData.status + ").";
+            continue;
+        }
+
+        const translation = (geminiData?.steps || [])
+            .filter(step => step.type === "model_output")
+            .flatMap(step => step.content || [])
+            .filter(part => part.type === "text")
+            .map(part => part.text || "")
+            .join("\n")
+            .trim();
+
+        if (translation) return { status: 200, translation };
+        lastProviderError = "AI không trả về nội dung văn bản.";
+    }
+
+    if (rateLimited) {
+        return {
+            status: 429,
+            error: "Gemini đang giới hạn số lượt dịch. Vui lòng chờ rồi thử lại.",
+            retryAfterSeconds: retryAfterSeconds || 30
+        };
+    }
+
+    return {
+        status: 503,
+        error: "Gemini chưa xử lý được yêu cầu. " + String(lastProviderError).slice(0, 250)
+    };
+}
+
 export default {
     async fetch(request, env) {
         const origin = request.headers.get("Origin") || "";
@@ -106,96 +205,10 @@ YÊU CẦU BẮT BUỘC:
 6. Không giải câu hỏi, không chọn đáp án đúng, không tự thêm kiến thức hoặc suy đoán phần chữ bị mờ. Chỗ không đọc rõ hãy ghi [không đọc rõ trong ảnh].
 7. Không tóm tắt. Mục tiêu là giúp người học hiểu toàn bộ đề bằng tiếng Việt.`;
 
-            let lastProviderError = "";
-            let rateLimited = false;
-            let retryAfterSeconds = 0;
-
-            for (const model of GEMINI_MODELS) {
-                const timeout = AbortSignal.timeout(GEMINI_TIMEOUT_MS);
-                let geminiResponse;
-                let geminiData;
-
-                try {
-                    geminiResponse = await fetch(
-                        "https://generativelanguage.googleapis.com/v1beta/interactions",
-                        {
-                            method: "POST",
-                            signal: timeout,
-                            headers: {
-                                "Content-Type": "application/json",
-                                "x-goog-api-key": env.GEMINI_API_KEY,
-                                "Api-Revision": GEMINI_API_REVISION
-                            },
-                            body: JSON.stringify({
-                                model,
-                                store: false,
-                                input: [
-                                    { type: "text", text: prompt },
-                                    { type: "image", data: imageBase64, mime_type: mimeType }
-                                ]
-                            })
-                        }
-                    );
-                    geminiData = await geminiResponse.json().catch(() => null);
-                    timeout.throwIfAborted();
-                } catch (networkError) {
-                    lastProviderError = timeout.aborted
-                        ? "Gemini phản hồi quá lâu."
-                        : String(networkError?.message || networkError);
-                    continue;
-                }
-
-                if (!geminiResponse.ok) {
-                    lastProviderError = geminiData?.error?.message || "Gemini API request failed.";
-
-                    if (/user location is not supported/i.test(lastProviderError)) {
-                        return makeResponse({
-                            error: "Gemini đang từ chối vị trí IP của Cloudflare Worker. Cần kiểm tra khu vực của Worker đang gọi Gemini."
-                        }, 502, origin);
-                    }
-
-                    if (geminiResponse.status === 429) {
-                        rateLimited = true;
-                        retryAfterSeconds = Math.max(retryAfterSeconds, getRateLimitWaitSeconds(geminiResponse, geminiData));
-                        continue;
-                    }
-
-                    if ([404, 500, 502, 503, 504].includes(geminiResponse.status)) {
-                        continue;
-                    }
-
-                    return makeResponse({
-                        error: "Gemini API báo lỗi (" + model + "): " + String(lastProviderError).slice(0, 350)
-                    }, 502, origin);
-                }
-
-                if (geminiData?.status && geminiData.status !== "completed") {
-                    lastProviderError = "Gemini chưa hoàn tất bản dịch (" + geminiData.status + ").";
-                    continue;
-                }
-
-                const translation = (geminiData?.steps || [])
-                    .filter(step => step.type === "model_output")
-                    .flatMap(step => step.content || [])
-                    .filter(part => part.type === "text")
-                    .map(part => part.text || "")
-                    .join("\n")
-                    .trim();
-
-                if (translation) return makeResponse({ translation }, 200, origin);
-                lastProviderError = "AI không trả về nội dung văn bản.";
-            }
-
-            if (rateLimited) {
-                return makeResponse({
-                    error: "Gemini đang giới hạn số lượt dịch. Vui lòng chờ rồi thử lại.",
-                    retryAfterSeconds: retryAfterSeconds || 30
-                }, 429, origin);
-            }
-
-            return makeResponse({
-                error: "Gemini chưa xử lý được yêu cầu. " + String(lastProviderError).slice(0, 250)
-            }, 503, origin);
+            const { status, translation, error, retryAfterSeconds } = await translateWithGemini(env.GEMINI_API_KEY, prompt, {
+                type: "image", data: imageBase64, mime_type: mimeType
+            });
+            return makeResponse({ translation, error, retryAfterSeconds }, status, origin);
         } catch (error) {
             return makeResponse({
                 error: "Không xử lý được yêu cầu: " + String(error?.message || error).slice(0, 250)
