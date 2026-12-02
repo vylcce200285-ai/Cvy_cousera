@@ -733,8 +733,8 @@
         const parentRect = img.parentElement.getBoundingClientRect();
         if (!imageRect.width || !imageRect.height) return;
 
-        const maskWidth = imageRect.width * 0.105;
-        const maskHeight = imageRect.height * 0.135;
+        const maskWidth = imageRect.width * 0.12;
+        const maskHeight = imageRect.height * 0.15;
 
         mask.style.left = `${imageRect.left - parentRect.left + imageRect.width * 0.52}px`;
         mask.style.top = `${imageRect.top - parentRect.top + imageRect.height * 0.375}px`;
@@ -757,11 +757,10 @@
             const imageData = context.getImageData(0, 0, canvas.width, canvas.height).data;
 
             let iconHits = 0;
-            let wordmarkHits = 0;
 
-            // FORU's pale-blue symbol and wordmark sit around x=52%, y=38% of the source image.
-            // Use a wider scan and softer color thresholds because the watermark is very faint.
-            for (let y = 68; y <= 108; y++) {
+            // The FORU mark is faint and centered slightly below the image midpoint.
+            // Detect the pale-blue symbol; it remains much more reliable than its tiny text.
+            for (let y = 68; y <= 101; y++) {
                 for (let x = 143; x <= 190; x++) {
                     const pixel = (y * canvas.width + x) * 4;
                     const red = imageData[pixel];
@@ -769,25 +768,21 @@
                     const blue = imageData[pixel + 2];
                     const alpha = imageData[pixel + 3];
 
-                    const isPaleForuBlue =
+                    const isPaleBlue =
                         alpha > 180 &&
-                        red > 150 &&
-                        green > 175 &&
-                        blue > 190 &&
-                        green - red >= 3 &&
-                        blue - red >= 5 &&
-                        blue - green < 45;
+                        red > 130 &&
+                        green > 165 &&
+                        blue > 180 &&
+                        green - red >= 2 &&
+                        blue - red >= 4 &&
+                        blue - green < 55;
 
-                    if (!isPaleForuBlue) continue;
-
-                    if (y <= 96) iconHits++;
-                    else wordmarkHits++;
+                    if (isPaleBlue) iconHits++;
                 }
             }
 
-            // The icon is the main signal; only a small number of wordmark pixels may remain
-            // after downscaling, so do not require a large text-pixel count.
-            if (iconHits < 10 || wordmarkHits < 1) return null;
+            // The symbol contains many pale-blue pixels; normal black question text does not.
+            if (iconHits < 8) return null;
 
             const backgroundSamples = [];
             const addSample = (x, y) => {
@@ -799,12 +794,12 @@
                 ]);
             };
 
-            // Sample the background around, not through, the FORU mark.
+            // Sample the clear background around the watermark.
             for (let x = 151; x <= 181; x++) {
                 for (let y = 64; y <= 69; y++) addSample(x, y);
-                for (let y = 108; y <= 114; y++) addSample(x, y);
+                for (let y = 110; y <= 116; y++) addSample(x, y);
             }
-            for (let y = 72; y <= 106; y++) {
+            for (let y = 72; y <= 108; y++) {
                 for (let x = 137; x <= 142; x++) addSample(x, y);
                 for (let x = 191; x <= 196; x++) addSample(x, y);
             }
@@ -820,7 +815,7 @@
                 median(backgroundSamples.map(sample => sample[2]))
             ];
         } catch (error) {
-            // If the browser cannot inspect an image, leave the original untouched.
+            // If browser image inspection is blocked, leave the source image unchanged.
             return null;
         }
     }
