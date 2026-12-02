@@ -614,15 +614,15 @@
                 <div class="eos-content-layout">
                     <div class="eos-options-panel">
                         <div class="eos-options-list">
-                            <div class="eos-opt-label">Answer</div>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="A"> A</label>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="B"> B</label>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="C"> C</label>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="D"> D</label>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="E"> E</label>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="F"> F</label>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="TRUE"> TRUE</label>
-                            <label class="eos-opt-row"><input type="radio" name="eosChoice" value="FALSE"> FALSE</label>
+                            <div class="eos-opt-label">Answer (Choose up to 2)</div>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="A"> A</label>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="B"> B</label>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="C"> C</label>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="D"> D</label>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="E"> E</label>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="F"> F</label>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="TRUE"> TRUE</label>
+                            <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="FALSE"> FALSE</label>
                         </div>
                         <button class="btn-next-ques" id="btnNextExamQuestion">Next</button>
                     </div>
@@ -1377,17 +1377,35 @@
         imgEl.src = `img-wdu/wdu (${origIdx}).png`;
         imgEl.onerror = function() { this.onerror = null; this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
 
-        document.querySelectorAll('input[name="eosChoice"]').forEach(radio => {
-            radio.checked = (userExamAnswers[origIdx] === radio.value);
+        const savedAnswers = normalizeExamAnswer(userExamAnswers[origIdx] || []);
+        document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
+            option.checked = savedAnswers.includes(option.value);
         });
+    }
+
+    function normalizeExamAnswer(answer) {
+        const values = Array.isArray(answer)
+            ? answer
+            : String(answer || '').split(/[,;+&/|]/);
+
+        return [...new Set(values
+            .map(value => String(value).trim().toUpperCase())
+            .filter(value => ['A', 'B', 'C', 'D', 'E', 'F', 'TRUE', 'FALSE'].includes(value)))]
+            .sort();
     }
 
     function saveCurrentAnswer() {
         if (!examSequence.length || currentExamStep < 0 || currentExamStep >= examSequence.length) return;
 
-        let origIdx = examSequence[currentExamStep];
-        let checked = document.querySelector('input[name="eosChoice"]:checked');
-        if (checked) userExamAnswers[origIdx] = checked.value;
+        const origIdx = examSequence[currentExamStep];
+        const checkedOptions = [...document.querySelectorAll('input[name="eosChoice"]:checked')]
+            .map(option => option.value);
+
+        if (checkedOptions.length > 0) {
+            userExamAnswers[origIdx] = checkedOptions;
+        } else {
+            delete userExamAnswers[origIdx];
+        }
     }
 
     document.getElementById('btnNextExamQuestion').addEventListener('click', () => {
@@ -1399,8 +1417,16 @@
         }
     });
 
-    document.querySelectorAll('input[name="eosChoice"]').forEach(radio => {
-        radio.addEventListener('change', () => {
+    document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
+        option.addEventListener('change', function() {
+            const selectedCount = document.querySelectorAll('input[name="eosChoice"]:checked').length;
+
+            if (selectedCount > 2) {
+                this.checked = false;
+                alert('Mỗi câu chỉ được chọn tối đa 2 đáp án.');
+                return;
+            }
+
             saveCurrentAnswer();
             renderQuestionGrid();
         });
@@ -1433,11 +1459,15 @@
 
         let subIndex = 0;
         while (subIndex < total) {
-            let origIdx = examSequence[subIndex];
-            let userAns = userExamAnswers[origIdx] || "Chưa chọn";
-            let correctAns = ANSWERS_DATA[origIdx];
+            const origIdx = examSequence[subIndex];
+            const userValues = normalizeExamAnswer(userExamAnswers[origIdx] || []);
+            const correctValues = normalizeExamAnswer(ANSWERS_DATA[origIdx]);
+            const userAns = userValues.length > 0 ? userValues.join(', ') : "Chưa chọn";
+            const correctAns = correctValues.join(', ');
+            const isCorrect = userValues.length === correctValues.length &&
+                userValues.every((value, index) => value === correctValues[index]);
 
-            if (userAns === correctAns) {
+            if (isCorrect) {
                 score++;
             } else {
                 incorrectDetails.push({ stt: subIndex + 1, origIdx: origIdx, userAns: userAns, correctAns: correctAns });
