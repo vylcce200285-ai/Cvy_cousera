@@ -614,7 +614,7 @@
                 <div class="eos-content-layout">
                     <div class="eos-options-panel">
                         <div class="eos-options-list">
-                            <div class="eos-opt-label">Answer (Choose up to 2)</div>
+                            <div class="eos-opt-label" id="eosAnswerInstruction">Answer (Choose 1)</div>
                             <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="A"> A</label>
                             <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="B"> B</label>
                             <label class="eos-opt-row"><input type="checkbox" name="eosChoice" value="C"> C</label>
@@ -628,7 +628,7 @@
                     </div>
                     
                     <div class="eos-question-main">
-                        <p>(Choose 1 answer)</p>
+                        <p id="eosQuestionInstruction">(Choose 1 answer)</p>
                         <img id="examQuestionImg" src="" alt="Question Image">
                     </div>
                 </div>
@@ -790,6 +790,7 @@
 
             if (isQuizMode) {
                 aiTranslationRequestId++;
+                clearAiTranslationSchedule();
                 if (aiTranslationController) aiTranslationController.abort();
                 setAiTranslationText('');
             } else if (modal.classList.contains('active')) {
@@ -820,6 +821,29 @@
     const aiTranslationContent = document.getElementById('aiTranslationContent');
     let aiTranslationRequestId = 0;
     let aiTranslationController = null;
+    let aiTranslationScheduleTimer = null;
+    const AI_TRANSLATION_MIN_INTERVAL_MS = 5000;
+    const AI_TRANSLATION_LAST_REQUEST_KEY = 'wdu203c_ai_last_request_v1';
+    const AI_TRANSLATION_COOLDOWN_KEY = 'wdu203c_ai_cooldown_until_v1';
+
+    function clearAiTranslationSchedule() {
+        if (aiTranslationScheduleTimer !== null) {
+            clearTimeout(aiTranslationScheduleTimer);
+            aiTranslationScheduleTimer = null;
+        }
+    }
+
+    function getAiTranslationWaitMs() {
+        try {
+            const lastRequestAt = Number(localStorage.getItem(AI_TRANSLATION_LAST_REQUEST_KEY)) || 0;
+            const cooldownUntil = Number(localStorage.getItem(AI_TRANSLATION_COOLDOWN_KEY)) || 0;
+            const intervalWait = Math.max(0, AI_TRANSLATION_MIN_INTERVAL_MS - (Date.now() - lastRequestAt));
+            const providerWait = Math.max(0, cooldownUntil - Date.now());
+            return Math.max(intervalWait, providerWait);
+        } catch (error) {
+            return 0;
+        }
+    }
 
     function readAiConfig() {
         try {
@@ -894,17 +918,20 @@
         });
     }
 
-    async function loadAiTranslation(questionNumber) {
+    function loadAiTranslation(questionNumber) {
         if (isQuizMode) {
             aiTranslationRequestId++;
+            clearAiTranslationSchedule();
             if (aiTranslationController) aiTranslationController.abort();
             setAiTranslationText('');
             return;
         }
 
         const requestId = ++aiTranslationRequestId;
+        clearAiTranslationSchedule();
         if (aiTranslationController) aiTranslationController.abort();
-        aiTranslationController = new AbortController();
+        const controller = new AbortController();
+        aiTranslationController = controller;
 
         const cache = readAiTranslationCache();
         const cachedTranslation = cache[String(questionNumber)];
@@ -919,9 +946,25 @@
             return;
         }
 
+        const waitMs = getAiTranslationWaitMs();
+        if (waitMs > 0) {
+            setAiTranslationText(`Đang chờ lượt dịch để tránh vượt giới hạn Gemini (còn khoảng ${Math.ceil(waitMs / 1000)} giây)...`);
+            aiTranslationScheduleTimer = setTimeout(() => {
+                aiTranslationScheduleTimer = null;
+                if (requestId !== aiTranslationRequestId || isQuizMode ||
+                    !modal.classList.contains('active') || controller.signal.aborted) return;
+                requestAiTranslation(questionNumber, requestId, config, controller.signal);
+            }, waitMs);
+            return;
+        }
+
+        requestAiTranslation(questionNumber, requestId, config, controller.signal);
+    }
+
+    async function requestAiTranslation(questionNumber, requestId, config, signal) {
         setAiTranslationText('AI đang đọc ảnh và dịch toàn bộ câu hỏi cùng các lựa chọn. Vui lòng chờ...');
         try {
-            const imageResponse = await fetch(modalImg.src, { signal: aiTranslationController.signal });
+            const imageResponse = await fetch(modalImg.src, { signal });
             if (!imageResponse.ok) throw new Error('Không tải được ảnh câu hỏi.');
             const imageBlob = await imageResponse.blob();
             const mimeType = imageBlob.type || 'image/png';
@@ -930,26 +973,48 @@
             }
 
             const imageBase64 = await imageToBase64(imageBlob);
+            if (signal.aborted || requestId !== aiTranslationRequestId) return;
+
+            try {
+                localStorage.setItem(AI_TRANSLATION_LAST_REQUEST_KEY, String(Date.now()));
+            } catch (storageError) {
+                console.warn('Không thể lưu thời gian yêu cầu dịch:', storageError);
+            }
+
             const apiResponse = await fetch(config.endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-App-Access': config.accessKey
                 },
-                body: JSON.stringify({
-                    questionNumber,
-                    mimeType,
-                    imageBase64
-                }),
-                signal: aiTranslationController.signal
+                body: JSON.stringify({ questionNumber, mimeType, imageBase64 }),
+                signal
             });
 
             const result = await apiResponse.json().catch(() => ({}));
             if (!apiResponse.ok) {
-                throw new Error(result.error || 'AI chưa thể dịch ảnh này. Hãy kiểm tra cấu hình Worker.');
+                const providerError = result.error || 'AI chưa thể dịch ảnh này.';
+                const retryMatch = providerError.match(/retry in ([0-9]+(?:\.[0-9]+)?)s/i);
+                if (retryMatch) {
+                    const retryMs = Math.ceil(Number(retryMatch[1]) * 1000);
+                    try {
+                        localStorage.setItem(AI_TRANSLATION_COOLDOWN_KEY, String(Date.now() + retryMs));
+                    } catch (storageError) {
+                        console.warn('Không thể lưu thời gian chờ Gemini:', storageError);
+                    }
+                }
+
+                if (/user location is not supported/i.test(providerError)) {
+                    throw new Error('Gemini đang từ chối vị trí IP đầu ra của Cloudflare Worker. Không phải lỗi Access Key. Cần chuyển backend sang máy chủ có IP được Google hỗ trợ hoặc yêu cầu Google kiểm tra IP nhà cung cấp.');
+                }
+                if (apiResponse.status === 429 || /rate.?limit|quota exceeded/i.test(providerError)) {
+                    throw new Error('Gemini đang giới hạn số lượt dịch. Trang đã tự giãn cách các yêu cầu; hãy đợi hết thời gian thông báo rồi thử lại.');
+                }
+                throw new Error(providerError);
             }
+
             if (!result.translation || typeof result.translation !== 'string') {
-                throw new Error('AI không trả về được bản dịch hợp lệ.');
+                throw new Error('AI không trả về bản dịch hợp lệ.');
             }
 
             cache[String(questionNumber)] = result.translation;
@@ -959,13 +1024,12 @@
                 console.warn('Không thể lưu bộ nhớ đệm bản dịch:', storageError);
             }
 
-            if (requestId === aiTranslationRequestId) {
-                setAiTranslationText(result.translation);
-            }
+            if (requestId === aiTranslationRequestId) setAiTranslationText(result.translation);
         } catch (error) {
             if (error.name === 'AbortError') return;
             if (requestId === aiTranslationRequestId) {
-                setAiTranslationText('Không dịch được câu này: ' + error.message + '\nBạn có thể bấm Cài đặt AI để kiểm tra lại URL và Access Key.');
+                setAiTranslationText('Không dịch được câu này: ' + error.message +
+                    '\nNếu lỗi liên quan đến vị trí IP, cần xử lý máy chủ Worker; không cần nhập lại Access Key.');
             }
         }
     }
@@ -988,6 +1052,7 @@
 
     function closeModal() {
         clearQuizAutoAdvance();
+        clearAiTranslationSchedule();
         modal.classList.remove('active');
         document.body.style.overflow = 'auto';
         aiTranslationRequestId++;
@@ -1101,7 +1166,6 @@
     document.querySelectorAll('.btn-option').forEach(btn => {
         btn.addEventListener('click', () => {
             if (!isQuizMode) return;
-
             clearQuizAutoAdvance();
 
             const correctAnswer = ANSWERS_DATA[currentIndex];
@@ -1110,18 +1174,45 @@
                 return;
             }
 
-            document.querySelectorAll('.btn-option').forEach(option => option.classList.remove('selected'));
-            btn.classList.add('selected');
+            const requiredCount = getExpectedAnswerCount(currentIndex);
+            let selectedValues = [];
+
+            if (requiredCount === 1) {
+                document.querySelectorAll('.btn-option').forEach(option => option.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedValues = [btn.dataset.opt];
+            } else {
+                if (btn.classList.contains('selected')) {
+                    btn.classList.remove('selected');
+                } else {
+                    const selectedCount = document.querySelectorAll('.btn-option.selected').length;
+                    if (selectedCount >= requiredCount) {
+                        setQuizFeedback('Câu này chỉ cho chọn 2 đáp án. Bỏ chọn một đáp án trước nhé.', 'unavailable');
+                        return;
+                    }
+                    btn.classList.add('selected');
+                }
+
+                selectedValues = [...document.querySelectorAll('.btn-option.selected')].map(option => option.dataset.opt);
+                if (selectedValues.length < requiredCount) {
+                    modalImg.classList.remove('reveal-answer');
+                    setQuizFeedback(`Đã chọn ${selectedValues.length}/${requiredCount} đáp án. Chọn thêm đáp án còn lại nhé.`, '');
+                    return;
+                }
+            }
+
             modalImg.classList.add('reveal-answer');
+            const selected = normalizeExamAnswer(selectedValues);
+            const correct = normalizeExamAnswer(correctAnswer);
+            const isCorrect = selected.length === correct.length &&
+                selected.every((value, index) => value === correct[index]);
 
-            if (btn.dataset.opt === correctAnswer) {
+            if (isCorrect) {
                 setQuizFeedback('Chính xác! Đang chuyển sang câu tiếp theo...', 'correct');
-
                 if (!learnedItems.has(currentIndex)) {
                     learnedItems.add(currentIndex);
                     saveLearnedItems();
                     updateProgress();
-
                     const card = document.querySelector(`.img-card[data-index="${currentIndex}"]`);
                     if (card) {
                         card.classList.add('learned');
@@ -1130,17 +1221,14 @@
                     updateMarkBtn();
                 }
 
-                document.querySelectorAll('.btn-option').forEach(option => {
-                    option.disabled = true;
-                });
-
+                document.querySelectorAll('.btn-option').forEach(option => { option.disabled = true; });
                 quizAutoAdvanceTimer = setTimeout(() => {
                     quizAutoAdvanceTimer = null;
                     if (!isQuizMode || !modal.classList.contains('active')) return;
                     navigateToNextQuizQuestion();
                 }, 650);
             } else {
-                setQuizFeedback('Chưa chính xác. Hãy thử chọn lại nhé.', 'incorrect');
+                setQuizFeedback('Chưa chính xác. Bỏ chọn đáp án sai rồi thử lại nhé.', 'incorrect');
             }
         });
     });
@@ -1367,31 +1455,27 @@
         }
     }
 
-    function renderExamQuestion() {
-        if (!examSequence.length || currentExamStep < 0 || currentExamStep >= examSequence.length) return;
-
-        let origIdx = examSequence[currentExamStep];
-        document.getElementById('questionHeaderLabel').innerText = `Multiple choices ${currentExamStep + 1}/${examSequence.length}`;
-        
-        let imgEl = document.getElementById('examQuestionImg');
-        imgEl.src = `img-wdu/wdu (${origIdx}).png`;
-        imgEl.onerror = function() { this.onerror = null; this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
-
-        const savedAnswers = normalizeExamAnswer(userExamAnswers[origIdx] || []);
-        document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
-            option.checked = savedAnswers.includes(option.value);
-        });
+    function getExpectedAnswerCount(questionNumber) {
+        const correctAnswer = ANSWERS_DATA[questionNumber];
+        if (Array.isArray(correctAnswer)) return Math.max(1, Math.min(2, correctAnswer.length));
+        return 1;
     }
 
-    function normalizeExamAnswer(answer) {
-        const values = Array.isArray(answer)
-            ? answer
-            : String(answer || '').split(/[,;+&/|]/);
-
-        return [...new Set(values
-            .map(value => String(value).trim().toUpperCase())
-            .filter(value => ['A', 'B', 'C', 'D', 'E', 'F', 'TRUE', 'FALSE'].includes(value)))]
-            .sort();
+    function renderExamQuestion() {
+        if (!examSequence.length || currentExamStep < 0 || currentExamStep >= examSequence.length) return;
+        const origIdx = examSequence[currentExamStep];
+        const expectedAnswerCount = getExpectedAnswerCount(origIdx);
+        document.getElementById('questionHeaderLabel').innerText = `Multiple choices ${currentExamStep + 1}/${examSequence.length}`;
+        document.getElementById('eosAnswerInstruction').textContent = `Answer (Choose ${expectedAnswerCount})`;
+        document.getElementById('eosQuestionInstruction').textContent = expectedAnswerCount === 1 ? '(Choose 1 answer)' : '(Choose 2 answers)';
+        const imgEl = document.getElementById('examQuestionImg');
+        imgEl.src = `img-wdu/wdu (${origIdx}).png`;
+        imgEl.onerror = function() { this.onerror = null; this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
+        const savedAnswers = normalizeExamAnswer(userExamAnswers[origIdx] || []);
+        document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
+            option.type = expectedAnswerCount === 1 ? 'radio' : 'checkbox';
+            option.checked = savedAnswers.includes(option.value);
+        });
     }
 
     function saveCurrentAnswer() {
@@ -1419,11 +1503,13 @@
 
     document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
         option.addEventListener('change', function() {
+            const currentQuestion = examSequence[currentExamStep];
+            const allowedCount = getExpectedAnswerCount(currentQuestion);
             const selectedCount = document.querySelectorAll('input[name="eosChoice"]:checked').length;
 
-            if (selectedCount > 2) {
+            if (selectedCount > allowedCount) {
                 this.checked = false;
-                alert('Mỗi câu chỉ được chọn tối đa 2 đáp án.');
+                alert(allowedCount === 1 ? 'Câu này chỉ được chọn 1 đáp án.' : 'Câu này yêu cầu chọn tối đa 2 đáp án.');
                 return;
             }
 
