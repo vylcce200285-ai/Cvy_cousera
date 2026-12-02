@@ -49,7 +49,10 @@ for (let questionNumber = START; questionNumber <= END; questionNumber++) {
             throw new Error(`Image download failed (HTTP ${imageResponse.status}).`);
         }
 
-        const downloadedType = imageResponse.headers.get("content-type")?.split(";")[0] || "";\n        const mimeType = ["image/png", "image/jpeg", "image/webp"].includes(downloadedType)\n            ? downloadedType\n            : "image/png";
+        const downloadedType = imageResponse.headers.get("content-type")?.split(";")[0] || "";
+        const mimeType = ["image/png", "image/jpeg", "image/webp"].includes(downloadedType)
+            ? downloadedType
+            : "image/png";
         const imageBytes = Buffer.from(await imageResponse.arrayBuffer());
         const imageBase64 = imageBytes.toString("base64");
 
