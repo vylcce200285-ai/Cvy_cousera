@@ -1017,9 +1017,10 @@
                 throw new Error('AI không trả về bản dịch hợp lệ.');
             }
 
-            cache[String(questionNumber)] = result.translation;
+            const updatedCache = readAiTranslationCache();
+            updatedCache[String(questionNumber)] = result.translation;
             try {
-                localStorage.setItem(AI_TRANSLATION_CACHE_KEY, JSON.stringify(cache));
+                localStorage.setItem(AI_TRANSLATION_CACHE_KEY, JSON.stringify(updatedCache));
             } catch (storageError) {
                 console.warn('Không thể lưu bộ nhớ đệm bản dịch:', storageError);
             }
