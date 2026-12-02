@@ -757,34 +757,37 @@
             const imageData = context.getImageData(0, 0, canvas.width, canvas.height).data;
 
             let iconHits = 0;
-            let textHits = 0;
+            let wordmarkHits = 0;
 
-            for (let y = 70; y <= 110; y++) {
-                for (let x = 146; x <= 186; x++) {
+            // FORU's pale-blue symbol and wordmark sit around x=52%, y=38% of the source image.
+            // Use a wider scan and softer color thresholds because the watermark is very faint.
+            for (let y = 68; y <= 108; y++) {
+                for (let x = 143; x <= 190; x++) {
                     const pixel = (y * canvas.width + x) * 4;
                     const red = imageData[pixel];
                     const green = imageData[pixel + 1];
                     const blue = imageData[pixel + 2];
                     const alpha = imageData[pixel + 3];
 
-                    const isForuBlue =
+                    const isPaleForuBlue =
                         alpha > 180 &&
-                        red > 165 &&
-                        green > 190 &&
-                        blue > 200 &&
-                        green - red > 7 &&
-                        blue - red > 12 &&
-                        blue - green < 38;
+                        red > 150 &&
+                        green > 175 &&
+                        blue > 190 &&
+                        green - red >= 3 &&
+                        blue - red >= 5 &&
+                        blue - green < 45;
 
-                    if (!isForuBlue) continue;
+                    if (!isPaleForuBlue) continue;
 
                     if (y <= 96) iconHits++;
-                    else textHits++;
+                    else wordmarkHits++;
                 }
             }
 
-            // Require both the pale-blue icon and its small wordmark to reduce false matches.
-            if (iconHits < 22 || textHits < 4) return null;
+            // The icon is the main signal; only a small number of wordmark pixels may remain
+            // after downscaling, so do not require a large text-pixel count.
+            if (iconHits < 10 || wordmarkHits < 1) return null;
 
             const backgroundSamples = [];
             const addSample = (x, y) => {
@@ -796,19 +799,19 @@
                 ]);
             };
 
-            // Sample the clear background immediately around the watermark.
-            for (let x = 152; x <= 180; x++) {
-                for (let y = 66; y <= 71; y++) addSample(x, y);
-                for (let y = 109; y <= 115; y++) addSample(x, y);
+            // Sample the background around, not through, the FORU mark.
+            for (let x = 151; x <= 181; x++) {
+                for (let y = 64; y <= 69; y++) addSample(x, y);
+                for (let y = 108; y <= 114; y++) addSample(x, y);
             }
-            for (let y = 73; y <= 108; y++) {
-                for (let x = 141; x <= 147; x++) addSample(x, y);
-                for (let x = 185; x <= 191; x++) addSample(x, y);
+            for (let y = 72; y <= 106; y++) {
+                for (let x = 137; x <= 142; x++) addSample(x, y);
+                for (let x = 191; x <= 196; x++) addSample(x, y);
             }
 
             const median = (values) => {
                 values.sort((a, b) => a - b);
-                return values[Math.floor(values.length / 2)] || 255;
+                return values[Math.floor(values.length / 2)];
             };
 
             return [
@@ -855,14 +858,20 @@
 
     function setQuestionImageWithForuMask(img, source) {
         clearForuWatermarkMask(img);
+
+        const resolvedSource = new URL(source, document.baseURI).href;
+        const alreadyLoadedSameImage =
+            img.src === resolvedSource && img.complete && img.naturalWidth > 0;
+
         img.onload = () => {
             img.onload = null;
             applyForuWatermarkMask(img);
         };
+
         img.src = source;
 
-        // Cached images may already be ready by the time src is assigned.
-        if (img.complete && img.naturalWidth) {
+        // Reopening the same cached image does not fire a new load event.
+        if (alreadyLoadedSameImage) {
             img.onload = null;
             applyForuWatermarkMask(img);
         }
