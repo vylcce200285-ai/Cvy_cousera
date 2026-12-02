@@ -79,16 +79,6 @@
         .img-card img.loaded { opacity: 1; }
         .img-card:hover img { opacity: 1; transform: scale(1.05); }
 
-        /* Softly cover the embedded FORU mark only on images where it is detected. */
-        .foru-watermark-mask {
-            position: absolute;
-            z-index: 8;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            filter: blur(1.5px);
-        }
-
         .img-info { padding: 16px; background: rgba(0, 0, 0, 0.4); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); }
         .img-title { font-weight: 700; font-size: 1.1rem; color: var(--text-main); }
         .img-badge { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; }
@@ -713,171 +703,6 @@
         5: 'C', 6: 'B', 7: 'B', 8: 'A', 9: 'B', 10: 'A', 11: 'A', 12: 'B', 13: 'B', 14: 'C', 15: 'B', 16: 'B', 17: 'A', 18: 'A', 19: 'B', 20: 'B', 21: 'A', 22: 'A', 23: 'B', 24: 'E', 25: 'C', 26: 'A', 27: 'A', 28: 'A', 29: 'B', 30: 'C', 31: 'B', 32: 'A', 33: 'A', 34: 'FALSE', 35: 'A', 36: 'A', 37: 'TRUE', 38: 'A', 39: 'TRUE', 40: 'A', 41: 'A', 42: 'A', 43: 'FALSE', 44: 'FALSE', 45: 'A', 46: 'E', 47: 'A', 48: 'TRUE', 49: 'A', 50: 'A', 51: 'TRUE', 52: 'A', 54: 'B', 55: 'B', 56: 'B', 57: 'B', 58: 'A', 59: 'B', 60: 'B', 61: 'B', 62: 'B', 63: 'B', 64: 'B', 65: 'B', 66: 'B', 67: 'B', 68: 'B', 69: 'D', 71: 'TRUE', 72: 'F', 73: 'B', 74: 'B', 75: 'F', 76: 'TRUE', 77: 'F', 78: 'B', 79: 'E', 81: 'C', 82: 'D', 83: 'B', 84: 'C', 85: 'B', 86: 'C', 87: 'C', 88: 'B', 89: 'D', 90: 'D', 91: 'A', 92: 'D', 93: 'A', 94: 'B', 95: 'A', 96: 'C', 97: 'A', 98: 'C', 99: 'D', 100: 'B', 101: 'A', 102: 'D', 103: 'E', 104: 'C', 105: 'D', 106: 'B', 107: 'D', 108: 'C', 110: 'A', 111: 'B', 112: 'A', 113: 'C', 114: 'D', 115: 'D', 116: 'D', 117: 'D', 118: 'E', 119: 'C', 120: 'C', 121: 'C', 122: 'C', 123: 'B', 124: 'D', 125: 'C', 126: 'B', 127: 'E', 128: 'C', 129: 'B', 130: 'A', 131: 'B', 132: 'C', 134: 'C', 135: 'E', 136: 'D', 137: 'D', 138: 'E', 140: 'E', 141: 'A', 142: 'B', 143: 'E', 144: 'C', 145: 'B', 146: 'A', 147: 'D', 148: 'D', 149: 'C', 150: 'C', 152: 'A', 153: 'A', 154: 'A', 155: 'B', 156: 'A', 158: 'A', 159: 'A', 160: 'B', 161: 'A', 162: 'A', 165: 'D', 166: 'D', 167: 'D', 168: 'D', 169: 'D', 170: 'D', 171: 'D', 173: 'B', 174: 'E', 175: 'A', 176: 'C', 177: 'A', 178: 'B', 179: 'C', 180: 'D', 181: 'D', 182: 'E', 183: 'F', 184: 'A', 185: 'D', 187: 'C', 189: 'C', 190: 'A', 191: 'B', 192: 'A', 193: 'B', 195: 'C', 196: 'C', 197: 'D', 198: 'C', 199: 'A', 200: 'A', 201: 'C', 202: 'A', 203: 'C', 205: 'C', 206: 'B', 207: 'C', 208: 'C', 209: 'A', 210: 'C', 211: 'D', 212: 'A', 213: 'B', 214: 'D', 215: 'A', 216: 'B', 217: 'B', 218: 'B', 219: 'E', 220: 'A', 221: 'B', 222: 'B', 223: 'E', 224: 'B', 225: 'B', 227: 'D', 228: 'C', 229: 'D', 230: 'C', 231: 'A', 232: 'D', 233: 'A', 234: 'D', 235: 'B', 236: 'D', 237: 'C', 238: 'C', 239: 'B', 240: 'D', 241: 'B', 242: 'C', 244: 'A', 245: 'A', 246: 'E', 247: 'A', 248: 'B', 252: 'A', 253: 'C', 254: 'B', 255: 'B', 256: 'A', 257: 'B', 258: 'C', 259: 'C', 260: 'B', 261: 'A', 262: 'A', 263: 'C', 264: 'B', 265: 'A', 266: 'B', 267: 'D', 269: 'B', 270: 'A', 271: 'A', 272: 'D', 273: 'B', 275: 'C', 276: 'D', 278: 'A', 279: 'B', 280: 'C', 281: 'A', 282: 'D', 283: 'D', 284: 'D', 285: 'A', 286: 'C', 287: 'D', 288: 'D', 289: 'C', 290: 'A', 291: 'E', 292: 'A', 293: 'D', 295: 'A', 296: 'C', 297: 'B', 298: 'B', 299: 'A', 300: 'A', 301: 'B', 302: 'D', 303: 'A', 304: 'C', 305: 'C', 306: 'C', 307: 'C', 309: 'A', 310: 'E', 311: 'C', 312: 'B', 313: 'E', 314: 'E', 315: 'D', 316: 'D', 318: 'A', 319: 'B', 320: 'B', 321: 'D', 322: 'C', 323: 'D', 325: 'B', 326: 'D', 327: 'D', 328: 'B', 329: 'B', 330: 'C', 331: 'B', 332: 'A', 333: 'A', 334: 'D', 335: 'A', 336: 'D', 337: 'C', 338: 'E', 339: 'C', 340: 'C', 341: 'C', 342: 'C', 343: 'C'
     };
 
-    const foruWatermarkMasks = new Map();
-
-    function clearForuWatermarkMask(img) {
-        const existingMask = foruWatermarkMasks.get(img);
-        if (existingMask) {
-            existingMask.remove();
-            foruWatermarkMasks.delete(img);
-        }
-    }
-
-    function positionForuWatermarkMask(img, mask) {
-        if (!img.isConnected || !mask.isConnected) {
-            clearForuWatermarkMask(img);
-            return;
-        }
-
-        const imageRect = img.getBoundingClientRect();
-        const parentRect = img.parentElement.getBoundingClientRect();
-        if (!imageRect.width || !imageRect.height) return;
-
-        const maskWidth = imageRect.width * 0.12;
-        const maskHeight = imageRect.height * 0.15;
-
-        mask.style.left = `${imageRect.left - parentRect.left + imageRect.width * 0.52}px`;
-        mask.style.top = `${imageRect.top - parentRect.top + imageRect.height * 0.375}px`;
-        mask.style.width = `${maskWidth}px`;
-        mask.style.height = `${maskHeight}px`;
-    }
-
-    function detectForuWatermark(img) {
-        if (!img.complete || !img.naturalWidth || !img.naturalHeight) return null;
-
-        const canvas = document.createElement('canvas');
-        canvas.width = 320;
-        canvas.height = 240;
-
-        const context = canvas.getContext('2d', { willReadFrequently: true });
-        if (!context) return null;
-
-        try {
-            context.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const imageData = context.getImageData(0, 0, canvas.width, canvas.height).data;
-
-            let iconHits = 0;
-
-            // The FORU mark is faint and centered slightly below the image midpoint.
-            // Detect the pale-blue symbol; it remains much more reliable than its tiny text.
-            for (let y = 68; y <= 101; y++) {
-                for (let x = 143; x <= 190; x++) {
-                    const pixel = (y * canvas.width + x) * 4;
-                    const red = imageData[pixel];
-                    const green = imageData[pixel + 1];
-                    const blue = imageData[pixel + 2];
-                    const alpha = imageData[pixel + 3];
-
-                    const isPaleBlue =
-                        alpha > 180 &&
-                        red > 130 &&
-                        green > 165 &&
-                        blue > 180 &&
-                        green - red >= 2 &&
-                        blue - red >= 4 &&
-                        blue - green < 55;
-
-                    if (isPaleBlue) iconHits++;
-                }
-            }
-
-            // The symbol contains many pale-blue pixels; normal black question text does not.
-            if (iconHits < 8) return null;
-
-            const backgroundSamples = [];
-            const addSample = (x, y) => {
-                const pixel = (y * canvas.width + x) * 4;
-                backgroundSamples.push([
-                    imageData[pixel],
-                    imageData[pixel + 1],
-                    imageData[pixel + 2]
-                ]);
-            };
-
-            // Sample the clear background around the watermark.
-            for (let x = 151; x <= 181; x++) {
-                for (let y = 64; y <= 69; y++) addSample(x, y);
-                for (let y = 110; y <= 116; y++) addSample(x, y);
-            }
-            for (let y = 72; y <= 108; y++) {
-                for (let x = 137; x <= 142; x++) addSample(x, y);
-                for (let x = 191; x <= 196; x++) addSample(x, y);
-            }
-
-            const median = (values) => {
-                values.sort((a, b) => a - b);
-                return values[Math.floor(values.length / 2)];
-            };
-
-            return [
-                median(backgroundSamples.map(sample => sample[0])),
-                median(backgroundSamples.map(sample => sample[1])),
-                median(backgroundSamples.map(sample => sample[2]))
-            ];
-        } catch (error) {
-            // If browser image inspection is blocked, leave the source image unchanged.
-            return null;
-        }
-    }
-
-    function applyForuWatermarkMask(img) {
-        clearForuWatermarkMask(img);
-
-        if (!img.complete || !img.naturalWidth) return;
-
-        const backgroundColor = detectForuWatermark(img);
-        if (!backgroundColor) return;
-
-        const parent = img.parentElement;
-        if (!parent) return;
-
-        if (window.getComputedStyle(parent).position === 'static') {
-            parent.style.position = 'relative';
-        }
-
-        const [red, green, blue] = backgroundColor;
-        const solidColor = `rgb(${red}, ${green}, ${blue})`;
-        const fadedColor = `rgba(${red}, ${green}, ${blue}, 0.88)`;
-        const transparentColor = `rgba(${red}, ${green}, ${blue}, 0)`;
-
-        const mask = document.createElement('span');
-        mask.className = 'foru-watermark-mask';
-        mask.setAttribute('aria-hidden', 'true');
-        mask.style.background = `radial-gradient(ellipse at center, ${solidColor} 0%, ${solidColor} 62%, ${fadedColor} 80%, ${transparentColor} 100%)`;
-
-        parent.appendChild(mask);
-        foruWatermarkMasks.set(img, mask);
-
-        requestAnimationFrame(() => positionForuWatermarkMask(img, mask));
-    }
-
-    function setQuestionImageWithForuMask(img, source) {
-        clearForuWatermarkMask(img);
-
-        const resolvedSource = new URL(source, document.baseURI).href;
-        const alreadyLoadedSameImage =
-            img.src === resolvedSource && img.complete && img.naturalWidth > 0;
-
-        img.onload = () => {
-            img.onload = null;
-            applyForuWatermarkMask(img);
-        };
-
-        img.src = source;
-
-        // Reopening the same cached image does not fire a new load event.
-        if (alreadyLoadedSameImage) {
-            img.onload = null;
-            applyForuWatermarkMask(img);
-        }
-    }
-
-    window.addEventListener('resize', () => {
-        for (const [img, mask] of foruWatermarkMasks) {
-            positionForuWatermarkMask(img, mask);
-        }
-    });
-
     const TOTAL_IMAGES = 343;
     const STORAGE_KEY = 'wdu203c_vip_items';
 
@@ -914,7 +739,7 @@
             const card = document.createElement('div');
             card.className = `img-card ${learnedItems.has(counter) ? 'learned' : ''}`;
             card.dataset.index = counter;
-            card.innerHTML = `<div class="img-wrapper"><img src="img-wdu/wdu (${counter}).png" loading="lazy" onload="this.classList.add('loaded'); applyForuWatermarkMask(this)" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
+            card.innerHTML = `<div class="img-wrapper"><img src="img-wdu/wdu (${counter}).png" loading="lazy" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
             card.addEventListener('click', function() {
                 openModal(parseInt(this.dataset.index));
             });
@@ -1214,7 +1039,7 @@
     function openModal(index) {
         clearQuizAutoAdvance();
         currentIndex = index;
-        setQuestionImageWithForuMask(modalImg, `img-wdu/wdu (${currentIndex}).png`);
+        modalImg.src = `img-wdu/wdu (${currentIndex}).png`;
         modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_IMAGES}`;
         modalImg.classList.remove('reveal-answer');
         document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
@@ -1655,7 +1480,7 @@
         document.getElementById('eosAnswerInstruction').textContent = `Answer (Choose ${expectedAnswerCount})`;
         document.getElementById('eosQuestionInstruction').textContent = expectedAnswerCount === 1 ? '(Choose 1 answer)' : '(Choose 2 answers)';
         const imgEl = document.getElementById('examQuestionImg');
-        setQuestionImageWithForuMask(imgEl, `img-wdu/wdu (${origIdx}).png`);
+        imgEl.src = `img-wdu/wdu (${origIdx}).png`;
         imgEl.onerror = function() { this.onerror = null; this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
         const savedAnswers = normalizeExamAnswer(userExamAnswers[origIdx] || []);
         document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
@@ -1713,7 +1538,7 @@
 
     function viewMistake(origIdx, userAns, correctAns) {
         document.getElementById('reviewImgTitle').innerText = `Xem lại Câu gốc: ${origIdx}`;
-        setQuestionImageWithForuMask(document.getElementById('reviewQImg'), `img-wdu/wdu (${origIdx}).png`);
+        document.getElementById('reviewQImg').src = `img-wdu/wdu (${origIdx}).png`;
         document.getElementById('reviewUserAns').innerText = `Bạn chọn: ${userAns}`;
         document.getElementById('reviewCorrectAns').innerText = `Đáp án chuẩn: ${correctAns}`;
         document.getElementById('reviewImgModal').style.display = 'flex';
