@@ -1081,6 +1081,20 @@
             new Set(values).size === values.length;
     }
 
+    // Normalize one-answer and multiple-answer formats to the same comparable list.
+    // This helper is shared by practice mode, EOS exams, range exams, and result scoring.
+    function normalizeExamAnswer(answer) {
+        const values = Array.isArray(answer)
+            ? answer
+            : (answer === undefined || answer === null || answer === '' ? [] : [answer]);
+
+        return values
+            .flatMap(value => String(value).split(/[\s,]+/))
+            .map(value => value.trim().toUpperCase())
+            .filter(Boolean)
+            .sort();
+    }
+
     function getValidExamQuestions(startQuestion = 1, endQuestion = TOTAL_IMAGES) {
         return Object.keys(ANSWERS_DATA)
             .map(Number)
