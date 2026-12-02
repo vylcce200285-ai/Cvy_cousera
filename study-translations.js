@@ -35,6 +35,30 @@
         }
     }
 
+    async function readWduGitHubTranslation(number) {
+        try {
+            const config = JSON.parse(localStorage.getItem('wdu203c_ai_config_v1'));
+            if (!config?.endpoint || !config.accessKey) return '';
+            const url = new URL(config.endpoint);
+            if (url.protocol !== 'https:') return '';
+
+            // Older Workers also check the shared cache before validating the image.
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-App-Access': config.accessKey },
+                body: JSON.stringify({ questionNumber: number, cacheOnly: true }),
+                signal: AbortSignal.timeout(5000)
+            });
+            if (!response.ok) return '';
+            const data = await response.json();
+            return data.source === 'github-cache' && typeof data.translation === 'string'
+                ? data.translation.trim()
+                : '';
+        } catch {
+            return '';
+        }
+    }
+
     async function renderInto(container, course, number) {
         const token = {};
         renders.set(container, token);
@@ -42,17 +66,26 @@
             container.textContent = '';
             return;
         }
-        const local = course === 'wdu203c' ? savedWduTranslation(number) : '';
+        const isWdu = course === 'wdu203c';
+        const local = isWdu ? savedWduTranslation(number) : '';
         container.textContent = local || 'Đang tải bản dịch…';
+        let shared = '';
+        let message = 'Câu này chưa có bản dịch.';
         try {
             const data = await readCourse(course);
-            if (renders.get(container) === token) {
-                container.textContent = data.questions[number] || local || 'Câu này chưa có bản dịch.';
-            }
+            shared = data.questions[number] || '';
         } catch (error) {
-            if (renders.get(container) === token && !local) {
-                container.textContent = endpoint ? 'Không tải được bản dịch. Hãy thử lại sau.' : error.message;
-            }
+            message = endpoint ? 'Không tải được bản dịch. Hãy thử lại sau.' : error.message;
+        }
+        if (renders.get(container) !== token) return;
+        if (shared || local || !isWdu) {
+            container.textContent = shared || local || message;
+            return;
+        }
+
+        const github = await readWduGitHubTranslation(number);
+        if (renders.get(container) === token) {
+            container.textContent = github ? github + '\n\n✓ Bản dịch được lấy từ kho chung GitHub.' : message;
         }
     }
 

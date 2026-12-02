@@ -3,6 +3,106 @@ const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 const GEMINI_API_REVISION = "2026-05-20";
 const GEMINI_TIMEOUT_MS = 30000;
 
+const GITHUB_REPOSITORY = "vylcce200285-ai/Cvy_cousera";
+const GITHUB_CACHE_BRANCH = "translations-cache";
+const GITHUB_CACHE_FOLDER = "translations/wdu203c";
+
+function getTranslationPath(questionNumber) {
+    return `${GITHUB_CACHE_FOLDER}/question-${String(questionNumber).padStart(3, "0")}.json`;
+}
+
+function getGitHubHeaders(token) {
+    return {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json"
+    };
+}
+
+function decodeGitHubFileContent(encodedContent) {
+    const binary = atob(String(encodedContent || "").replace(/\s/g, ""));
+    const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+}
+
+function encodeGitHubFileContent(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    for (let index = 0; index < bytes.length; index++) {
+        binary += String.fromCharCode(bytes[index]);
+    }
+    return btoa(binary);
+}
+
+async function readSharedTranslation(questionNumber, token) {
+    const path = getTranslationPath(questionNumber);
+    const url = `https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${path}?ref=${encodeURIComponent(GITHUB_CACHE_BRANCH)}`;
+    const response = await fetch(url, {
+        method: "GET",
+        headers: getGitHubHeaders(token)
+    });
+
+    if (response.status === 404) return null;
+    if (!response.ok) {
+        throw new Error(`GitHub cache read failed (HTTP ${response.status}).`);
+    }
+
+    const file = await response.json();
+    const saved = JSON.parse(decodeGitHubFileContent(file.content));
+
+    if (Number(saved.questionNumber) !== questionNumber ||
+        typeof saved.translation !== "string" ||
+        !saved.translation.trim()) {
+        throw new Error("GitHub cache file has an invalid format.");
+    }
+
+    return saved;
+}
+
+async function saveSharedTranslation(questionNumber, translation, token) {
+    const path = getTranslationPath(questionNumber);
+    const url = `https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${path}`;
+    const payload = {
+        message: `Save WDU203c Vietnamese translation for question ${questionNumber}`,
+        content: encodeGitHubFileContent(JSON.stringify({
+            questionNumber,
+            translation,
+            source: "Gemini",
+            savedAt: new Date().toISOString()
+        }, null, 2)),
+        branch: GITHUB_CACHE_BRANCH
+    };
+
+    const response = await fetch(url, {
+        method: "PUT",
+        headers: getGitHubHeaders(token),
+        body: JSON.stringify(payload)
+    });
+
+    if (response.ok) {
+        return { saved: true, conflict: false };
+    }
+
+    // Two learners may translate the same question at the same time.
+    // If one request wins the first commit, reuse its saved result.
+    if (response.status === 409 || response.status === 422) {
+        const existing = await readSharedTranslation(questionNumber, token);
+        if (existing) {
+            return {
+                saved: false,
+                conflict: true,
+                translation: existing.translation
+            };
+        }
+    }
+
+    const details = await response.json().catch(() => ({}));
+    throw new Error(
+        `GitHub cache write failed (HTTP ${response.status}): ${String(details.message || "Unknown error").slice(0, 180)}`
+    );
+}
+
 function makeResponse(body, status, origin) {
     const headers = {
         "Content-Type": "application/json; charset=utf-8",
@@ -156,8 +256,8 @@ export default {
             return makeResponse({ error: "Method not allowed." }, 405, origin);
         }
 
-        if (!env.GEMINI_API_KEY || !env.APP_ACCESS_KEY) {
-            return makeResponse({ error: "Worker chưa được cấu hình đủ Secret.", retryable: false }, 503, origin);
+        if (!env.APP_ACCESS_KEY) {
+            return makeResponse({ error: "Worker chưa được cấu hình APP_ACCESS_KEY.", retryable: false }, 503, origin);
         }
 
         const suppliedAccessKey = request.headers.get("X-App-Access") || "";
@@ -167,12 +267,41 @@ export default {
 
         try {
             const body = await request.json();
+            const cacheOnly = body.cacheOnly === true;
             const imageBase64 = body.imageBase64;
             const mimeType = body.mimeType;
             const questionNumber = Number(body.questionNumber);
 
             if (!Number.isInteger(questionNumber) || questionNumber < 1 || questionNumber > 343) {
                 return makeResponse({ error: "Số câu hỏi không hợp lệ." }, 400, origin);
+            }
+
+            // Reuse a shared translation committed to the repository before calling Gemini.
+            if (env.GITHUB_TOKEN) {
+                try {
+                    const sharedTranslation = await readSharedTranslation(questionNumber, env.GITHUB_TOKEN);
+                    if (sharedTranslation) {
+                        return makeResponse({
+                            translation: sharedTranslation.translation,
+                            source: "github-cache",
+                            cached: true,
+                            savedToGitHub: true
+                        }, 200, origin);
+                    }
+                } catch (cacheReadError) {
+                    // GitHub cache is optional. Continue with Gemini if GitHub is temporarily unavailable.
+                    console.warn("GitHub translation cache read failed:", cacheReadError);
+                }
+            }
+
+            if (cacheOnly) return makeResponse({ error: "Câu này chưa có trong kho bản dịch chung." }, 404, origin);
+
+            // Shared translations can still be served even if the Gemini key is temporarily unavailable.
+            if (!env.GEMINI_API_KEY) {
+                return makeResponse({
+                    error: "Worker chưa được cấu hình GEMINI_API_KEY và câu này chưa có trong kho bản dịch chung.",
+                    retryable: false
+                }, 503, origin);
             }
 
             if (!["image/png", "image/jpeg", "image/webp"].includes(mimeType)) {
@@ -208,7 +337,33 @@ YÊU CẦU BẮT BUỘC:
             const { status, translation, error, retryAfterSeconds } = await translateWithGemini(env.GEMINI_API_KEY, prompt, {
                 type: "image", data: imageBase64, mime_type: mimeType
             });
-            return makeResponse({ translation, error, retryAfterSeconds }, status, origin);
+            if (!translation) return makeResponse({ error, retryAfterSeconds }, status, origin);
+
+            let savedToGitHub = false;
+            let responseTranslation = translation;
+            let cached = false;
+
+            if (env.GITHUB_TOKEN) {
+                try {
+                    const saveResult = await saveSharedTranslation(questionNumber, translation, env.GITHUB_TOKEN);
+                    savedToGitHub = saveResult.saved || saveResult.conflict;
+
+                    if (saveResult.conflict && saveResult.translation) {
+                        responseTranslation = saveResult.translation;
+                        cached = true;
+                    }
+                } catch (cacheWriteError) {
+                    // The learner still gets the translation even when GitHub cannot save it.
+                    console.warn("GitHub translation cache write failed:", cacheWriteError);
+                }
+            }
+
+            return makeResponse({
+                translation: responseTranslation,
+                source: cached ? "github-cache" : "gemini",
+                cached,
+                savedToGitHub
+            }, 200, origin);
         } catch (error) {
             return makeResponse({
                 error: "Không xử lý được yêu cầu: " + String(error?.message || error).slice(0, 250)
