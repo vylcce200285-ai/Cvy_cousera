@@ -543,7 +543,7 @@
         <button class="btn-close" id="btnClose"><i class="fa-solid fa-xmark"></i></button>
         <div class="modal-content">
             <button class="modal-btn btn-prev" id="btnPrev"><i class="fa-solid fa-chevron-left"></i></button>
-            <img id="modalImg" class="modal-img" src="" alt="Document">
+            <img id="modalImg" class="modal-img" src="" alt="Document" decoding="async" fetchpriority="high">
             <section class="ai-translation-panel" id="aiTranslationPanel" aria-live="polite">
                 <div class="ai-translation-heading">
                     <span><i class="fa-solid fa-language"></i> BẢN DỊCH TIẾNG VIỆT · AI DỰ PHÒNG</span>
@@ -641,7 +641,7 @@
                     
                     <div class="eos-question-main">
                         <p id="eosQuestionInstruction">(Choose 1 answer)</p>
-                        <img id="examQuestionImg" src="" alt="Question Image">
+                        <img id="examQuestionImg" decoding="async" fetchpriority="high" src="" alt="Question Image">
                     </div>
                 </div>
             </div>
@@ -745,6 +745,66 @@
         const fileNumber = TOTAL_IMAGES + 1 - question;
         return `img-wdu/wdu (${fileNumber}).png`;
     }
+
+    // Keep a small rolling cache of nearby question images so fast navigation feels instant.
+    const WDU_IMAGE_PRELOAD_LIMIT = 12;
+    const wduImagePreloadCache = new Map();
+
+    function preloadWduQuestionImage(questionNumber, priority = 'low') {
+        const question = Number(questionNumber);
+        const imagePath = getWduImagePath(question);
+        if (!imagePath) return null;
+
+        const existing = wduImagePreloadCache.get(question);
+        if (existing) {
+            wduImagePreloadCache.delete(question);
+            wduImagePreloadCache.set(question, existing);
+            if (priority === 'high' && 'fetchPriority' in existing.image) {
+                existing.image.fetchPriority = 'high';
+            }
+            return existing;
+        }
+
+        const image = new Image();
+        image.decoding = 'async';
+        if ('fetchPriority' in image) image.fetchPriority = priority;
+
+        const entry = { image, loaded: false };
+        image.onload = () => {
+            if (typeof image.decode === 'function') {
+                image.decode().catch(() => {}).finally(() => {
+                    entry.loaded = true;
+                });
+            } else {
+                entry.loaded = true;
+            }
+        };
+        image.onerror = () => {
+            if (wduImagePreloadCache.get(question) === entry) {
+                wduImagePreloadCache.delete(question);
+            }
+        };
+
+        wduImagePreloadCache.set(question, entry);
+        image.src = imagePath;
+
+        while (wduImagePreloadCache.size > WDU_IMAGE_PRELOAD_LIMIT) {
+            const oldestQuestion = wduImagePreloadCache.keys().next().value;
+            wduImagePreloadCache.delete(oldestQuestion);
+        }
+
+        return entry;
+    }
+
+    function preloadLearningQuestionNeighbors(questionNumber) {
+        const nextQuestion = questionNumber >= TOTAL_IMAGES ? 1 : questionNumber + 1;
+        const secondNextQuestion = nextQuestion >= TOTAL_IMAGES ? 1 : nextQuestion + 1;
+        const previousQuestion = questionNumber <= 1 ? TOTAL_IMAGES : questionNumber - 1;
+
+        preloadWduQuestionImage(nextQuestion, 'high');
+        preloadWduQuestionImage(secondNextQuestion, 'low');
+        preloadWduQuestionImage(previousQuestion, 'low');
+    }
     const STORAGE_KEY = 'wdu203c_vip_items';
 
     function loadLearnedItems() {
@@ -780,7 +840,7 @@
             const card = document.createElement('div');
             card.className = `img-card ${learnedItems.has(counter) ? 'learned' : ''}`;
             card.dataset.index = counter;
-            card.innerHTML = `<div class="img-wrapper"><img src="${getWduImagePath(counter)}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
+            card.innerHTML = `<div class="img-wrapper"><img src="${getWduImagePath(counter)}" loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/fff?text=Loi+Anh+${counter}'" alt="Câu ${counter}"></div><div class="img-info"><span class="img-title">Câu ${counter}</span><span class="img-badge">${learnedItems.has(counter) ? 'Đã học' : 'VIP'}</span></div>`;
             card.addEventListener('click', function() {
                 openModal(parseInt(this.dataset.index));
             });
@@ -1140,7 +1200,10 @@
         clearQuizAutoAdvance();
         quizAnswerLocked = false;
         currentIndex = index;
-        modalImg.src = `${getWduImagePath(currentIndex)}`;
+        modalImg.decoding = 'async';
+        if ('fetchPriority' in modalImg) modalImg.fetchPriority = 'high';
+        modalImg.src = getWduImagePath(currentIndex);
+        preloadLearningQuestionNeighbors(currentIndex);
         modalCounter.textContent = `Câu ${currentIndex} / ${TOTAL_IMAGES}`;
         modalImg.classList.remove('reveal-answer');
         document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('selected'));
@@ -1605,7 +1668,12 @@
         document.getElementById('eosAnswerInstruction').textContent = `Answer (Choose ${expectedAnswerCount})`;
         document.getElementById('eosQuestionInstruction').textContent = expectedAnswerCount === 1 ? '(Choose 1 answer)' : '(Choose 2 answers)';
         const imgEl = document.getElementById('examQuestionImg');
-        imgEl.src = `${getWduImagePath(origIdx)}`;
+        imgEl.decoding = 'async';
+        if ('fetchPriority' in imgEl) imgEl.fetchPriority = 'high';
+        imgEl.src = getWduImagePath(origIdx);
+        preloadWduQuestionImage(examSequence[currentExamStep + 1], 'high');
+        preloadWduQuestionImage(examSequence[currentExamStep + 2], 'low');
+        preloadWduQuestionImage(examSequence[currentExamStep - 1], 'low');
         imgEl.onerror = function() { this.onerror = null; this.src = `https://placehold.co/600x400/1e293b/fff?text=Cau+Hoi+${origIdx}`; };
         const savedAnswers = normalizeExamAnswer(userExamAnswers[origIdx] || []);
         document.querySelectorAll('input[name="eosChoice"]').forEach(option => {
