@@ -736,7 +736,7 @@
     };
 
     const TOTAL_IMAGES = 358;
-    // Reverse the file sequence: website question 1 uses wdu (358).png.
+    // Reverse the full 358-slide sequence; slides 1-5 are intro/admin slides, questions begin at slide 6.
     function getWduImagePath(questionNumber) {
         const question = Number(questionNumber);
         if (!Number.isInteger(question) || question < 1 || question > TOTAL_IMAGES) {
@@ -986,6 +986,12 @@
                     loadAiTranslation(questionNumber, canAutoRetry);
                 }
             });
+            return;
+        }
+
+        // The first five images are introductory/admin slides, not questions; do not translate them.
+        if (Number(questionNumber) >= 1 && Number(questionNumber) <= 5) {
+            setAiTranslationText('Slide giới thiệu, không có nội dung câu hỏi để dịch.');
             return;
         }
 
