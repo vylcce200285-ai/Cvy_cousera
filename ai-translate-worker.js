@@ -272,7 +272,7 @@ export default {
             const mimeType = body.mimeType;
             const questionNumber = Number(body.questionNumber);
 
-            if (!Number.isInteger(questionNumber) || questionNumber < 1 || questionNumber > 343) {
+            if (!Number.isInteger(questionNumber) || questionNumber < 1 || questionNumber > 358) {
                 return makeResponse({ error: "Số câu hỏi không hợp lệ." }, 400, origin);
             }
 
