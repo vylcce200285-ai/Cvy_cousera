@@ -561,7 +561,7 @@
     },
     "145": {
       "sourceSlide": 145,
-      "text": "Khi báo cáo một vấn đề tìm thấy qua việc thử nghiệm người dùng, bạn nên báo cáo tất cả\nnhững điều sau đây\n\nKhuyên\n\nĐộ dốc\n\nC. Bằng chứng\n\nD. Xoá mô tả vấn đề E\n\nTên của những người tham gia gặp họ\n\nĐáp án trên ảnh: E"
+      "text": "Khi báo cáo sự cố được phát hiện thông qua thử nghiệm người dùng, bạn nên báo cáo tất cả những điều sau đây NGOẠI TRỪ:\n\nA. Khuyến nghị\n\nB. Mức độ nghiêm trọng\n\nC. Bằng chứng\n\nD. Mô tả rõ ràng về vấn đề\n\nE. Tên của những người tham gia đã gặp phải vấn đề đó\n\nĐáp án: E"
     },
     "146": {
       "sourceSlide": 146,
