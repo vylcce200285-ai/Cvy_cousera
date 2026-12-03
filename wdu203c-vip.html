@@ -1055,37 +1055,10 @@
             return;
         }
 
-        // The Word catalogue contains two preliminary pages before the website question numbering.
-        const wordSourceSlide = Number(questionNumber) + 2;
-        const wordEntry = wduStaticTranslations[String(wordSourceSlide)];
-        const wordTranslation = typeof wordEntry?.text === 'string' ? wordEntry.text.trim() : '';
-        const unreliableWordHints = [
-            'trang minh họa hoặc chữ chưa nhận diện được',
-            'name',
-            'kính hiển vi',
-            'vịnh đánh giá',
-            'người bán ý thức',
-            'thử ra người dùng',
-            'đang vẽ',
-            'thế hệ ý tưởng thời gian',
-            'tôm. phỏng vấn',
-            'ajb',
-            'bị bệnh..',
-            'de i ee',
-            'trong khu vực của dân số mục tiêu',
-            'công việc hình thành'
-        ];
-        const lowerWordTranslation = wordTranslation.toLowerCase();
-        const hasUnreadableWordText = unreliableWordHints.some(hint => lowerWordTranslation.includes(hint));
-
-        // Do not show empty, OCR-placeholder, or clearly corrupted Word text as a translation.
-        if (wordTranslation && !hasUnreadableWordText) {
-            setAiTranslationText(wordTranslation);
+        const wordEntry = wduStaticTranslations[String(questionNumber)];
+        if (wordEntry && typeof wordEntry.text === 'string' && wordEntry.text.trim()) {
+            setAiTranslationText(wordEntry.text.trim());
             return;
-        }
-
-        if (hasUnreadableWordText || !wordTranslation) {
-            setAiTranslationText('Bản dịch trong tài liệu bị thiếu hoặc nhận dạng chưa chính xác. Đang kiểm tra bản dịch AI...');
         }
 
         const cachedTranslation = getSavedAiTranslation(questionNumber);
