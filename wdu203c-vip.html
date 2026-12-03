@@ -1820,8 +1820,10 @@
             : (answer === undefined || answer === null || answer === '' ? [] : [answer]);
 
         return values
-            .flatMap(value => String(value).trim().toUpperCase().split(/[\\s,]+/))
-            .flatMap(value => /^[A-F]{2,6}$/.test(value) ? value.split('') : [value])
+            .flatMap(value => {
+                const tokens = String(value).trim().toUpperCase().replaceAll(',', ' ').split(' ').filter(Boolean);
+                return tokens.flatMap(token => /^[A-F]{2,6}$/.test(token) ? token.split('') : [token]);
+            })
             .filter(Boolean)
             .sort();
     }
