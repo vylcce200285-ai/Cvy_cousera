@@ -1,1417 +1,1417 @@
 {
   "version": 2,
   "course": "WDU203c",
-  "source": "WDU_358_slide_tieng_Viet.docx; slides 001-005 are introductory material; questions 001-353 map to document slides 006-358. Questions 354-358 are left unmapped for image-based AI fallback.",
+  "source": "WDU_358_slide_tieng_Viet.docx aligned to original image slides: website slides 1-5 are introductory/admin slides and have no translation; website slide 6 maps to DOCX slide 006; website slides 7-358 map to DOCX slides 007-358.",
   "mapping": {
-    "1": {
+    "6": {
       "sourceSlide": 6,
       "text": "Nguồ n lỗi thông thường nào trong các cuộc khảo sát UX có thể ảnh hưởng đế n chấ t lượng dữ\nliệ u?\n\nA. Tỷ lệ phản hồ i cao\n\nB. Những câu hỏi rõ ràng và súc tích\n\nC. Câu hỏi mơ hồ hoặc mang tính dẫ n dắ t\n\nD. Dùng câu hỏi trắ c nghiệm\n\nĐáp án trên ảnh: C"
     },
-    "2": {
+    "7": {
       "sourceSlide": 7,
       "text": "Lý do chính để sử dụng khảo sát trong nghiên cứu UX là gì?\n\nA. Thay thế phương pháp định nghĩa\n\nB. Để thu thập dữ liệu từ nhiề u người dùng\n\nC. Để loại bỏ nhu cầ u phân tích\n\nD. Để chỉ tập trung vào ý kiế n chuyên gia\n\nĐáp án trên ảnh: B"
     },
-    "3": {
+    "8": {
       "sourceSlide": 8,
       "text": "Mục tiêu chính khi phân tích dữ liệu từ các bài kiểm tra người dùng là gì?\n\nA. Để xác nhận rằ ng thiế t kế đáp ứng các mục tiêu kinh doanh\n\nB. Để xác định những vùng mà người dùng gặp khó khăn\n\nC. Để xác nhận khả năng kỹ thuật của thiế t kế\n\nD. Để đánh giá sự thu hút thẩm mỹ của giao diện\n\nĐáp án trên ảnh: B"
     },
-    "4": {
+    "9": {
       "sourceSlide": 9,
       "text": "Một tiêu chuẩn quan trọng là gì khi đánh giá các nguyên mẫ u không trung thực thấ p?\n\nA. Khả năng thử ra tác vụ người dùng lõi\n\nB. Name\n\nC. Dùng các mẫ u tương tác tiên tiế n\n\nD. Hoạ t hình Chi tiế t\n\nĐáp án trên ảnh: A"
     },
-    "5": {
+    "10": {
       "sourceSlide": 10,
       "text": "Mục đích của việc phác thảo thiế t kế UX là gì?\n\nA. Để hoàn thành thiế t kế\n\nB. Để phản ánh, khám phá và giao tiế p các khái niệm thiế t kế\n\nC. Để tạo ra những hình ảnh hoàn hảo\n\nD. Để tránh phản hồ i từ người dùng\n\nĐáp án trên ảnh: B"
     },
-    "6": {
+    "11": {
       "sourceSlide": 11,
       "text": "Một thử thách phổ biế n khi tiế n hành quan sát trong cơ thể là gì?\n\nA. Những kẻ tham dự hành động trái tự nhiên do bị quan sát\n\nB. Khó khăn khi truy cập môi trường của người dùng\n\nC. Thu thập quá nhiề u dữ liệu định lượng\n\nD. Thiế u dữ liệu hình ảnh\n\nĐáp án trên ảnh: A"
     },
-    "7": {
+    "12": {
       "sourceSlide": 12,
       "text": "Độ sâu trang web trong phân tích là gì?\n\nA. Số trang được thăm trong một phiên chạy người dùng\n\nB. Thời gian trên mỗi trang của một người dùng\n\nC. Số du khách thường xuyên trở về địa điểm\n\nD. Số ấ n vào nút chính của trang\n\nĐáp án trên ảnh: A"
     },
-    "8": {
+    "13": {
       "sourceSlide": 13,
       "text": "Trọng tâm chính yế u của việc đánh giá tính khả năng tiên đoán là gì?\n\nA. Để phân tích tố c độ và hiệu suấ t của hệ thố ng\n\nB. Để xem xét một UI sử dụng 10 khám phá của Nielsen\n\nC. Để thực hiện nhóm tiêu điểm với người dùng thật\n\nD. Để kiểm tra sự quyế n rũ của thiế t kế\n\nĐáp án trên ảnh: B"
     },
-    "9": {
+    "14": {
       "sourceSlide": 14,
       "text": "Mục tiêu của việc dán nhãn các cụm trong phương pháp bức tường liên kế t là gì?\n\nA. Để tạo ra những tiêu đề hấ p dẫ n cho mỗi cụm\n\nB. Để tóm lược chủ đề hoặc vấ n đề chung được đại diện bởi những ghi chú trong cụm\n\nC. Để cung cấ p một lỗi chi tiế t của mỗi người dùng phản hồ i\n\nD. Để liệt kê tấ t cả các quan sát mà không tổ chức chúng\n\nĐáp án trên ảnh: B"
     },
-    "10": {
+    "15": {
       "sourceSlide": 15,
       "text": "Mục đích chính của việc tiế n hành phỏng vấ n người dùng trong nghiên cứu UX là gì?\n\nA. Để kiểm tra sản phẩm cuố i cùng\n\nB. Để thu thập dữ liệu định lượng\n\nC. Để hiểu nhu cầ u và hành vi của người dùng\n\nD. Để huấ n luyện những nhà thiế t kế mới\n\nĐáp án trên ảnh: C"
     },
-    "11": {
+    "16": {
       "sourceSlide": 16,
       "text": "Vịnh Tử hình có ý gì?\n\nA. Khoảng cách khi người dùng giải thích kế t quả hành động của họ\n\nB. Khó mà hiểu được những hành động cầ n thiế t để đạt được mục tiêu\n\nC. Khoảng cách khi mục tiêu quá phức tạp để đạt được\n\nD. Thấ t bại của hành động khi phản hồ i không được cung cấ p\n\nĐáp án: Khoang cach thu thi (Gulf of Execution) dé cp dén diéu gi?"
     },
-    "12": {
+    "17": {
       "sourceSlide": 17,
       "text": "Nó có nghĩa gì khi quá trình thiế t kế được gọi là \"bắ t chước\"?\n\nA. Các nhà thiế t kế bỏ qua việc thử ra để tiế t kiệm thời gian\n\nB. Những nhà thiế t kế lặp đi lặp lại và tinh luyện ý tưởng\n\nC. Các nhà thiế t kế luôn theo các bước tuyế n tính\n\nD. Các nhà thiế t kế chỉ tập trung vào khung dây\n\nĐáp án trên ảnh: B"
     },
-    "13": {
+    "18": {
       "sourceSlide": 18,
       "text": "Ý tưởng về nhóm mang lại những lợi ích nào?\n\nA. Kích thích sự sáng tạo và quan điểm đa dạng\n\nB. Bảo đảm giải pháp ngay lập tức được tìm thấ y\n\nC. Loại bỏ nhu cầ u về bước thiế t kế\n\nD. Tập trung vào chuyên môn cá nhân\n\nĐáp án trên ảnh: A"
     },
-    "14": {
+    "19": {
       "sourceSlide": 19,
       "text": "Phương pháp nào dưới đây hữu hiệu cho việc thu thập nhu cầ u của người dùng? ( Hơn một\ncâu trả lời có thể đúng)\n\nA. Phỏng vấ n người dùng\n\nB. Các cuộc khảo sát\n\nC. Bỏ qua phản hồ i tiêu cực\n\nD. Đang sao chép các tính năng của đố i thủ\n\nĐáp án trên ảnh: AB"
     },
-    "15": {
+    "20": {
       "sourceSlide": 20,
       "text": "Bạn sẽ phát triển phương pháp nào để tăng tỷ lệ trả lời khảo sát cho một ứng dụng di động?\n\nA. Dùng thuật ngữ khảo sát phức tạp\n\nB. Cung cấ p động lực, tố i ưu rõ ràng\n\nC. Yêu cầ u trả lời tấ t cả các câu hỏi\n\nD. Giấ u mục đích của cuộc thăm dò\n\nĐáp án trên ảnh: B"
     },
-    "16": {
+    "21": {
       "sourceSlide": 21,
       "text": "Phương pháp lấ y mẫ u nào nên được sử dụng khi nhắ m vào việc giảm thiểu thành kiế n và\nđảm bảo tính khả thi tổng quát trong việc tìm kiế m nghiên cứu?\n\nA. Lấ y mẫ u trạng thái hòa thuận\n\nB. Trình mẫ u xác thực\n\nC. Những gương mẫ u có mục đích\n\nD. Trình mẫ u không khả năng\n\nĐáp án trên ảnh: B"
     },
-    "17": {
+    "22": {
       "sourceSlide": 22,
       "text": "Câu hỏi nào dưới đây không phải là một câu hỏi mà có thể được trả lời bằ ng cách nhận được\nphản hồ i trên khung dây?\n\nA. Màn hình có chứa các thành phầ n chức năng đúng không?\n\nB. Bố trí màn hình có hợp lý không?\n\nC. Nội dung hiển thị có đúng không?\n\nD. Màn hình có cung cấ p sự định vị đầ y đủ không?\n\nĐáp án trên ảnh: A"
     },
-    "18": {
+    "23": {
       "sourceSlide": 23,
       "text": "Trong những câu sau đây, câu nào được miêu tả rõ nhấ t về \"nhân vật\" trong thiế t kế UX?\n\nA. Một ký tự ảo đại diện cho một kiểu người dùng\n\nB. Một người dùng thật sự được phỏng vấ n trong quá trình nghiên cứu\n\nC. Danh sách các tính năng sản phẩm\n\nD. Một nguyên mẫ u của sản phẩm cuố i cùng\n\nĐáp án trên ảnh: A"
     },
-    "19": {
+    "24": {
       "sourceSlide": 24,
       "text": "Đây là ví dụ về một công cụ thường được dùng để tạo khung dây trong thiế t kế UX?\n\nA. Bộ trộn\n\nB. Figma\n\nC. Hợp nhấ t\n\nD. Maya\n\nĐáp án trên ảnh: B"
     },
-    "20": {
+    "25": {
       "sourceSlide": 25,
       "text": "Trong số những loại đầ u vào đầ u vào người dùng sau đây là gì?\n\nA. GPS\n\nB. Trường văn bản nơi người dùng gõ câu trả lời dạng tự do\n\nC. Name\n\nD. Nhập giọng nói, như đánh vầ n\n\nE. Mọi tùy chọn trong danh sách này ngoại trừ GPS\n\nĐáp án trên ảnh: E"
     },
-    "21": {
+    "26": {
       "sourceSlide": 26,
       "text": "Trong những bài sau đây, phương pháp nào là đúng để ghi chú?\n\nA. Chỉ viế t ra những ý tưởng chính bằ ng những cụm từ ngắ n gọn và chi tiế t then chố t.\n\nB. Chỉ ghi lại những thông tin mà âm thanh hay video không thu được.\n\nC. Chấ p nhận rằ ng không có một phương pháp đúng duy nhấ t để ghi chép.\n\nD. Chỉ chú ý đế n những câu hỏi tiế p theo mà bạn dự định hỏi sau khi nói chuyện.\n\nĐáp án trên ảnh: C"
     },
-    "22": {
+    "27": {
       "sourceSlide": 27,
       "text": "Điề u nào trong những điề u sau đây miêu tả tố t nhấ t một nguyên mẫ u không trung thực?\n\nA. Một sản phẩm đầ y đủ chức năng\n\nB. Name\n\nC. Một khái niệm thiế t kế đơn giản, thường vẽ bằ ng tay\n\nD. Name\n\nĐáp án trên ảnh: C"
     },
-    "23": {
+    "28": {
       "sourceSlide": 28,
       "text": "Làm thế nào chúng ta có thể gán nhãn hiệu cho những cụm liên kế t?\n\nA. Với những tiêu đề cụ thể, chính xác để nắ m bắ t bản chấ t của chủ đề chung\n\nB. Với tiêu đề ngẫ u nhiên để nhận diện dễ dàng hơn\n\nC. Với nhãn chỉ tập trung vào người dùng nhân khẩu học\n\nD. Với những tước vị mơ hồ , mơ hồ để tránh thiên vị\n\nĐáp án trên ảnh: A"
     },
-    "24": {
+    "29": {
       "sourceSlide": 29,
       "text": "Việc nghiên cứu định lượng khác với nghiên cứu định lượng như thế nào?\n\nA. Nghiên cứu định tính tập trung vào việc hiểu hành vi và kinh nghiệm trong khi nghiên cứu\nđịnh lượng tập trung vào dữ liệu số học\n\nB. Nghiên cứu định kỳ cung cấ p dữ liệu thố ng kê, trong khi nghiên cứu định lượng tập trung\nvào hành vi người dùng\n\nC. Nghiên cứu định lượng chủ quan hơn nghiên cứu định lượng\n\nD. Nghiên cứu định kỳ bao gồ m phân tích dữ liệu tự động\n\nĐáp án trên ảnh: A"
     },
-    "25": {
+    "30": {
       "sourceSlide": 30,
       "text": "Một nhóm đề nghị bỏ qua đánh giá về quá trình tìm hiểu và chuyển thẳng đế n người dùng để\nthử nghiệm thiế t kế trang web.\n\nA. Hỗ trợ nó, như thử nghiệm người dùng luôn luôn cao cấ p hơn\n\nB. Đố i lập với nó, vì đánh giá theo tuầ n hoàn nhanh hơn và tìm thấ y các vấ n đề khác nhau\n\nC. Hãy ủng hộ nó, vì đánh giá theo thuyế t tiên đoán là không cầ n thiế t\n\nD. Đố i phó với nó, khi người dùng thử nghiệm yêu cầ u nhiề u hơn đánh giá\n\nĐáp án trên ảnh: B"
     },
-    "26": {
+    "31": {
       "sourceSlide": 31,
       "text": "Một nhiệm vụ thử nghiệm dùng cụm từ “Tạp chí xe hơi xuấ t hiện ở Mỹ.\n\nA. Cứ để nguyên như vậy.\n\nB. Thêm thuật ngữ kỹ thuật\n\nC. Từ khóa để tránh các điề u khoản cụ thể giao diện\n\nD. Yêu cầ u người dùng đoán ý nghĩa\n\nĐáp án trên ảnh: C"
     },
-    "27": {
+    "32": {
       "sourceSlide": 32,
       "text": "Ngoài việc thử nghiệm khả năng sử dụng, còn có một phương pháp nghiên cứu nào khác có\nthể được tiế n hành từ xa?\n\nA. Lắ p ráp sản phẩm\n\nB. Học nhật ký\n\nC. Bảo trì máy phục vụ\n\nD. Theo dõi mắ t trong cửa hàng vật lý\n\nĐáp án trên ảnh: B"
     },
-    "28": {
+    "33": {
       "sourceSlide": 33,
       "text": "Quan sát trong cơ thể đặc biệt hữu ích cho\n\nA. Hiểu hành vi của người dùng trong môi trường tự nhiên\n\nB. Kiểm tra hiệu quả kỹ thuật của một sản phẩm\n\nC. Đang tiế n hành khảo sát quy mô lớn\n\nD. Đang thu thập dữ liệu thố ng kê về sở thích của người dùng\n\nĐáp án trên ảnh: A"
     },
-    "29": {
+    "34": {
       "sourceSlide": 34,
       "text": "Hãy chọn tấ t cả những lợi ích của việc thử nghiệm khả năng sử dụng trong quá trình thiế t kế\nUX sớm (nhiề u hơn một câu trả lời có thể đúng).\n\nA. Xác định những khuyế t điểm thiế t kế tiề m năng\n\nB. Bảo đảm dự án sẽ thành công\n\nC. cải thiện sự hài lòng của người dùng\n\nD. Bảo đảm tuân theo các tiêu chuẩn công nghiệp\n\nĐáp án trên ảnh: AC"
     },
-    "30": {
+    "35": {
       "sourceSlide": 35,
       "text": "Đúng/ SAI"
     },
-    "31": {
+    "36": {
       "sourceSlide": 36,
       "text": "Một nhà thiế t kế duy nhấ t thường có thể thực hiện một bài kiểm tra của anh ta / cô ta\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "32": {
+    "37": {
       "sourceSlide": 37,
       "text": "Tạo ra lại nhiề u giải pháp thay thế làm tăng chấ t lượng của thiế t kế cuố i cùng.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "33": {
+    "38": {
       "sourceSlide": 38,
       "text": "1. nhà thiế t kế mẫ u thử nghiệm ý tưởng thiế t kế của họ trước khi nguồ n tài nguyên được đầ u\ntư vào phát triển phầ n mề m tố n kém và tố n thời gian.\n\nName\n\n1 Đúng 2... Sai\n\nĐáp án trên ảnh: A"
     },
-    "34": {
+    "39": {
       "sourceSlide": 39,
       "text": "Khả năng ngoại cảm của những thông tin cầ n thiế t là một sự cân nhắ c quan trọng khi thiế t kế\nđầ u vào hệ thố ng\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "35": {
+    "40": {
       "sourceSlide": 40,
       "text": "Chế độ 10. Chế độ có thể thay đổi cách hành xử của nhiề u khía cạnh trong hệ thố ng.\n\nName\n\n1 Đúng 2 Sai"
     },
-    "36": {
+    "41": {
       "sourceSlide": 41,
       "text": "Điề u quan trọng là không chỉ trích ý tưởng trong lúc động não\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "37": {
+    "42": {
       "sourceSlide": 42,
       "text": "Có thể tạo ra một nguyên mẫ u tương tác hữu ích, chức năng với các công cụ rấ t đơn giản như\ngiấ y, giấ y ghi chú và băng keo Scotch.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "38": {
+    "43": {
       "sourceSlide": 43,
       "text": "Trong giai đoạn “thế hệ này, mục tiêu của bạn là phác họa nhiề u ý tưởng thiế t kế thay vì hoàn\nhảo một ý tưởng duy nhấ t\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "39": {
+    "44": {
       "sourceSlide": 44,
       "text": "Câu 4\n\nĐúng hay sai: Một trong những mục tiêu của bạn trong việc thiế t kế các sản phẩm với kinh\nnghiệ m tố t nên là thấ t bạ i càng sớm càng tố t.\n\nA. Đúng\n\nB. Sai\n\ngt w lt gg trà eK Lz 8 lg gg er er một kg gs Ag tt\n\nĐáp án trên ảnh: A"
     },
-    "40": {
+    "45": {
       "sourceSlide": 45,
       "text": "“ Đầ u ra của thuố c lá có thể là thông tin thời gian để có hiệu quả tố i đa.\n\nA. Đúng\n\nB. Sai\n\na a a a a ae"
     },
-    "41": {
+    "46": {
       "sourceSlide": 46,
       "text": "“ Kế t quả đầ u ra cho phép người dùng kiểm soát mức độ cao của việc truy cập thông tin.\n\nA. Đúng\n\nB. Sai\n\nppm egy a lg wt lrg chúng tôi\n\nĐáp án trên ảnh: A"
     },
-    "42": {
+    "47": {
       "sourceSlide": 47,
       "text": "Tìm hiểu vấ n đề là một phầ n cơ bản của quá trình thiế t kế\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "43": {
+    "48": {
       "sourceSlide": 48,
       "text": "Việc phác họa được dùng để tạo ra và truyề n đạt ý tưởng\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "44": {
+    "49": {
       "sourceSlide": 49,
       "text": "Trường hợp giúp các nhà thiế t kế suy nghĩ về nhu cầ u của người sử dụng, cách công nghệ có\nthể giải quyế t những nhu cầ u đó, và những vấ n đề tiề m năng có thể nảy sinh với việc sử dụng\ncông nghệ hình ảnh\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "45": {
+    "50": {
       "sourceSlide": 50,
       "text": "Các nhà phân tích kỹ thuật tin rằ ng đôi khi các tính chấ t của công nghệ gầ n như cầ n thiế t phải\ncó một số loại hệ quả nhấ t định\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "46": {
+    "51": {
       "sourceSlide": 51,
       "text": "Đúng hay sai: thố ng kê cơ bản như tố c độ hoàn thành nhiệm vụ, thời gian dành cho nhiệm vụ\nvà tỷ lệ lỗi nên được bao gồ m trong báo cáo thử nghiệm của người dùng\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "47": {
+    "52": {
       "sourceSlide": 52,
       "text": "Đúng hay sai: trong khóa học này, bạn sẽ \"làm bẩn tay\" và có được kinh nghi ệm th ực hi ện với\nphương pháp nghiên cứu và thiế t kế UX.\n\nName\n\n1 Đúng 2 Sai\n\nĐáp án trên ảnh: TRUE"
     },
-    "48": {
+    "53": {
       "sourceSlide": 53,
       "text": "Khung dây có thể thử nghiệm các khái niệm thiế t kế , cũng như giúp các nhà thiế t kế quyế t\nđịnh giữa nhiề u cách thiế t kế một mảnh chức năng\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "49": {
+    "54": {
       "sourceSlide": 54,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "50": {
+    "55": {
       "sourceSlide": 55,
       "text": "Khi phác thảo để tìm ra giải pháp thiế t kế khác nhau, bạn nên dừng lại lầ n đầ u tiên bạn cạn ý\ntưởng\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "51": {
+    "56": {
       "sourceSlide": 56,
       "text": "AFfordances của giao diện người dùng không có nhiề u ảnh hưởng trên làm thế nào dễ dàng\nngười dùng học cách sử dụng hệ thố ng\n\nA. Đúng\n\nB. Sai\n\naa>\n\nĐáp án trên ảnh: B"
     },
-    "52": {
+    "57": {
       "sourceSlide": 57,
       "text": "Mặc dù có nhiề u loại đầ u vào khác nhau, nhưng các nhà thiế t kế UX chỉ cầ n tập trung vào việc\nthiế t kế những thông tin mà người dùng sẽ thâm nhập vào hệ thố ng.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "53": {
+    "58": {
       "sourceSlide": 58,
       "text": "Ông Bill Buxton nói rằ ng tấ t cả các thiế t kế đề u là “sự thỏa hiệp, theo cách này ông có nghĩa là\nvề cơ bản không có gì tố t đẹp không có thiế t kế đặc biệt tố t.\n\nĐáp án trên ảnh: B"
     },
-    "54": {
+    "59": {
       "sourceSlide": 59,
       "text": "Những nhà thiế t kế nên nhắ m đế n việc tạo ra khoảng nửa tá giải pháp khi họ suy luận.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "55": {
+    "60": {
       "sourceSlide": 60,
       "text": "Các nhà thiế t kế mẫ u thử nghiệm ý tưởng thiế t kế trước khi nguồ n lực được đầ u tư vào sự\nphát triển phầ n mề m tố n kém và tố n kém thời gian.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: A"
     },
-    "56": {
+    "61": {
       "sourceSlide": 61,
       "text": "Những nhà thiế t kế thường giải quyế t chính xác vấ n đề thiế t kế ban đầ u họ gặp phải.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "57": {
+    "62": {
       "sourceSlide": 62,
       "text": "Những nhà thiế t kế tiế n hành nghiên cứu hình thức bằ ng cách sử dụng một bộ phương pháp\nduy nhấ t và thố ng nhấ t.\n\nĐáp án trên ảnh: B"
     },
-    "58": {
+    "63": {
       "sourceSlide": 63,
       "text": "Cầ n những kỹ năng vẽ tuyệt vời để tạo ra những tấ m bảng kể chuyện hữu hiệu\n\nA. Đúng\n\nB. Sai\n\nlt ie ie\n\nĐáp án trên ảnh: B"
     },
-    "59": {
+    "64": {
       "sourceSlide": 64,
       "text": "Các phương pháp nghiên cứu hình thức luôn thích hợp hơn các phương pháp không chính\nthức để nghiên cứu hình thức\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "60": {
+    "65": {
       "sourceSlide": 65,
       "text": "Câu này đúng hay sai? Bạn nên luôn luôn có câu hỏi trước khi thử nghiệm trong bấ t kỳ người\ndùng nào kiểm tra bạn thực hiện.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "61": {
+    "66": {
       "sourceSlide": 66,
       "text": "Để có một mô hình tinh thầ n của một hệ thố ng cho phép họ sử dụng hệ thố ng đó một cách\nhiệu quả, người dùng cầ n phải hiểu các cơ sở kỹ thuật của hệ thố ng đó\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "62": {
+    "67": {
       "sourceSlide": 67,
       "text": "Trong UX, “Dew ám chỉ đế n các khía cạnh thẩm mỹ (hoặc vẻ đẹp) của các sản phẩm\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "63": {
+    "68": {
       "sourceSlide": 68,
       "text": "Ý tưởng chủ yế u xảy ra ở đầ u của quá trình thiế t kế khi nhà thiế t kế là lầ n đầ u tiên đưa ra\nnhững giải pháp có thể cho vấ n đề thiế t kế\n\nA. Đúng\n\nB. Sai\n\nne ae\n\neg gp nw gg\n\nĐáp án trên ảnh: B"
     },
-    "64": {
+    "69": {
       "sourceSlide": 69,
       "text": ""
     },
-    "65": {
+    "70": {
       "sourceSlide": 70,
       "text": "Nó thường rõ ràng là giải pháp thiế t kế nào, trong số những giải pháp họ tạo ra, nhà thiế t kế\nnên theo đuổ i\n\nA. Đúng\n\nB. Sai\n\nMEA. gk Ky le 8\n\nĐáp án trên ảnh: B"
     },
-    "66": {
+    "71": {
       "sourceSlide": 71,
       "text": "Nó không quan trọng cho dù ban đầ u bạn tạo ra một nguyên mẫ u thấ p-hoặc cao trung thực.\nbạn có thể nhận được cùng một loại phản hồ i trên một trong hai\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "67": {
+    "72": {
       "sourceSlide": 72,
       "text": "Một nhân vật chỉ là nhân vật hư cấ u\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "68": {
+    "73": {
       "sourceSlide": 73,
       "text": "Mố i quan tâm chính của thiế t kế là tạo ra các hiện vật và hệ thố ng có tính thẩm mỹ\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "69": {
+    "74": {
       "sourceSlide": 74,
       "text": "[Thuatngér q\n\n10 xu hướng công nghệ mới mà chúng tôi đã thảo luận có nghĩa là thiế t kế UX như một quá\ntrình\n\nCơ bản là thay đổi và rằ ng những gì chúng ta đã thảo luận trong khóa học này sẽ không hữu\ních một hoặc hai năm kể từ bây giờ.\n\nName\n\n1 Đúng 2 Sai\n\nngười đàn ôngese Lian"
     },
-    "70": {
+    "75": {
       "sourceSlide": 75,
       "text": "Đúng hay sai: nó không phải là vai trò của nhà nghiên cứu UX để chỉ định mức độ nghiêm\ntrọng cho các vấ n đề tìm thấ y trong thử nghiệm người dùng - điề u này nên được để lại cho\nngười sở hữu sản phẩm.\n\nĐáp án trên ảnh: B"
     },
-    "71": {
+    "76": {
       "sourceSlide": 76,
       "text": "Đúng hoặc sai: nế u bạn ghi chú tố t, không có lý do gì để ghi lại các phiên chạy thử nghiệm của\nngười dùng để ôn lại sau này.\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "72": {
+    "77": {
       "sourceSlide": 77,
       "text": "[Thuet ngie Hay thir lai an nea\n\nĐúng hay sai: \"Kinh nghiệm người dùng\" chỉ mô tả trải nghiệm mà con người có trong khi\nthực sự\n\nsử dụng một sản phẩm, và không có những kinh nghiệm liên quan khác như thu thập sản\nphẩm hoặc sửa chữa khi nó bị hư.\n\nName\n\n1 Đúng 2\n\nSai"
     },
-    "73": {
+    "78": {
       "sourceSlide": 78,
       "text": "Bạn phải giỏi vẽ để tạo ra những phác thảo hữu ích cho thiế t kế\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "74": {
+    "79": {
       "sourceSlide": 79,
       "text": "[Thuat rir]\n\nĐúng hay sai: Bạn cầ n phải có bằ ng tâm lý học để hiểu các nguyên tắ c nằ m sau UX tố t.\n\nChon dinh nghia ding\n\n1 Đúng 2 Sai\n\nBan chéng biét?"
     },
-    "75": {
+    "80": {
       "sourceSlide": 80,
       "text": "Trợ lý các nguyên mẫ u Oz là hữu ích nhấ t cho các ứng dụng dựa trên màn hình prittyping\n\nA. Đúng\n\nB. Sai\n\nee ee hoặc nr oe Oe\n\nĐáp án trên ảnh: B"
     },
-    "76": {
+    "81": {
       "sourceSlide": 81,
       "text": "Trong khi các nhà thiế t kế phải thiế t kế mặc định cho nhiề u yế u tố thiế t kế , những giá trị mặc\nđịnh hiế m khi quan trọng kể từ khi người dùng có thể chỉ thay đổi chúng bấ t cứ lúc nào\n\nA. Đúng\n\nB. Sai\n\nĐáp án trên ảnh: B"
     },
-    "77": {
+    "82": {
       "sourceSlide": 82,
       "text": "KHÔNG/ Đa số đúng/ LEAST"
     },
-    "78": {
+    "83": {
       "sourceSlide": 83,
       "text": "Cái nào dưới đây không phải là đặc điểm của những nguyên mẫ u không trung thực?\n\nA. Chúng phải nhanh chóng tạo ra\n\nB. Chúng sẽ hỗ trợ cho chuỗi hành động cầ n thiế t để hoàn thành một nhiệm vụ\n\nC. Chúng phải thực tế .\n\nD. Chúng nên bao gồ m toàn bộ chức năng của hệ thố ng.\n\nĐáp án trên ảnh: C"
     },
-    "79": {
+    "84": {
       "sourceSlide": 84,
       "text": "Câu trả lời nào dưới đây không phải là lý do để ngẫ u nhiên phân loại các phản ứng của bạn\ntrong một câu hỏi khảo sát danh nghĩa?\n\nA. Đang neo\n\nB. Tình trạ ng\n\nC. Trong suố t\n\nD. Gánh nặng phố i hợp\n\nĐáp án trên ảnh: D"
     },
-    "80": {
+    "85": {
       "sourceSlide": 85,
       "text": "Câu hỏi thăm dò nào sau đây không phải là một dạng phổ biế n?\n\nA. Name\n\nB. Không có màu\n\nC. Bản đồ nhiệt\n\nD. Chọn, nhóm và Rak\n\nĐáp án trên ảnh: B"
     },
-    "81": {
+    "86": {
       "sourceSlide": 86,
       "text": "Trong số những điề u sau đây không phải là một chiề u của chế độ khảo sát?\n\nA. Chi phí\n\nB. Gánh nặng\n\nC. Comment\n\nD. Khả năng sinh tồ n\n\nĐáp án trên ảnh: C"
     },
-    "82": {
+    "87": {
       "sourceSlide": 87,
       "text": "Loại nào dưới đây không phải là mẫ u thử nghiệm?\n\nA. Census\n\nB. Chèn\n\nC. Xác suấ t\n\nD. Sự hòa thuận\n\nĐáp án trên ảnh: B"
     },
-    "83": {
+    "88": {
       "sourceSlide": 88,
       "text": "Khi chọn một môi trường để điề u khiển phiên chạy thử nghiệm của người dùng, điề u nào\ndưới đây không phải là một đặc điểm quan trọng của trang web bạn chọn?\n\nA. Không phân tâm\n\nB. Riêng\n\nC. Chỉ dành riêng cho việc thực hiện thử ra người dùng\n\nD. Yên lặng\n\nĐáp án trên ảnh: C"
     },
-    "84": {
+    "89": {
       "sourceSlide": 89,
       "text": "Trong những trường hợp sau đây, yế u tố nào không phải là yế u tố điển hình?\n\nA. Đặc vụ.\n\nB. Hành động\n\nC. Địa điểm\n\nD. Mục tiêu\n\nE. Sự kiện\n\nĐáp án trên ảnh: C"
     },
-    "85": {
+    "90": {
       "sourceSlide": 90,
       "text": "Phương pháp nào dưới đây không phải là một phương pháp mà người ta sẽ dùng để hiểu tại\nsao người ta lại dùng một sản phẩm vào một thời điểm nào đó?\n\nCác cuộc khảo sát\n\nNhấ n vào dòng để phân tích\n\nC. Name\n\nD. Phỏng vấ n\n\nThử ra từ xa\n\nĐáp án trên ảnh: C"
     },
-    "86": {
+    "91": {
       "sourceSlide": 91,
       "text": "Điề u nào trong những điề u sau đây không ảnh hưởng đế n khả năng một cái gì đó trong bộ\nnhớ dài hạn sẽ được nhớ lại?\n\nA. Sức mạnh của sự giao tiế p\n\nB. Tầ n số dùng\n\nC. Phục hồ i sử dụng\n\nD. Độ chính xác của thông tin\n\nĐáp án trên ảnh: D"
     },
-    "87": {
+    "92": {
       "sourceSlide": 92,
       "text": "Cái nào sau đây không phải là một cái tên khác cho phương pháp nghiên cứu tiêu chuẩn mà\nbạn học được trong chuyên môn này?\n\nA. Nghiên cứu về sắ c tộc.\n\nB. Điề u tra ngữ cảnh.\n\nC. Người dùng cầ n đánh giá.\n\nD. Giải cứu công nghệ xã hội\n\nĐáp án trên ảnh: D"
     },
-    "88": {
+    "93": {
       "sourceSlide": 93,
       "text": "Điề u gì sau đây không quan trọng để xem xét khi định nghĩa dân số của bạn?\n\nA. Số câu hỏi mà bạn muố n hỏi\n\nB. Nhân vật của những người mà anh quan tâm\n\nC. Chế độ khảo sát\n\nD. Mố i quan hệ với sản phẩm\n\nĐáp án trên ảnh: A"
     },
-    "89": {
+    "94": {
       "sourceSlide": 94,
       "text": "Trong những câu hỏi sau đây, bạn không nên xem xét điề u gì trong khi viế t câu hỏi?\n\nA. Tránh thuật ngữ.\n\nB. Giữ ngôn ngữ đơn giản nhấ t có thể.\n\nC. Từng câu hỏi một.\n\nD. Làm cho câu hỏi nghe có vẻ khoa học.\n\nTôi không biế t. Tôi không biế t.\n\nĐáp án trên ảnh: D"
     },
-    "90": {
+    "95": {
       "sourceSlide": 95,
       "text": "Bạn không nên làm điề u nào sau đây khi cố gắ ng kế t bạn với người tham gia cuộc phỏng vấ n?\n\nA. Hãy nói về những gì những người tham gia khác đã nói.\n\nB. Lúc đầ u nói chuyệ n phiế m đi.\n\nC. Hãy lắ ng nghe và quan sát cách họ phản ứng.\n\nD. Tiế p nhận một lố i suy nghĩ học tập.\n\nĐáp án trên ảnh: A"
     },
-    "91": {
+    "96": {
       "sourceSlide": 96,
       "text": "Câu hỏi nào sau đây không phải là thực hành tố t nhấ t khi thiế t kế hoặc đóng cửa?\n\nA. Dùng nhãn trực tiế p\n\nB. Dùng số lượng mơ hồ thay vì số đo cụ thể\n\nC. Cung cấ p một quy mô cân bằ ng\n\nD. Cung cấ p các thang đo mà xấ p xỉ phân phố i thế giới thực\n\nĐáp án trên ảnh: B"
     },
-    "92": {
+    "97": {
       "sourceSlide": 97,
       "text": "Điề u nào sau đây sẽ không phải là một ví dụ về một khung mẫ u?\n\nA. Một trang mạng truyề n thông xã hội, như Twitter\n\nB. Thư mục email của tổ chức\n\nC. Tấ t cả số điện thoại ở Mỹ.\n\nD. Tên người dùng của tấ t cả những người đăng nhập vào trang web tháng này\n\nĐáp án trên ảnh: A"
     },
-    "93": {
+    "98": {
       "sourceSlide": 98,
       "text": "Điề u nào sau đây không phải là một loại đầ u vào thụ động?\n\nA. Dữ liệu ứng dụng như liên lạc, sự kiện lịch hoặc thông tin sức khỏe của người dùng (v. d.,\nbước)\n\nB. Dữ liệu thời tiế t\n\nC. Hình của người dùng dùng dùng máy ảnh điện thoại\n\nD. Vị trí hiện thời của người dùng\n\nĐáp án: Diéu nao sau day KHONG phai la mot loai dau vao thu déng?"
     },
-    "94": {
+    "99": {
       "sourceSlide": 99,
       "text": "Một trong những mục tiêu sau đây không phải là cách phù hợp với mục tiêu UX của bạn để\nkhảo sát phương pháp?\n\nA. Khởi động một cuộc thăm dò thăm dò để xác định mục tiêu UX\n\nB. Hỏi tại sao bạn muố n có dữ liệu\n\nC. Có một câu chuyện cho lý do tại sao khảo sát là cách tố t nhấ t để đạt được mục tiêu UX này.\n\nD. Định nghĩa mục tiêu trước khi chọn thước đo.\n\nĐáp án trên ảnh: A"
     },
-    "95": {
+    "100": {
       "sourceSlide": 100,
       "text": "Đề tài nào dưới đây không phải là phầ n thông thường trong phầ n giới thiệu phỏng vấ n?\n\nA. Làm thế nào để xử lý bí mật?\n\nB. Mong đợi thời gian của cuộc phỏng vấ n\n\nC. Có bao nhiêu người tham gia phỏng vấ n\n\nD. Quá nhiề u mục tiêu của cuộc phỏng vấ n\n\nĐáp án trên ảnh: C"
     },
-    "96": {
+    "101": {
       "sourceSlide": 101,
       "text": "Điề u nào dưới đây không phải là điề u gì đó để suy nghĩ về nế u bạn sẽ sử dụng các người Thổ\ncơ khí Amazon của người Thổ Nhĩ Kỳ để tuyển dụng?\n\nA. Làm thế nào để trả công công bằ ng cho người Thổ\n\nB. Sự mờ ám của dữ liệu dân số về người Thổ Nhĩ Kỳ\n\nC. Làm thế nào để kiểm tra giá trị của trả lời\n\nD. Tỷ lệ phản ứng cho người Thổ Nhĩ Kỳ\n\nĐáp án trên ảnh: D"
     },
-    "97": {
+    "102": {
       "sourceSlide": 102,
       "text": "Những câu hỏi nào dưới đây không phải là thực hành tố t nhấ t khi viế t những câu hỏi đóng\nkín trên danh nghĩa?\n\nA. Tránh các tùy chọn đáp ứng không bình đẳng\n\nB. Dùng “chọn tấ t cả những gì áp dụng cho các câu trả lời của người khác thay vì những sự\nlựa chọn bắ t buộc.\n\nC. Quản lý số tùy chọn đáp ứng mà bạn cung cấ p\n\nD. Tùy chọn đáp ứng ngẫ u nhiên khi cầ n thiế t\n\nĐáp án trên ảnh: B"
     },
-    "98": {
+    "103": {
       "sourceSlide": 103,
       "text": "Điề u nào sau đây không phải là một thực hành tố t nhấ t để viế t những câu hỏi mở?\n\nA. Sử dụng một câu hỏi mở sau mỗi câu hỏi đóng\n\nB. Sử dụng các thăm dò trung lập khi có thể.\n\nC. Cung cấ p thêm động lực để đáp ứng\n\nD. Xác định câu trả lời cầ n thiế t trong gố c câu hỏi\n\nĐáp án trên ảnh: A"
     },
-    "99": {
+    "104": {
       "sourceSlide": 104,
       "text": "Nielsen đưa ra một số đề nghị để được giúp đỡ và tài liệu.\n\nA. Nên tập trung sự giúp đỡ vào công việc của người dùng\n\nB. Sự giúp đỡ có thể nhỏ và có thể tìm kiế m\n\nC. Sự giúp đỡ phải bao gồ m những chỉ dẫ n từng bước một.\n\nD. Sự giúp đỡ nên được viế t theo quan điểm của các nhà phát triển hệ thố ng\n\nĐáp án trên ảnh: D"
     },
-    "100": {
+    "105": {
       "sourceSlide": 105,
       "text": "Trong số những điề u sau đây, điề u nào không phải là kỹ năng thiế t kế quan trọng?\n\nĐể khung hoặc chỉnh lại một vấ n đề thiế t kế\n\nĐể tạo ra một số lượng lớn các giải pháp thay thế\n\nC. Để đánh giá đánh đổi các thay thế khác nhau\n\nD. Để tạo và kiểm tra với tiề m năng người dùng một nguyên mẫ u hoạt động của một giải\npháp thiế t kế E\n\nĐể viế t một kế hoạch kinh doanh để bán các nhà thiế t kế công nghệ tạo ra\n\nĐáp án trên ảnh: E"
     },
-    "101": {
+    "106": {
       "sourceSlide": 106,
       "text": "Điề u nào sau đây không phải là cách để gia tăng lợi ích mà người ta nghĩ là tham gia vào cuộc\nthăm dò ý kiế n?\n\nA. Chỉ định kế t quả khảo sát sẽ được sử dụng như thế nào\n\nB. Xác định sự đáng tin cậy của tổ chức tài trợ\n\nC. Làm cho khảo sát càng ngắ n càng tố t\n\nD. Căng thẳng cho thấ y cơ hội để đáp ứng có giới hạn\n\nĐáp án trên ảnh: C"
     },
-    "102": {
+    "107": {
       "sourceSlide": 107,
       "text": "Câu 1\n\nĐiề u nào sau đây không phải là lý do tại sao việc xây dựng sản phẩm với UX lớn là khó?\n\nA. Bạn không phải là người dùng\n\nB. Máy tính rấ t kỳ lạ\n\nC. Phầ n mề m là (thường) phức tạp\n\nD. Không có quá trình được biế t đế n mà chúng tôi có thể theo để tạo ra UX tố t\n\nĐáp án trên ảnh: D"
     },
-    "103": {
+    "108": {
       "sourceSlide": 108,
       "text": "Những câu hỏi nào dưới đây không phải là thực hành tố t nhấ t khi viế t những câu hỏi đóng\nkín trên danh nghĩa?\n\nA. Tránh các tùy chọn đáp ứng không bình đẳng\n\nB. Dùng câu trả lời \"chọn tấ t cả những gì áp dụng\" thay vì những sự lựa chọn ép buộc.\n\nC. Quản lý số tùy chọn đáp ứng mà bạn cung cấ p\n\nD. Tùy chọn đáp ứng ngẫ u nhiên khi cầ n thiế t\n\nĐáp án trên ảnh: B"
     },
-    "104": {
+    "109": {
       "sourceSlide": 109,
       "text": "Trong những trường hợp sau đây không phải là một thí dụ điển hình về sự tiện nghi hay sao?\n\nA. Hỏi người ta ở góc đường để trả lời vài câu hỏi.\n\nB. Gửi tờ rơi trong văn phòng bác sĩ yêu cầ u những người đã bị cảm lạnh gầ n đây.\n\nC. Hỏi bạn bè trên Facebook hoặc Twitter trả lời\n\ncó những câu hỏi cho anh.\n\nD. Email cho tấ t cả sinh viên tại một trường đại học dựa trên một mẫ u ngẫ u nhiên\n\ncác địa chỉ email do chính quyề n cung cấ p.\n\nĐáp án trên ảnh: D"
     },
-    "105": {
+    "110": {
       "sourceSlide": 110,
       "text": "Trong những điề u sau đây, lý do nào bạn muố n có mức độ phản ứng cao?\n\nA. Nế u bạn muố n tự tin hơn rằ ng bạn đã phát hiện ra sự khác biệt/thay đổi.\n\nB. Nế u dân số của bạn là rấ t khác nhau gen.\n\nC. Nế u bạn muố n có thể tiế n hành phân tích thố ng kê phức tạp hơn.\n\nD. Nế u bạn muố n phát hiện những sự khác biệt nhỏ hơn, hay những thay đổi tinh tế hơn\n\nĐáp án trên ảnh: C"
     },
-    "106": {
+    "111": {
       "sourceSlide": 111,
       "text": "Câu hỏi nào dưới đây không quan trọng đố i với mỗi cuộc khảo sát?\n\nA. Viế t một câu hỏi mà mọi người trả lời sẽ giải thích theo cách mà các nhà nghiên cứu dự\nđịnh\n\nB. Viế t một câu hỏi mà mọi người trả lời đề u sẽ trả lời theo cùng một cách.\n\nC. Viế t một câu hỏi mà mỗi người trả lời sẽ trả lời một cách chính xác.\n\nD. Viế t một câu hỏi mà mọi người trả lời đề u sẵ n sàng trả lời\n\nĐáp án trên ảnh: B"
     },
-    "107": {
+    "112": {
       "sourceSlide": 112,
       "text": "Một trong những điề u sau đây không phải là cách để giảm bớt gánh nặng cho người hưởng\nứng việc tham gia khảo sát của bạn hay sao?\n\nA. Hỏi những người sử dụng xe bán hàng của trang web họ cảm thấ y thế nào về trải nghiệm\nđó.\n\nB. Hãy cố gắ ng giữ cho cuộc khảo sát này ngắ n nhấ t có thể mà không gây tổn hại đế n tính chấ t\ncủa nó.\n\nC. Làm giảm sự phức tạp của câu hỏi bằ ng cách làm cho chúng dễ hiểu.\n\nD. Yêu cầ u một nhóm người trả lời để tiế p tục cuộc thăm dò mời họ đế n với mạng xã hội\n\na ee a or a"
     },
-    "108": {
+    "113": {
       "sourceSlide": 113,
       "text": "Điề u nào sau đây không phải là lợi thế của việc tạo ra từ lo-fi?\n\nA. Bạn có thể xác định các vấ n đề trước khi đầ u tư tài nguyên quan trọng vào một hướng thiế t\nkế\n\nB. Bạn có thể tìm ra các khía cạnh của thiế t kế đồ họa như phông chữ và bộ màu, mà có tác\nđộng lớn nhấ t đế n kinh nghiệm người dùng.\n\nC. Những người giữ vườn thường phản hồ i thành thật hơn nế u họ nhận thấ y rằ ng ý tưởng\nthiế t kế là “chật thay vì bóng loáng\n\nD. Các mẫ u thử nghiệm Lo-fi rấ t dễ thay đổi, cho phép bạn lặp lại nhanh hơn bạn có thể nế u\nbạn đã tạo ra nhiề u nguyên mẫ u phức tạp hơn\n\nmB. 3. bạ n st eee eee eee eee eee eee eee eee eee eee eee\n\nĐáp án trên ảnh: B"
     },
-    "109": {
+    "114": {
       "sourceSlide": 114,
       "text": "Điề u nào trong những điề u sau thường không đúng trong việc thử nghiệm người dùng?\n\nA. Bạn không nên biế t những người tham gia thử nghiệm là ai, và họ không nên biế t bạn là ai\n\nB. Bạn nên quan sát những người tham gia thử nghiệm sử dụng trực tiế p hệ thố ng\n\nC. Bạn nên tuyển người tham gia thử nghiệm những người là đại diện cho người dùng mục\ntiêu của bạn.\n\nD. Bạn nên cung cấ p cho thí nghiệm người tham gia nhiệm vụ cụ thể để thực hiện sử dụng hệ\nthố ng\n\nĐáp án trên ảnh: A"
     },
-    "110": {
+    "115": {
       "sourceSlide": 115,
       "text": "OOOO Cái nào không phải là một phương pháp xuấ t thường được sử dụng trong các ứng dụng\ntương tác ngày nay?\n\nA. Âm thanh\n\nB. Hiển thị\n\nC. Comment\n\nD. Tactile/Hoptic\n\nĐáp án trên ảnh: C"
     },
-    "111": {
+    "116": {
       "sourceSlide": 116,
       "text": "Điề u nào dưới đây không phải là một đặc điểm của phác thảo nhằ m mục đích gợi ý?\n\nA. Nhanh\n\nKhông thể dùng được\n\nEvocative\n\nĐã thay đổ i\n\nmo OO WB\n\nAmbiguous\n\nĐáp án trên ảnh: D"
     },
-    "112": {
+    "117": {
       "sourceSlide": 117,
       "text": "Điề u nào dưới đây không phải là một trong những phẩm chấ t của các công việc được thiế t kế\ntố t để sử dụng trong một bài kiểm tra người dùng?\n\nA. Thực tế\n\nB. Xác thực\n\nC. Không phải là “chỉ huy nhân chứng, mà là Tổng thố ng.\n\nD. Để lại chỗ cho người dùng giải thích khác\n\nĐáp án trên ảnh: D"
     },
-    "113": {
+    "118": {
       "sourceSlide": 118,
       "text": "Loại dữ liệu nào sau đây thường không được thu thập trong bài kiểm tra người dùng?\n\nA. Hoàn tấ t tác vụ\n\nB. Thời gian tác vụ\n\nC. Sự cố nghiêm trọng\n\nD. Mong đợi giá mua hàng\n\nĐáp án trên ảnh: D"
     },
-    "114": {
+    "119": {
       "sourceSlide": 119,
       "text": "Trong những ví dụ sau đây không phải là một ví dụ về một biện pháp chủ quan mà có thể thu\nthập được trong một bài kiểm tra người dùng?\n\nA. Nhận ra khả năng sử dụng\n\nB. Đáng ao ước\n\nC. Nhận ra hữu ích\n\nD. Tố c độ hoàn thành tác vụ\n\nĐáp án trên ảnh: D"
     },
-    "115": {
+    "120": {
       "sourceSlide": 120,
       "text": "Có xu hướng công nghệ mới nào không đòi hỏi các nhà thiế t kế phải thay đổi cách họ tạo ra và\nthử nghiệm hệ thố ng của họ?\n\nA. Sự phổ biế n của màn hình (đồ ng hồ thông minh, màn hình nhúng, v.v.) mà nhà thiế t kế cầ n\nthiế t kế để thiế t kế kinh nghiệm người dùng\n\nB. Môi trường tiện ích\n\nC. Hệ thố ng thông minh nhân tạ o\n\nD. Thực tế ảo và được gia tăng\n\nE. Không ai trong số những người khác\n\nĐáp án trên ảnh: E"
     },
-    "116": {
+    "121": {
       "sourceSlide": 121,
       "text": "Cái nào dưới đây không phải là một phầ n của quá trình thiế t kế UX điển hình?\n\nA. Hiểu vấ n đề\n\nB. Đang tạo ra giải pháp khả thi\n\nC. Thiế t lập giá bán cho một sản phẩm\n\nD. Phân tích các nguyên mẫ u và tìm các vấ n đề mới\n\nĐáp án trên ảnh: C"
     },
-    "117": {
+    "122": {
       "sourceSlide": 122,
       "text": "Câu hỏi nào dưới đây không phải là một câu hỏi mà có thể được trả lời bằ ng cách nhận được\nphản hồ i trên khung dây?\n\nA. Màn hình có chứa các thành phầ n chức năng đúng không?\n\nB. Bố trí màn hình có hợp lý không?\n\nC. Nội dung hiển thị có đúng không?\n\nD. Màn hình có cung cấ p sự định vị đầ y đủ không?\n\nĐáp án trên ảnh: A"
     },
-    "118": {
+    "123": {
       "sourceSlide": 123,
       "text": "Cái nào dưới đây không phải là đặc điểm của nguyên mẫ u hi-fi?\n\nA. Họ có nhiề u nguồ n lực hơn để phát triển\n\nB. Chúng có thể được chạy bởi người kiểm tra mà không cầ n giúp đỡ.\n\nC. Chúng không hữu dụng cho việc thử nghiệm khả năng sử dụng\n\nD. Họ có thể được sử dụng như là một phầ n của các thông số được đưa ra cho các nhà phát\ntriển\n\nĐáp án trên ảnh: C"
     },
-    "119": {
+    "124": {
       "sourceSlide": 124,
       "text": "Điề u gì sau đây mà bạn thường không bao gồ m trong một cuộc phỏng vấ n?\n\nA. Xem lại các vấ n đề gặp phải khi làm việc\n\nB. Những câu hỏi chung về sự hữu ích và sự so sánh với hệ thố ng tương tự\n\nC. Minh họa về những câu hỏi như tuổi tác, giới tính và trình độ giáo dục\n\nD. Một câu hỏi mở đầ u mà bạn hỏi những người tham gia về bấ t kỳ ý tưởng nào chưa được\nnói đế n\n\nĐáp án trên ảnh: C"
     },
-    "120": {
+    "125": {
       "sourceSlide": 125,
       "text": "Câu 4\n\nMột trong những điề u sau đây không được xem là một tính năng hình ảnh nguyên thủy được\nxử lý trong giai đoạn đầ u tiên, và nhanh nhấ t, của thị giác\n\nxử lý?\n\nA. Góc\n\nB. Khoảng cách\n\nC. Bóng râm/ đố i xứng\n\nD. chuyển động\n\nĐáp án trên ảnh: B"
     },
-    "121": {
+    "126": {
       "sourceSlide": 126,
       "text": "Câu 5\n\nCái nào sau đây không phải là một cái tên khác cho loại\n\nPhương pháp nghiên cứu định tính mà cô học được trong khóa học này?\n\nA. Nghiên cứu về sắ c tộc.\n\nB. Điề u tra ngữ cảnh.\n\nC. Người dùng cầ n đánh giá.\n\nD. Giải cứu công nghệ xã hội.\n\nĐáp án trên ảnh: D"
     },
-    "122": {
+    "127": {
       "sourceSlide": 127,
       "text": "Câu 6\n\nĐiề u sau đây không phải là một trong ba điề u bạn đã học được\n\ntrong khóa học này?\n\nA. Đang tiế n hành cuộc phỏng vấ n nửa cấ u trúc\n\nB. Theo dõi người dùng\n\nC. Kế t hợp các văn bản định nghĩa\n\nD. Phân tích dữ liệu với các bức tường liên kế t\n\nĐáp án trên ảnh: C"
     },
-    "123": {
+    "128": {
       "sourceSlide": 128,
       "text": "Câu 5\n\nCái nào dưới đây không phải là một lợi thế của giải phẫ u thầ n kinh viễn tưởng?\n\nA. Bạn có thể xác định được vấ n đề trước khi đầ u tư nguồ n lực đáng kể vào một hướng đi\nthiế t kế .\n\nB. Bạn có thể tìm ra các khía cạnh của thiế t kế đồ họa như phông chữ và bộ màu, mà có tác\nđộng lớn nhấ t đế n kinh nghiệm người dùng.\n\nC. Những người giữ vườn thường đưa ra phản hồ i trung thực hơn nế u họ nhận ra rằ ng ý\ntưởng thiế t kế là \"cấ u ăn\" hơn là đánh bóng cao.\n\nD. Các mẫ u thử nghiệm Lo-fi rấ t dễ thay đổi, cho phép bạn lặp lại nhanh hơn bạn có thể nế u\nbạn đã tạo ra phức tạp hơn\n\nNguyên mẫ u.\n\nĐáp án trên ảnh: B"
     },
-    "124": {
+    "129": {
       "sourceSlide": 129,
       "text": "Câu 9\n\nCó xu hướng công nghệ mới nào không đòi hỏi các nhà thiế t kế phải thay đổi cách họ tạo ra và\nthử nghiệm hệ thố ng của họ?\n\nA. Sự phát triển của màn hình (đồ ng hồ thông minh, màn hình nhúng,\n\nv.) mà nhà thiế t kế cầ n thiế t kế để thiế t kế kinh nghiệm người dùng\n\nB. Môi trường tiện ích\n\nC. Hệ thố ng thông minh nhân tạ o\n\nD. Thực tế ảo và được gia tăng\n\nE. Không có gì ở trên cả.\n\nĐáp án trên ảnh: E"
     },
-    "125": {
+    "130": {
       "sourceSlide": 130,
       "text": "Câu 2\n\nKhi chọn một môi trường để điề u khiển một phiên chạy thử nghiệm người dùng, điề u nào\ndưới đây không phải là một đặc điểm quan trọng của trang web bạn chọn?\n\nA. Không phân tâm\n\nB. Riêng\n\nC. Chỉ dành riêng cho việc thực hiện thử ra người dùng\n\nD. Yên lặng\n\nĐáp án trên ảnh: C"
     },
-    "126": {
+    "131": {
       "sourceSlide": 131,
       "text": "Câu 8\n\nVề bao lâu một món đồ vẫ n còn trong bộ nhớ ngắ n hạn nế u nó là\n\nkhông tích cực duy trì thông qua buổi diễn tập?\n\nA. Ít hơn một giây.\n\nB. Vài giây thôi.\n\nC. Vài phút thôi.\n\nD. Cho tới một tiế ng.\n\nĐáp án trên ảnh: B"
     },
-    "127": {
+    "132": {
       "sourceSlide": 132,
       "text": "Bill Buxton khẳng định rằ ng học tập\n\nA. Đang vẽ\n\nB. Sắ c đẹp\n\nC. Hàm\n\nD. Thử ra người dùng\n\nbị bệnh..42. 2h ele.\n\nkhông chỉ là sản phẩm phụ của thiế t kế , mà là trung tâm thiế t kế suy nghĩ và\n\nDe i ee Di nw be I a Ne mm i I eth mes he's ese he ce he ce\n\nĐáp án trên ảnh: A"
     },
-    "128": {
+    "133": {
       "sourceSlide": 133,
       "text": "Thiế t kế mặc định chu đáo là quan trọng vì một số lý do.\n\nA. Mặc định là trải nghiệm ngoài hộp\n\nB. Mặc định dễ dàng thay đổi.\n\nC. Mặc định làm giảm thời gian lên tàu\n\nD. Mặc định có thể có hậu quả lớn\n\nĐáp án trên ảnh: B"
     },
-    "129": {
+    "134": {
       "sourceSlide": 134,
       "text": "Trong bài kiểm tra người dùng, chúng ta thường hỏi những người tham gia để nói lên suy\nnghĩ của họ khi thực hiện công việc Cái gì là không đúng?\n\nA. Đang hủy bỏ\n\nB. Giao thức tư duy - tố i ưu\n\nC. Những gì bạn thấ y là những gì bạn nhận được\n\nD. Màn hình\n\nĐáp án trên ảnh: B"
     },
-    "130": {
+    "135": {
       "sourceSlide": 135,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "131": {
+    "136": {
       "sourceSlide": 136,
       "text": "Điề u nào sau đây là đúng nhấ t về việc đưa ra một lựa chọn \"Không biế t\" trong phân loại phản\nứng của bạn?\n\nA. Nghiên cứu cho thấ y mọi người không chọn lựa lựa \"Không biế t\" khi nó được đưa ra.\n\nB. Bạn nên luôn luôn bao gồ m một lựa chọn \"Không biế t\" trong của bạn\n\nNhững cuộc khảo sát.\n\nC. Tố t nhấ t là nên làm khi câu hỏi hỏi được nhắ c lại, chứ không phải khi hỏi ý kiế n.\n\nD. Lựa chọn \"Không biế t\" chỉ nên được dùng cho ý kiế n\n\ncâu hỏi.\n\nĐáp án trên ảnh: C"
     },
-    "132": {
+    "137": {
       "sourceSlide": 137,
       "text": "Trong những câu sau đây, câu nào đúng nhấ t?\n\nA. Nó có thể là khó khăn để hoạt động hóa khái niệm trừu tượng theo cách mà tấ t cả trả lời\nhiểu\n\nB. Cách tố t nhấ t để bắ t đầ u một cuộc khảo sát là bằ ng cách viế t một số câu hỏi, và sau đó lặp\nlại trên họ\n\nC. Người ta rấ t nhấ t quán về cách họ trả lời các câu hỏi theo thời gian.\n\nD. Trước một cuộc khảo sát hiế m khi đáng thời gian\n\nĐáp án trên ảnh: A"
     },
-    "133": {
+    "138": {
       "sourceSlide": 138,
       "text": "Lý thuyế t trao đổi xã hội nào chính xác nhấ t?\n\nA. Mọi người xem xét giá trị kinh tế cho bản thân của bấ t kỳ cuộc trao đổi xã hội\n\nB. Mọi người nghĩ về rủi ro cho bản thân chủ yế u trong việc xem xét các cuộc trao đổi xã hội\n\nC. Mọi người thật sự rấ t tệ trong việc đoán giá/lợi nhuận của bấ t kỳ cuộc trao đổi xã hội nào.\n\nD. Người ta sử dụng niề m tin như một cơ sở để làm cho một chi phí/bên trái đoán trên giá trị\ncủa một giao dịch xã hội\n\nĐáp án trên ảnh: D"
     },
-    "134": {
+    "139": {
       "sourceSlide": 139,
       "text": "Trong những câu sau đây, câu nói chính xác nhấ t về cách người ta nhớ mọi việc là gì?\n\nA. Mọi người nhớ rõ hành vi của họ trong quá khứ đủ để trả lời chính xác các cuộc khảo sát\n\nB. Bộ nhớ có thể được điề u chỉnh trở lại chính xác qua các dấ u nhắ c cẩn thận\n\nC. Trí nhớ phai mờ theo thời gian, nhưng con người giỏi trong việc nhớ hành động thường\nngày.\n\nD. Trí nhớ phai mờ theo thời gian, và thường không ghi lại những hành động thông thường\n\nĐáp án trên ảnh: D"
     },
-    "135": {
+    "140": {
       "sourceSlide": 140,
       "text": "Trong những câu sau đây, câu nào đúng nhấ t?\n\nA. Tố t hơn là lấ y một mẫ u nhỏ để phản ứng thấ p hơn so với phản ứng từ một mẫ u lớn.\n\nB. Tỷ lệ đáp ứng chỉ quan trọng cho nghiên cứu về xác suấ t quố c gia.\n\nC. Tỷ lệ phản ứng không liên quan đế n chấ t lượng khảo sát.\n\nD. Tố t hơn là lấ y một số lượng phản ứng cao từ một mẫ u nhỏ so với tỷ lệ phản ứng thấ p từ\nmột mẫ u lớn.\n\nĐáp án trên ảnh: D"
     },
-    "136": {
+    "141": {
       "sourceSlide": 141,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "137": {
+    "142": {
       "sourceSlide": 142,
       "text": "Câu hỏi nào dưới đây là sự xem xét quan trọng nhấ t trong việc chọn loại câu hỏi cầ n sử dụng?\n\nA. Sự cấ u tạo dân số của bạn\n\nB. Loại phân tích bạn có kế hoạch thực hiện\n\nC. Kiểu mẫ u bạn đang sử dụng\n\nD. Chế độ khảo sát của bạn sẽ được chuyển vào\n\nĐáp án trên ảnh: B"
     },
-    "138": {
+    "143": {
       "sourceSlide": 143,
       "text": "Câu nào sau đây về những câu hỏi mở là hầ u hế t SAI?\n\nA. Họ là loại câu hỏi dễ nhấ t để phân tích\n\nB. Họ cho phép những người trả lời câu hỏi mà không giới hạn phạm vi trả lời.\n\nC. Chúng thường xuyên bị bỏ qua hơn những câu hỏi khác.\n\nD. Chúng thường được sử dụng khi chúng tôi đã không xác định phân loại phản ứng\n\nĐáp án trên ảnh: A"
     },
-    "139": {
+    "144": {
       "sourceSlide": 144,
       "text": "Các yế u tố thu các cách mà bạn mong đợi người dùng của bạn khác nhau có thể được thể hiện\nnhư\n\nA. Chọn các tiêu chuẩn\n\nB. Tiêu chuẩn đa dạng\n\nC. Tiêu chuẩn thành công\n\nD. Tác vụ\n\nĐáp án trên ảnh: B"
     },
-    "140": {
+    "145": {
       "sourceSlide": 145,
       "text": "Khi báo cáo một vấ n đề tìm thấ y qua việc thử nghiệm người dùng, bạn nên báo cáo tấ t cả\nnhững điề u sau đây\n\nKhuyên\n\nĐộ dố c\n\nC. Bằ ng chứng\n\nD. Xoá mô tả vấ n đề E\n\nTên của những người tham gia gặp họ\n\nĐáp án trên ảnh: E"
     },
-    "141": {
+    "146": {
       "sourceSlide": 146,
       "text": "Tấ t cả những điề u sau đây là quan trọng cầ n làm khi quan sát một phiên thử nghiệm của\nngười dùng:\n\nA. Chụp ảnh màn hình của người dùng\n\nB. Thu âm thanh của người dùng suy nghĩ lớn\n\nC. Thông báo cho những người tham gia ngay khi họ đạt được tiêu chuẩn thành công\n\nD. Dùng tờ ghi nhật ký để lấ y khi có sự cố nghiêm trọng xảy ra\n\nNeen\n\nĐáp án trên ảnh: C"
     },
-    "142": {
+    "147": {
       "sourceSlide": 147,
       "text": "Khi đề nghị cách giải quyế t vấ n đề , bạn nên xem xét tấ t cả những điề u sau đây:\n\nA. Nhận ra những thực hành tố t nhấ t từ sản phẩm của đố i thủ\n\nB. Quyế t định đưa ra lời khuyên, thừa nhận bạn không có ý kiế n hay\n\nC. Đề nghị nghiên cứu thêm để biế t thêm đặc điểm của vấ n đề\n\nD. Đề nghị một quá trình thiế t kế lặp lại để tìm ra giải pháp tố t nhấ t\n\nĐáp án trên ảnh: B"
     },
-    "143": {
+    "148": {
       "sourceSlide": 148,
       "text": "Bộ 10 điề u tra của Neilsen được thiế t kế để đáp ứng tấ t cả các tiêu chuẩn sau đây.\n\nA. Các thám hiểm là đầ y đủ và chi tiế t đủ để nói với một nhà thiế t kế chính xác những gì các\nyế u tố để bao gồ m trong mỗi phầ n có thể sử dụng giao diện\n\nB. Những khám phá được áp dụng cho rấ t nhiề u các nề n tảng khác nhau và phương thức\ntương tác (v. d., chuột và bàn phím, di động, tiế ng nói)\n\nC. Khả năng tiên đoán đủ để được dạy cho một người không được khám phá trong vòng vài\ngiờ.\n\nD. Các khám phá được hỗ trợ bởi các nghiên cứu có hệ thố ng cho thấ y rằ ng tập hợp các tiên\nđoán có thể giải thích một loạt các vấ n đề về khả năng sử dụng quan sát qua nhiề u thử\nnghiệm có thể sử dụng với nhiề u hệ thố ng\n\nĐáp án trên ảnh: A"
     },
-    "144": {
+    "149": {
       "sourceSlide": 149,
       "text": "Câu hỏi nào dưới đây là một câu hỏi BD để hỏi trong khi người dùng cầ n phỏng vấ n?\n\nA. Bạn có thể cho tôi biế t về một thời gian gầ n đây khi bạn dùng “không dùng kỹ thuật này\nkhông?\n\nB. Hãy cho tôi biế t thêm -- bố i cảnh khi bạn dùng “không có chi tiế t?\n\nC. Bạn muố n có chức năng nào để hoàn thành công việc này?\n\nD. Có phải vì bạn không biế t gì về tính năng “không thể hoàn thành nhiệm vụ?\n\nĐáp án trên ảnh: D"
     },
-    "145": {
+    "150": {
       "sourceSlide": 150,
       "text": "Câu nào dưới đây là câu nói thật sự về những câu hỏi mở?\n\nA. Phản ứng đòi hỏi nỗ lực để lập trình và phân tích.\n\nB. Những người trả lời thường bỏ qua những câu hỏi mở.\n\nC. Họ có thể cầ n nhiề u dữ liệu hơn nữa.\n\nD. Chúng cung cấ p dữ liệu xấ u vì phản ứng không được chuẩn hóa.\n\nĐáp án trên ảnh: D"
     },
-    "146": {
+    "151": {
       "sourceSlide": 151,
       "text": "Trong số những điề u sau đây, điề u gì đúng về ngoại cảm, hay vật liệu, là động lực?\n\nA. Bạn nên xem động lực như một món quà, chứ không phải là thanh toán.\n\nB. Các động cơ được đưa ra trước khi khảo sát có hiệu quả hơn\n\nC. Càng trả nhiề u tiề n, càng có nhiề u người tham gia\n\nD. xổ số (cơ hội để giành được một phầ n thưởng lớn hơn) không hiệu quả bằ ng động cơ\n\nĐáp án trên ảnh: C"
     },
-    "147": {
+    "152": {
       "sourceSlide": 152,
       "text": "Trong số những điề u sau đây là phương pháp khảo sát của UX?\n\nA. Những hành vi làm suy giảm\n\nB. Hiểu tại sao người ta làm việc\n\nC. Miêu tả ý kiế n của một nhóm người\n\nD. Điề u khiển công việc thám hiểm\n\nĐáp án trên ảnh: C"
     },
-    "148": {
+    "153": {
       "sourceSlide": 153,
       "text": "2-3 Dap An"
     },
-    "149": {
+    "154": {
       "sourceSlide": 154,
       "text": "Tải về 2.pdf và đọc đầ y đủ để trả lời câu hỏi 3 và 4.\n\nTrong những khía cạnh này, điề u nào đặc biệt hữu ích cho việc tìm ra chìa khóa?\n\nA. Nó liệt kê các vấ n đề UX xế p hạng theo ưu tiên dựa trên bằ ng chứng của phản hồ i thử\nnghiệm người dùng thực tế\n\nB. Nó bao gồ m cả những đề nghị hữu hiệu về cách giải quyế t vấ n đề UX\n\nC. Nó bao gồ m hình ảnh của các thiế t kế có thể mà sẽ sửa chữa các vấ n đề UX\n\nD. Nó chỉ tập trung vào hai vấ n đề UX chính\n\nĐáp án trên ảnh: AB"
     },
-    "150": {
+    "155": {
       "sourceSlide": 155,
       "text": "Bạn có thể rút ra kế t luận nào từ kịch bản sẽ thông báo cho thiế t kế ?\n\nA. George cầ n ứng dụng để làm việc hiệu quả, vì anh ta có thể sẽ sử dụng nó vào cuố i ngày và\nsẽ chỉ có một thời gian ngắ n để bán thức ăn thừa\n\nB. Người tiêu dùng cầ n tìm hiểu về thực phẩm sẵ n có ngay khi nó được đăng, vì rấ t có thể là\nvào cuố i ngày.\n\nC. Thành công của ứng dụng sẽ phụ thuộc vào người dùng theo sau trên nhận hàng mua của\nhọ; làm cho người dùng trả tiề n trong phầ n thưởng thay vì trong cửa hàng sẽ tăng khả năng\ntấ t cả các thực phẩm được thu thập\n\nD. George không quan tâm đế n việc kiế m tiề n kể từ khi anh ta ném thức ăn đi, vì vậy tấ t cả\nthức ăn thừa nên được đăng lên ứng dụng miễn phí\n\nĐáp án trên ảnh: ABC"
     },
-    "151": {
+    "156": {
       "sourceSlide": 156,
       "text": "Hãy tưởng tượng một trang web mua sắ m mới tên là Nomaza.com.Nomaza.com cung cấ p một\nloạt các sản phẩm khác nhau.\n\nA. Những người mua sắ m trên mạng có thể sử dụng Nomaza.com để tìm kiế m và mua các đồ\ngia dụng không?\n\nB. Có khả năng nào người dùng lầ n đầ u của Nomaza.com sẽ trở lại lầ n thứ hai?\n\nC. Những người mới vào mua sắ m Internet có thể hoàn tấ t quá trình thanh toán trên mạng\nNomaza.com không?\n\nD. Mọi người có thể tìm thấ y thứ họ muố n trên Nomaza.com không?\n\nĐáp án trên ảnh: AC"
     },
-    "152": {
+    "157": {
       "sourceSlide": 157,
       "text": "Nế u đây là một kế hoạch thử nghiệm đầ y đủ, trong những đề nghị sau đây\n\ncó thể giúp làm rõ kế hoạch không?\n\nA. Quyế t định chọn người tàn tật\n\nB. Hoàn tấ t văn lệnh thử ra\n\nC. Thêm hướng dẫ n tác vụ cho người dùng sao chép\n\nD. Gồ m câu hỏi theo sau\n\nĐáp án trên ảnh: BC"
     },
-    "153": {
+    "158": {
       "sourceSlide": 158,
       "text": "Những gì có thể chuyển tải thường được sử dụng để kể những câu chuyện người dùng? (Hãy\nchọn tấ t cả những điề u áp dụng)\n\nA. Cá nhân\n\nB. Tình huố ng\n\nC. Học nhật ký\n\nD. Bản đồ hành trình của khách hàng\n\nĐáp án trên ảnh: ABD"
     },
-    "154": {
+    "159": {
       "sourceSlide": 159,
       "text": "Đố i với mỗi vấ n đề UX, báo cáo bao gồ m:\n\nA. Độ dố c\n\nB. Bằ ng chứng\n\nC. Xoá mô tả vấ n đề\n\nD. Tên của người tham gia gặp vấ n đề\n\nĐáp án trên ảnh: ABC"
     },
-    "155": {
+    "160": {
       "sourceSlide": 160,
       "text": "Câu 8\n\nThành phầ n nào sau đây của UX đã được thảo luận trong các bài giảng tuầ n này?\n\nA. Giá trị\n\nB. Khả năng sử dụng\n\nC. Đáng ao ước\n\nD. Khả năng nhận nuôi\n\nE. Khả năng cuộn\n\nF. Khả năng xế p chồ ng\n\nĐáp án trên ảnh: ABCD"
     },
-    "156": {
+    "161": {
       "sourceSlide": 161,
       "text": "Điề u gì làm cho những câu hỏi nghiên cứu tố t này cho một nghiên cứu cầ n tìm?\n\nA. Họ đang mở kế t thúc, không phải là chỉ huy\n\nB. Họ muố n tìm hiểu về những vấ n đề có với các giải pháp hiện tại\n\nC. Chúng là những câu hỏi có thể trả lời bằ ng cách phỏng vấ n\n\nnhắ m vào dân số người dùng\n\nD. Họ sẽ giúp các nhà nghiên cứu tìm hiểu làm thế nào người dùng hiện nay\n\nHoàn thành các hoạt động mà thiế t kế của họ sẽ cố gắ ng cải thiện\n\nĐáp án trên ảnh: ABCD"
     },
-    "157": {
+    "162": {
       "sourceSlide": 162,
       "text": "Bạn có thể dùng phương pháp nào khác để giúp mọi người tìm hiểu kế t quả? (Hãy chọn tấ t cả\nnhững phương pháp áp dụng).\n\nCho người tham dự các buổi nghiên cứu và tham gia vào việc phân tích và phiên dịch dữ liệu.\n\n. Tạo và hiển thị video của những thời điểm quan trọng trong khi thử nghiệm\n\nEmail chứa các điểm phát hiện đạn\n\nmo OOo >\n\nTổng kế t ngắ n gọn\n\nĐáp án trên ảnh: BCDE"
     },
-    "158": {
+    "163": {
       "sourceSlide": 163,
       "text": "Một chữ viế t nên bao gồ m những yế u tố nào để kiểm tra từ xa?\n\nA. Hiển thị các ý kiế n\n\nB. Giới thiệ u\n\nC. Xây dựng mố i quan hệ\n\nD. Chỉ thị chính xác cho việc hoàn thành tác vụ\n\nE. Đặt kỳ vọng trong thời gian thử ra và nội dung\n\nF. Đặt kỳ vọng cho vai trò của người điề u khiển và quan sát\n\nĐáp án trên ảnh: ABCEF"
     },
-    "159": {
+    "164": {
       "sourceSlide": 164,
       "text": "Mục đích của nghiên cứu này là nghiên cứu cách người ta giặt đồ và nế u cảm biế n được đề\nxuấ t sẽ tăng năng suấ t.\n\nA. Họ sẽ giúp + Những thói quen của những người giặt là là là gì? nhà nghiên cứu + những\nvấ n đề làm người, những người giặt ủi, hiện nay đố i mặt với lear như thế nào khi cố gắ ng để\nhoàn thành nhiệm vụ của họ? nỗi đau + những thực hành nào để thông báo như thế nào và\ntại sao những người, rửa sạch quầ n áo của họ, làm việc giặt quầ n áo như thế nào? hoạt động\n+ những hạn chế của thông minh Laundy hiện nay công nghệ Appliance của họ? + những gì\nngười sử dụng công nghệ thông minh tính năng sẽ tìm thấ y hữu ích nhấ t p= để làm việc giặt\nủi?\n\nB. Đó là những câu hỏi có thể được trả lời bằ ng cách phỏng vấ n dân số người dùng đích\n\nC. Họ là nhân viên kỹ thuật và những người lập trình đã kế t thúc, chứ không phải là những\nnhân vật hàng đầ u:\n\nD. Họ tìm kiế m + các thiế t bị giặt đồ để leam về những gì vấ n đề + sở hữu thiế t bị giặt có +\ntruy cập để giặt ủi\n\nCác thiế t bị hiện hữu ngoài nơi Mạng * Công nghệ Nhà Thông Minh\n\nĐáp án trên ảnh: ABCD"
     },
-    "160": {
+    "165": {
       "sourceSlide": 165,
       "text": "SHORT"
     },
-    "161": {
+    "166": {
       "sourceSlide": 166,
       "text": "9. Chon 3 dap a nhung thang II cé dau poy =): thi, II, và Il\n\n- Đang chuẩn bị quan sát Analyzing (I, Il, và III) - 3 y co ch@ dau tién Qualencate la khoanh (1,\nUl, và III)\n\n- Hiểu làm co rút (1, II, và Ill)\n\nTôi, Ill, IV, và V bo y co II.\n\nĐáp án: (khéng co)"
     },
-    "162": {
+    "167": {
       "sourceSlide": 167,
       "text": "Những loại thông tin nào có thể là một phầ n của phân tích dữ liệu định định lượng? Thu nhỏ\ntừ các cuộc phỏng vấ n\n\nHành động hay sự kiện đã quan sát\n\nNhững dữ kiện từ các cuộc phỏng vấ n được rút ra\n\nA. _Chỉ nhà\n\nB. _Chỉ có II và 2\n\nC. Il chỉ D\n\n(Tiế ng Tây Ban Nha)\n\nĐáp án trên ảnh: D"
     },
-    "163": {
+    "168": {
       "sourceSlide": 168,
       "text": "Trong những bước sau, bạn sẽ học về điề u gì trong người dùng này cầ n một khóa học đánh\ngiá? <b> > Chuẩn bị và tiế n hành phỏng vấ n.\n\nXem người dùng sử dụng sử dụng một sản phẩm hoặc dịch vụ.\n\nPhân tích dữ liệu định lượng để đế n với sự thấ u hiểu.\n\nA. Đấ t II\n\nB. thể hiện lòng thương xót với người khác\n\nC. Iland II\n\nD. thi, II, Ill\n\nĐáp án trên ảnh: D"
     },
-    "164": {
+    "169": {
       "sourceSlide": 169,
       "text": "Trong bố i cảnh nào sau, bạn có thể sử dụng phân tích dữ liệu có định lượng?\n\nHiểu được dữ liệu không xác định\n\n@ info/ rich\n\nA. _Chỉ nhà\n\nB. Đấ t II\n\nC. Đấ t II\n\n1, Il, và Hl\n\nĐáp án trên ảnh: D"
     },
-    "165": {
+    "170": {
       "sourceSlide": 170,
       "text": "Điề u nào trong những điề u sau đây đáng chú ý trong một quan sát? căng thẳng. bố i cảnh vật\nlý nơi người dùng là lll. tạm dừng hoặc sai bước người dùng làm\n\nlll. Comment\n\nA. Chỉ\n\nB. Chỉ Ill\n\nC. Iland II\n\nD. thi, II và Il\n\nĐáp án trên ảnh: D"
     },
-    "166": {
+    "171": {
       "sourceSlide": 171,
       "text": "Bạn nên nhắ m mục tiêu nào sau đây khi sắ p xế p cuộc phỏng vấ n?\n\nNgười tham gia nên là người dùng hoặc người dùng tiề m năng của sản phẩm hoặc dịch vụ.\n\nBuổi phỏng vấ n nên được tổ chức nơi sản phẩm hoặc dịch vụ thường được sử dụng lll. Thời\ngian nên là khi sản phẩm hoặc dịch vụ thường được sử dụng\n\nA. Đấ t II\n\nB. Đấ t II\n\nC. Iland II\n\nD. thi thể, đấ t liề n II\n\nĐáp án trên ảnh: D"
     },
-    "167": {
+    "172": {
       "sourceSlide": 172,
       "text": "Trong một cuộc phỏng vấ n nửa cơ sở, tại sao bạn lại muố n tránh một câu hỏi như: “Có phải vì\nbạn không biế t gì về tính năng của ‘ không thể hoàn thành công việc?\n\nNó đang dẫ n đầ u -- bạn đang cung cấ p một câu trả lời có thể cho những người tham gia.\n\nĐó là một câu hỏi có hay không.\n\nĐó là phán xét -- bạn đang đề nghị rằ ng người tham gia thiế u kiế n thức là một vấ n đề .\n\nA. đấ t\n\nB. Đấ t II\n\nC. Đấ t II\n\nD. tôm, Iland Ill\n\nĐáp án trên ảnh: D"
     },
-    "168": {
+    "173": {
       "sourceSlide": 173,
       "text": "Các phương pháp hữu hiệu để đưa phát hiện cho các cổ đông bao gồ m\n\nNhững khoảnh khắ c quan trọng\n\nKể lại những gì đã xảy ra trong mỗi phiên kiểm tra khả năng sử dụng\n\nCó người tham dự các buổi nghiên cứu và tham gia phân tích hoặc phiên dịch dữ liệu IV. trích\ndẫ n hoặc video của thời điểm quan trọng\n\nA. |\n\nB. II\n\nC. II, IV\n\nD. I, Ill, IV\n\nĐáp án trên ảnh: D"
     },
-    "169": {
+    "174": {
       "sourceSlide": 174,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "170": {
+    "175": {
       "sourceSlide": 175,
       "text": "Những hoạt động nghiên cứu nào thường được tham gia bởi 2-3 người thiế t kế nhóm?\n\nThử nghiệm AJB\n\nTính năng thúc đẩy khả năng sử dụng kiểm tra Ul. Kiểm tra tính hiệu quả\n\nIV. attitudinal analytic (surves)\n\nA. |\n\nB. II\n\nC. Ill\n\nD. IV\n\nE. lland IV\n\nĐáp án trên ảnh: B"
     },
-    "171": {
+    "176": {
       "sourceSlide": 176,
       "text": "Điề u gì không quan trọng khi quyế t định nề n tảng hay giải pháp công nghệ mà bạn sẽ dùng để\nkiểm tra?\n\nBộ phận kỹ thuật có thể thu thập được\n\nTruy cập bảng điề u khiển\n\nYêu cầ u tố c độ mạng\n\nIV. Màn hình, âm thanh, hay các dữ liệu khác, là thích hợp cho việc thử nghiệm V. Không có gì\ntrên\n\nA. 1, 3 tl\n\nB. Lil\n\nC. IV\n\nD. 1, II, IV\n\nE. V\n\nĐáp án trên ảnh: E"
     },
-    "172": {
+    "177": {
       "sourceSlide": 177,
       "text": "Điề u nào dưới đây là những hướng dẫ n tố t cho việc sử dụng một giao thức phỏng vấ n? hãy\nghi nhớ các giao thức, để bạn không phải đề cập đế n nó nhiề u trong suố t cuộc phỏng vấ n.ll.\ntránh đặt câu hỏi mà không được mở ra\n\nHãy hỏi chính xác những câu hỏi được viế t ra và theo thứ tự chúng được viế t\n\nA. _Chỉ nhà\n\nB. Chỉ II\n\nC. Chỉ Ill\n\nD. Đấ t II\n\nĐáp án trên ảnh: A"
     },
-    "173": {
+    "178": {
       "sourceSlide": 178,
       "text": "Những kỹ thuật sau đây có thể được sử dụng trong phân tích dữ liệu định lượng?\n\nChạy một hồ i quy thố ng kê\n\nIll, tìm mẫ u\n\nA. L only\n\nB. Chỉ Ill\n\nC. Đấ t II\n\nD. thi thể, đấ t liề n II\n\nTôi là một người trong số họ, tôi là Bh DD\n\nĐáp án trên ảnh: C"
     },
-    "174": {
+    "179": {
       "sourceSlide": 179,
       "text": ""
     },
-    "175": {
+    "180": {
       "sourceSlide": 180,
       "text": "Trong những phương pháp sau đây, người ta sẽ dùng phương pháp nào để tìm hiểu thêm về\nthái độ, sở thích, văn cảnh và nhu cầ u của người dùng?\n\ntôm. Phỏng vấ n (Remote or in- people) II. Clickstream analytics lll. Ứng xử (surveys)\n\nKiểm tra IV. AJB\n\nA. Đấ t II\n\nB. Đấ t II\n\nC. I, II, và IV\n\nD. 1, II, II, và IV\n\nĐáp án trên ảnh: B"
     },
-    "176": {
+    "181": {
       "sourceSlide": 181,
       "text": "Tại thời điểm nào trong một sản phẩm hoặc dịch vụ của một chiế c xe đạp cuộc số ng nên một\nngười sử dụng cầ n được đánh giá? trước khi thiế t kế một sản phẩm hoặc dịch vụ mới.\n\nTrước khi xem xét lại thiế t kế lại một sản phẩm hoặc dịch vụ đã có.\n\nNgay trước khi công bố sản phẩm hay dịch vụ mới đã được thiế t kế .\n\nA. L only\n\nB. Chỉ\n\nC. đấ t il\n\nD. Iland II\n\nĐáp án trên ảnh: C"
     },
-    "177": {
+    "182": {
       "sourceSlide": 182,
       "text": "một thử thách từ xa là thích hợp trong những hoàn cảnh nào?\n\nRấ t khó để tiế p cận sản phẩm/ kinh nghiệm\n\nNhững người tham gia từ nhiề u địa điểm khác nhau cầ n phải nghỉ ngơi.\n\nIV. có rấ t nhiề u thông tin nhận diện cá nhân cầ n thiế t V. Tấ t cả trên\n\nA. 1, Ul\n\nLIV\n\n1, Ul, IV\n\nmo OO tôm8\n\nĐáp án trên ảnh: D"
     },
-    "178": {
+    "183": {
       "sourceSlide": 183,
       "text": "Khi nào là thích hợp nhấ t để tiế n hành kiểm tra điề u độ từ xa? __ phương pháp điề u chỉnh và\nthảo luận là yêu cầ u\n\nlil. Người dùng có thể hoàn thành công việc mà không cầ n hướng dẫ n\n\nIll. tìm những người tham gia địa phương đế n phòng thí nghiệm của bạn là thách thức\n\nlV. Bạn muố n xem và khám phá bố i cảnh số của người dùng\n\nV. Tấ t cả trên\n\nA. 1, il, Ul\n\nB. INV\n\nĐường Cc.\n\nD. 1, HIV\n\nE.V\n\nĐáp án trên ảnh: D"
     },
-    "179": {
+    "184": {
       "sourceSlide": 184,
       "text": "Trong số những câu hỏi sau đây có dấ u hiệu của những câu hỏi nghiên cứu tố t không?\n\nĐộ sáng\n\nSự nhấ t quán\n\nIll. có khả năng được trả lời IV.\n\nV. Sự quan trọng\n\nA. 1, II, và II\n\nB. tôm, ll, vàV\n\nC. Vand V\n\nD. II, IV, và V\n\nE. I, Ill, IV, và V\n\nĐáp án trên ảnh: E"
     },
-    "180": {
+    "185": {
       "sourceSlide": 185,
       "text": "Bạn nên chuẩn bị gì trước cả việc điề u độ lẫ n việc thử thách chưa được sửa đổi?\n\nXem lại các đường dẫ n thay thế\n\nTrực tuyế n 10-15 phút sớm\n\nQuyế t định xem phải thu thập những gì và cách IV.\n\nV. Overrecriit\n\nVI. tấ t cả những điề u trên\n\nA. 1, Ul, Il _ LU NV,Vv\n\nC. LLIV, V D. 1, IV E\n\n_Vi\n\nĐáp án trên ảnh: B"
     },
-    "181": {
+    "186": {
       "sourceSlide": 186,
       "text": "Câu 1\n\nViế t các giai đoạn hành động theo thứ tự đúng trong hộp văn bản bên dưới. Không cầ n phải\nđánh số chúng, và bạn có thể tự do phân chia mỗi giai đoạn bằ ng dấ u phẩy:\n\nGiải thích tình trạng thế giới\n\nII. Chọn hành động\n\nĐánh giá kế t quả\n\nThực thi hành động\n\nV. Lập ra mục tiêu\n\nNhận được tình trạng thế giới\n\nA.V, II, IV, VI, 1, HI\n\nB. I, Il, Il, IV, V, VI\n\nĐáp án trên ảnh: A"
     },
-    "182": {
+    "187": {
       "sourceSlide": 187,
       "text": "Nghiên cứu ở quy mô UX có thể được thực hiện bởi các nhóm ở mức độ trưởng thành: X.\n\nChuyển hóa\n\nHợp tác\n\nIV. điề u hành mua- in\n\nV. UX bị ám ảnh\n\nA. 111 II\n\nB. Ul, VV C.IV,V\n\nD. Tấ t cả\n\nĐáp án trên ảnh: D"
     },
-    "183": {
+    "188": {
       "sourceSlide": 188,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "184": {
+    "189": {
       "sourceSlide": 189,
       "text": "có nghĩa là \"làm cho một ý tưởng thực tế hoặc cụ thể.\"\n\nA. Phân tích\n\nB. Liên lạ c\n\nC. Sửa đổi\n\nD. Phản xạ\n\nĐáp án trên ảnh: C"
     },
-    "185": {
+    "190": {
       "sourceSlide": 190,
       "text": "Bước đầ u tiên trong quá trình thiế t kế kinh nghiệm (UX) theo bài học về nguyên tắ c UX là gì?\n\nA. Đang kế t nố i tới bố trí giao diệ n\n\nB. Nghiên cứu và khám phá\n\nC. Thử nghiệm khả năng sử dụng với các nguyên mẫ u\n\nD. Thi hành tính năng cuố i cùng\n\nĐáp án trên ảnh: B"
     },
-    "186": {
+    "191": {
       "sourceSlide": 191,
       "text": "Câu 4\n\nMột cái tên khác cho kỹ thuật tường kế t hợp là gì?\n\nA. Phương pháp KJ\n\nB. Sự liên hệ giữa các cụm\n\nC. Suy luận Holmes\n\nD. Jiro mơ về sushi\n\nĐáp án trên ảnh: A"
     },
-    "187": {
+    "192": {
       "sourceSlide": 192,
       "text": "Mục đích chính của việc tạo ra cá nhân trong thiế t kế UX là gì?\n\nA. Để xác định các yêu cầ u kỹ thuật\n\nB. Để đại diện cho người dùng điển hình và mục tiêu của họ\n\nC. Để sắ p xế p ngân sách của dự án\n\nD. Danh sách tấ t cả các tính năng thiế t kế có thể\n\nĐáp án trên ảnh: B"
     },
-    "188": {
+    "193": {
       "sourceSlide": 193,
       "text": "\"UX\" là gì trong thiế t kế ?\n\nA. Người dùng Xperience\n\nB. Kinh nghiệm người dùng\n\nC. Kinh nghiệm tột đỉnh\n\nD. Trao đổ i chung\n\nID của con ong ea cat ea Oh tôi a ed DD\n\nĐáp án trên ảnh: B"
     },
-    "189": {
+    "194": {
       "sourceSlide": 194,
       "text": "Nguyên tắ c nào giúp bảo đảm người dùng có thể khám phá cách sử dụng một hệ thố ng?\n\nA. Bộ ký\n\nB. Các tập đoàn\n\nC. Lợi nhuận\n\nD. Phản hồ i\n\nĐáp án trên ảnh: A"
     },
-    "190": {
+    "195": {
       "sourceSlide": 195,
       "text": "Câu hỏi 1]\n\nBạn đang học về loại phỏng vấ n nào trong khóa học này?\n\nA. Tổ chức, điề u khiển từ xa, bán kế t cấ u.\n\nB. Từng cá nhân, từ xa, có cấ u trúc.\n\nC. Từng cá nhân, từng cá nhân một, một nửa cơ cấ u.\n\nD. Một nhóm, không có tổ chức.\n\nĐáp án trên ảnh: C"
     },
-    "191": {
+    "196": {
       "sourceSlide": 196,
       "text": "Hệ thố ng đo lường khả năng sử dụng là bao nhiêu?\n\nA. Nhận ra khả năng sử dụng\n\nB. Số tác vụ đã hoàn thành\n\nC. Tầ n số lỗi\n\nD. Số nguyên tắ c hữu dụng bị vi phạm\n\nĐáp án trên ảnh: A"
     },
-    "192": {
+    "197": {
       "sourceSlide": 197,
       "text": "Từ nào được dùng để miêu tả những câu hỏi thực sự mà bạn hỏi mọi người?\n\nA. Đáp ứng\n\nB. Tiệ n ích\n\nC. Khung\n\nD. Dân số\n\nĐáp án trên ảnh: B"
     },
-    "193": {
+    "198": {
       "sourceSlide": 198,
       "text": "Loại câu hỏi là câu hỏi khảo sát sau đây bạn thích hoặc không thích tham gia khảo sát? cực kỳ\ngiố ng\n\nMột số giố ng như\n\nKhông thích hay không thích\n\nKhông thích chút nào.\n\nVô cùng không thích\n\nA. Thông thường hai cực\n\nB. Bình thường\n\nC. Không có màu\n\nD. Tự mở\n\nĐáp án trên ảnh: A"
     },
-    "194": {
+    "199": {
       "sourceSlide": 199,
       "text": "Bạn có thể sử dụng kỹ thuật nào để tìm hiểu số lượng lớn người dùng định hướng qua một\nkinh nghiệ m trong giai đoạ n hôn nhân hóa?\n\nA. & Đánh dấ u\n\nB. Xem lạ i các phân tích\n\nC. Thử ra AJB\n\nD. Kiểm tra khả năng sử dụng từ xa\n\nĐáp án trên ảnh: B"
     },
-    "195": {
+    "200": {
       "sourceSlide": 200,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "196": {
+    "201": {
       "sourceSlide": 201,
       "text": "Câu 1\n\nTên của khóa học này là gì?\n\nA. Hiểu nhu cầ u của người dùng\n\nB. Thiế t kế kinh nghiệm người dùng\n\nC. Thăm dò người dùng ở tỷ lệ\n\nD. Đang phân tích dữ liệu người dùng\n\nĐáp án trên ảnh: A"
     },
-    "197": {
+    "202": {
       "sourceSlide": 202,
       "text": "Câu 2\n\nNhững kỹ thuật nghiên cứu sau đây đã được dạy trong lĩnh vực này\n\ncụ thể khóa học?\n\nA. Mẫ u thí nghiệ m\n\nB. Thử ra A/B\n\nC. Phỏng vấ n nửa cấ u trúc\n\nD. Các cuộc khảo sát và thẩm vấ n\n\nĐáp án trên ảnh: C"
     },
-    "198": {
+    "203": {
       "sourceSlide": 203,
       "text": "Câu 5\n\nTrong số các sau đây không phải là một giai đoạn trong thiế t kế lặp lại\n\nQuá trình?\n\nA. Xây\n\nB. Thiế t kế\n\nC. Hoạ t hình\n\nD. Asses\n\nĐáp án trên ảnh: C"
     },
-    "199": {
+    "204": {
       "sourceSlide": 204,
       "text": "Câu 4\n\nCái nào dưới đây không phải là một phương pháp để suy nghĩ?\n\nA. Bão não\n\nB. Bản đồ tư duy\n\nC. Thế hệ ý tưởng thời gian\n\nD. Phân tích thương mại\n\nE. Đang vẽ\n\nĐáp án trên ảnh: D"
     },
-    "200": {
+    "205": {
       "sourceSlide": 205,
       "text": "Câu 9\n\nPhương pháp quan sát sau đây bạn đã tìm hiểu\n\ntrong khóa học này?\n\nA. Phương pháp ngồ i và đặt nề n\n\nB. Kĩ thuật shock-và-awe\n\nC. Giao thức suy nghĩ\n\nD. Chương trình giáo dục\n\nĐáp án trên ảnh: C"
     },
-    "201": {
+    "206": {
       "sourceSlide": 206,
       "text": "Loại dữ liệu nào dưới đây là quan trọng nhấ t để ghi lại khi thực hiện một bài kiểm tra định\nhình, tìm vấ n đề của người dùng?\n\nA. Sự cố nghiêm trọng\n\nB. Nhận ra khả năng sử dụng\n\nC. Những cải tiế n đã gợi ý\n\nD. Chủ nghĩa nhân khẩu học\n\nĐáp án trên ảnh: A"
     },
-    "202": {
+    "207": {
       "sourceSlide": 207,
       "text": "Trong số những đặc tính sau đây, có đặc điểm nào miêu tả về cách những người tham gia có\nthể khác nhau?\n\nA. Tiêu chí sàng lọc người tham gia\n\nB. Điểm chuẩn thành công\n\nC. Các phương diện đa dạng\n\nD. Tác vụ\n\n♪ Nr Kg ww ♪ er er lg a ROew ln\n\nĐáp án trên ảnh: C"
     },
-    "203": {
+    "208": {
       "sourceSlide": 208,
       "text": "Phương pháp nào chủ yế u được dùng để kiểm tra khả năng sử dụng tổng hợp để đánh giá\nhiệu suấ t tổng thể của một thiế t kế ?\n\nA. Nghĩ về Aoud\n\nB. Sự giàu có đang gia tăng\n\nC. Kiểm tra A/B so sánh\n\nD. Học nhật ký\n\nĐáp án trên ảnh: C"
     },
-    "204": {
+    "209": {
       "sourceSlide": 209,
       "text": "Loại câu hỏi khảo sát nào cho phép những người trả lời lựa chọn từ một tập hợp các loại\nkhông có thứ tự và độc quyề n?\n\nA. Comment\n\nB. Comment\n\nC. Tự động đóng cửa\n\nD. Danh sách các mục mở\n\nĐáp án trên ảnh: C"
     },
-    "205": {
+    "210": {
       "sourceSlide": 210,
       "text": "Quan điểm nào về ảnh hưởng xã hội của công nghệ cho rằ ng việc chấ p nhận công nghệ chủ\nyế u được chi phố i bởi nhu cầ u của các nhóm xã hội khác nhau và nó không liên quan gì đế n\ncác đặc tính của công nghệ thực tế ?\n\nA. Những người quyế t định xã hội\n\nB. Những người xác định kỹ thuật\n\nC. Giao tiế p\n\nĐáp án trên ảnh: A"
     },
-    "206": {
+    "211": {
       "sourceSlide": 211,
       "text": "Thành phầ n nào của khuôn khổ QOC khớp với điề u kiện hoặc hạn chế mà thiế t kế cầ n đáp\nứng?\n\nA. Câu hỏi\n\nB. Tùy chọn\n\nC. Criteria\n\nD. Không ai trong số những người khác\n\nĐáp án trên ảnh: C"
     },
-    "207": {
+    "212": {
       "sourceSlide": 212,
       "text": "Loại tiêu chuẩn tuyển dụng nào mà màn hình câu hỏi sau sẽ cho?\n\n\"Trong tuầ n vừa qua, bạn đã dành bao nhiêu giờ để hoàn thành khóa học về edX? 0, 1 2, 3-5,\nhoặc hơn 5\"\n\nA. Chuyên gia\n\nB. Ứng xử\n\nC. Ký tự\n\nD. Attitudinal\n\nĐáp án trên ảnh: B"
     },
-    "208": {
+    "213": {
       "sourceSlide": 213,
       "text": "Kiểu câu hỏi nào hỏi đáp ứng để so sánh\n\nphân loại nơi không có thứ tự cố hữu giữa các lựa chọn?\n\nA. Comment\n\nB. Comment\n\nC. Tự động đóng cửa\n\nD. Danh sách các mục mở\n\nĐáp án trên ảnh: C"
     },
-    "209": {
+    "214": {
       "sourceSlide": 214,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "210": {
+    "215": {
       "sourceSlide": 215,
       "text": "Về bao nhiêu “những khám phá quan trọng nên được bao gồ m trong một báo cáo thử nghiệm\nđiển hình của người dùng?\n\nĐáp án trên ảnh: C"
     },
-    "211": {
+    "216": {
       "sourceSlide": 216,
       "text": "Một tập hợp các khái niệm liên quan trong bộ nhớ dài hạn được gọi là gì?\n\nA. Một ý nghĩ\n\nB. Một tác phẩm giản đồ\n\nC. Amule\n\nD. Cổ điển\n\nĐáp án trên ảnh: B"
     },
-    "212": {
+    "217": {
       "sourceSlide": 217,
       "text": "Theo Bill Moggridge, “một hình ảnh của một thiế t kế , được tạo ra trước khi giải pháp cuố i\ncùng xuấ t hiện, được gọi là:\n\nA. Thiế t kế đạ i diệ n\n\nB. Name\n\n_kiểu mẫ u\n\nD. Bão não\n\nĐáp án trên ảnh: C"
     },
-    "213": {
+    "218": {
       "sourceSlide": 218,
       "text": "Một tính năng của một môi trường hoặc hệ thố ng giao tiế p thông qua động từ hoặc hình ảnh\nđiề u gì sẽ xảy ra nế u một hành động được gọi là:\n\nA. Một bộ ký hiệu\n\nB. Dấ u hiệ u\n\nC. Phản hồ i\n\nD. Anicon 5. Dap a cé méi chit \"Fedback\" Key dé: Một đặc điểm của môi trường - Dap an: An\naffordance hoac hoac A signifier\n\nBí quyế t: Thay đổi môi trường - Dap an: Phản hồ i\n\nChìa khóa dé: Sắ p xế p lại bộ - Dap an: Constraints\n\nKey dé: Bằ ng cách giúp đỡ người dùng có hiệu quả - Dap\n\na: Các mô hình cảm nhận\n\nĐáp án trên ảnh: A"
     },
-    "214": {
+    "219": {
       "sourceSlide": 219,
       "text": "Một đặc điểm của môi trường hoặc hệ thố ng mà theo hình dáng và ngoại diện của nó, gợi ý\ncho một người rằ ng một hành động cụ thể có thể được thực hiện được gọi là:\n\nA. Một khoản chi tiêu\n\nB. Dấ u hiệ u\n\nC. Hội nghị\n\nD. Bảng chỉ đường\n\nĐáp án trên ảnh: A"
     },
-    "215": {
+    "220": {
       "sourceSlide": 220,
       "text": "Một sự thay đổi trong môi trường hoặc hệ thố ng cho thấ y hành động của người dùng được\ncông nhận và liên lạc kế t quả của hành động đó được gọi là:\n\nA. Thời gian đáp ứng\n\nB. Dấ u hiệ u\n\nC. Phản hồ i\n\nD. Hộp thoại\n\nĐáp án trên ảnh: C"
     },
-    "216": {
+    "221": {
       "sourceSlide": 221,
       "text": "Bằ ng cách giúp người dùng tạo thành hiệu quả sử dụng một hệ thố ng\n\nA. Ảnh hệ thố ng\n\nB. Dự đoán\n\nC. Phản hồ i\n\nD. Mô hình nhận thức\n\nChúng tôi có thể giúp người dùng dự đoán kế t quả của hành động họ chưa được nêu ra\n\nĐáp án trên ảnh: D"
     },
-    "217": {
+    "222": {
       "sourceSlide": 222,
       "text": "Bill Buxton khẳng định rằ ng học tập\n\nA. Đang vẽ\n\nB. Sắ c đẹp\n\nC. Hàm\n\nD. Thử ra người dùng\n\nkhông chỉ là sản phẩm phụ của thiế t kế , mà là trung tâm thiế t kế suy nghĩ và\n\nĐáp án trên ảnh: A"
     },
-    "218": {
+    "223": {
       "sourceSlide": 223,
       "text": "Câu 7\n\nViệc tạo lại tập hợp các hành động sẵ n có chỉ cho những người có thể đưa ra một tình trạng\ncụ thể của hệ thố ng sẽ là một ví dụ về việc áp dụng:\n\nA. Phản hồ i\n\nB. Các tập đoàn\n\nC. Mô hình nhận thức\n\nD. Ánh sáng\n\nĐáp án trên ảnh: B"
     },
-    "219": {
+    "224": {
       "sourceSlide": 224,
       "text": "Một nguyên tắ c đạo đức cơ bản của nghiên cứu liên quan đế n các đề tài của con người mà các\nnhà nghiên cứu cầ n xác nhận rằ ng các Particips trong một nghiên cứu biế t mục đích của\nnghiên cứu, những gì họ sẽ được yêu cầ u làm, quyề n của họ để rút lui hoặc từ chố i tuân theo\ncác khía cạnh của nghiên cứu, và những gì sẽ được thực hiện với dữ liệu là\n\nA. Khả năng sử dụng\n\nB. Nhận ra hữu ích\n\nC. Cầ n thiế t\n\nD. Đồ ng ý với nhau\n\nĐáp án trên ảnh: D"
     },
-    "220": {
+    "225": {
       "sourceSlide": 225,
       "text": "Câu 6\n\nMột mô hình của quá trình thiế t kế cho thấ y cả hai vòng lặp\n\nThiên nhiên và cũng làm thế nào nó tiế n tới một mục tiêu cuố i cùng là:\n\nA. Mô hình xoắ n ố c\n\nB. Mô hình thác nước\n\nC. Mô hình trung tâm và nói\n\nD. Mô hình sóng\n\nĐáp án trên ảnh: A"
     },
-    "221": {
+    "226": {
       "sourceSlide": 226,
       "text": "Câu 5\n\nTheo người hướng dẫ n, thông tin là sự hiểu biế t,\n\nvà sự thông sáng là sự thông minh, hãy lấ p đầ y những điề u hư không.\n\nA. Đang sắ p xế p lạ i\n\nB. Cô đặc\n\nC. Đang tạ o\n\nD. Đang chấ m dứt\n\nĐáp án trên ảnh: B"
     },
-    "222": {
+    "227": {
       "sourceSlide": 227,
       "text": "Theo một nghiên cứu ban đầ u về trí nhớ ngắ n hạn, thì bao nhiêu người có thể nhớ được “một\nlúc bao nhiêu món quà mà người ta có thể nhớ được trong trí nhớ ngắ n hạn?\n\nA. Một, hai.\n\nB. Khoảng 7\n\nC. Khoảng 10\n\nD. Không có giới hạn đo lường\n\nĐáp án trên ảnh: B"
     },
-    "223": {
+    "228": {
       "sourceSlide": 228,
       "text": "Theo Wikipedia, “một giao diện điề u khiển gián tiế p là một trong những đặc điểm này là“ sự\nđại diện liên tục của các vật thể quan tâm và nhanh chóng, có thể đảo ngược, và những hành\nđộng và phản hồ i ngày càng gia tăng.\n\nA. Ngăn chặn lỗi trước khi chúng xảy ra\n\nB. Hỗ trợ công nhận hơn nhớ\n\nC. Thiế t kế thẩm mỹ và tố i thiểu\n\nD. Hỗ trợ người dùng điề u khiển và tự do\n\nĐáp án trên ảnh: B"
     },
-    "224": {
+    "229": {
       "sourceSlide": 229,
       "text": "Phân tích hình thái, rố i loạn trí não và “ý tưởng tồ i tệ nhấ t của người ta là những ví dụ về kỹ\nthuật nào?\n\nA. Tự chọn\n\nB. Trình khởi động Lo-fi\n\nC. Sự hội họp\n\nD. Tội nghiệp\n\nĐáp án trên ảnh: A"
     },
-    "225": {
+    "230": {
       "sourceSlide": 230,
       "text": "“ Những cuộc thử nghiệm cho thấ y rõ ai đó đang ở “trong khu vực của dân số mục tiêu để\nkiểm tra người dùng\n\nA. Chọn các tiêu chuẩn\n\nB. Tiêu chuẩn đa dạng\n\nC. Thử ra người dùng\n\nD. Tác vụ\n\nĐáp án trên ảnh: A"
     },
-    "226": {
+    "231": {
       "sourceSlide": 231,
       "text": "Những sự cố nghiêm trọng và báo cáo bằ ng lời nói là cả hai ví dụ về loại dữ liệu thử nghiệm"
     },
-    "227": {
+    "232": {
       "sourceSlide": 232,
       "text": "Thiế t kế mặc định chu đáo là quan trọng vì một số lý do. Lý do nào sau đây không phải là lý do\nđể thiế t kế các giá trị mặc định tố t.\n\nA. Mặc định là trải nghiệm ngoài hộp\n\nB. Mặc định dễ dàng thay đổi.\n\nC. Mặc định làm giảm thời gian lên tàu\n\nD. Mặc định có thể gây ra hậu quả lớn.\n\nĐáp án trên ảnh: B"
     },
-    "228": {
+    "233": {
       "sourceSlide": 233,
       "text": "Đố i với phản ứng của một hệ thố ng đố i với đầ u vào người dùng được xem như là “vô căn bản\nbởi người dùng, thời gian tố i đa có thể giảm giữa hành động của người dùng và phản ứng của\nhệ thố ng là gì?\n\nA. 10 phầ n nghìn giây\n\nB. 100 phầ n nghìn giây\n\nC. 1 giây D\n\n1 phút\n\nĐáp án trên ảnh: B"
     },
-    "229": {
+    "234": {
       "sourceSlide": 234,
       "text": "Các yế u tố thu các cách mà bạn mong đợi người dùng của bạn khác nhau có thể được thể hiện\nnhư\n\nA. Chọn các tiêu chuẩn\n\nB. Tiêu chuẩn đa dạng\n\nC. Tiêu chuẩn thành công\n\nD. Tác vụ\n\nĐáp án trên ảnh: B"
     },
-    "230": {
+    "235": {
       "sourceSlide": 235,
       "text": "Nhiề u câu hỏi lựa chọn như thế này chỉ là khảo sát\n\nĐây là loại câu hỏi khảo sát gì?\n\nA. Không có cửa đóng, không có lựa chọn\n\nB. Sự lựa chọn bị ép buộc không được đóng cửa.\n\nC. Comment\n\nD. Sự lựa chọn bị buộc phải đóng cửa.\n\nĐáp án trên ảnh: B"
     },
-    "231": {
+    "236": {
       "sourceSlide": 236,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "232": {
+    "237": {
       "sourceSlide": 237,
       "text": "Nế u một người dùng của hệ thố ng không thể xác định liệu hành động của họ có giúp họ tiế n\ngầ n hơn để đạt được mục tiêu, chúng ta sẽ nói rằ ng hệ thố ng này không thể kế t nố i được:\n\nA. Vịnh kiểm tra\n\nB. Vịnh Hy vọng\n\nC. Vịnh tử hình\n\nD. Vịnh phân hủy\n\nĐáp án trên ảnh: D"
     },
-    "233": {
+    "238": {
       "sourceSlide": 238,
       "text": "Nế u một người dùng của hệ thố ng không thể tìm thấ y một tùy chọn cho hành động mà họ tin\nrằ ng sẽ đưa họ gầ n hơn để đạt được mục tiêu của họ, chúng tôi sẽ nói rằ ng hệ thố ng không\nthể kế t nố i\n\nA. Vịnh kiểm tra\n\nB. Vịnh Hy vọng\n\nC. Vịnh tử hình\n\nD. Vịnh phân hủy\n\nĐáp án trên ảnh: C"
     },
-    "234": {
+    "239": {
       "sourceSlide": 239,
       "text": "Những cuộc nghiên cứu trên quy mô có thể được thực hiện trong quá trình phát triển sản\nphẩm sau\n\nA. Khám phá\n\nB. Thiế t kế / Thiế t kế\n\nC. Làm báp têm\n\nD. Tấ t cả những người khác\n\nĐáp án trên ảnh: D"
     },
-    "235": {
+    "240": {
       "sourceSlide": 240,
       "text": "Câu 7\n\nPhỏng vấ n, quan sát, khảo sát, kiểm tra người dùng và kiểm tra lại\n\nPhương pháp là tấ t cả các ví dụ:\n\nA. Lỗi UX Chung\n\nB. Phương pháp thiế t kế UX\n\nC. Phương pháp nghiên cứu UX\n\nD. Phương pháp thị trường UX\n\nĐáp án trên ảnh: C"
     },
-    "236": {
+    "241": {
       "sourceSlide": 241,
       "text": "Câu 4\n\nĐiề u khiển những nguyên mẫ u này theo thứ tự của lòng trung thành, từ thấ p đế n cao.\n\nA. 1, 2,3\n\nB. 3, 2, 1\n\nC.1, 3,2\n\nD. 2, 1, 3\n\nĐáp án trên ảnh: A"
     },
-    "237": {
+    "242": {
       "sourceSlide": 242,
       "text": "Các cuộc nghiên cứu trên phạm vi rộng lớn có thể được thực hiện trong những năm sau đây\n\nXe đạp phát triển sản phẩm:\n\nA. Khám phá\n\nB. Thiế t kế / Thiế t kế\n\nC. Làm báp têm\n\nD. Tấ t cả\n\nĐáp án trên ảnh: D"
     },
-    "238": {
+    "243": {
       "sourceSlide": 243,
       "text": "Câu 1\n\nPhầ n tầ m nhìn trung tâm của con người, trong đó mọi người có thể đọc văn bản và nhận ra\nchi tiế t trong hình ảnh,\n\nkhoảng bao xa?\n\nA. 5°\n\nB. 18°\n\nC. 30°\n\nD. 180°\n\nĐáp án trên ảnh: A"
     },
-    "239": {
+    "244": {
       "sourceSlide": 244,
       "text": "Câu 3\n\nHiệu ứng làm cho nó dễ dàng nhận ra các vật thể trong một lĩnh vực thị giác khác với nề n\ntảng của chúng và tấ t cả các vật thể khác với các đặc điểm thị giác đơn giản như màu sắ c và\nkế t cấ u được gọi là:\n\nA. túi\n\nB. gestalt\n\nC. Độ sáng\n\nD. Tự- ra\n\nĐáp án trên ảnh: D"
     },
-    "240": {
+    "245": {
       "sourceSlide": 245,
       "text": "Người chào đón những người tham gia và giao tiế p với họ trong suố t một phiên thử nghiệm\nngười dùng được gọi là:\n\nA. Trình ghi lưu\n\nB. Bộ điề u giải\n\nC. Trình phỏng vấ n\n\nD. Kỹ thuật viên\n\nĐáp án trên ảnh: B"
     },
-    "241": {
+    "246": {
       "sourceSlide": 246,
       "text": "Thuật ngữ này mô tả tổng số người bạn muố n có thể đại diện với khảo sát của bạn\n\nA. Mẫ u\n\nB. Tỷ lệ trả lời\n\nC. Trả lời\n\nD. Dân số\n\nĐáp án trên ảnh: D"
     },
-    "242": {
+    "247": {
       "sourceSlide": 247,
       "text": "Các mẫ u sửa mắ t mà mọi người thực hiện khi xử lý một trang web đã được shov\n\nB. Aspiral\n\nC. Chữ 'F'\n\nD. Chữ 'Z'\n\nĐáp án trên ảnh: C"
     },
-    "243": {
+    "248": {
       "sourceSlide": 248,
       "text": "Đây là lỗi mà được giới thiệu khi những câu hỏi của bạn bằ ng cách nào đó không thực sự có\nđược khái niệm bạn đang quan tâm đế n\n\nA. Lỗi bao gồ m\n\nB. Comment\n\nC. Lỗi đo\n\nD. Lỗi không trả lời\n\nBỏ lỡ một số lỗi dẫ m lên\n\nNhận biế t -> Lỗi khi từ chố i -> không trả lời lỗi\n\nĐáp án trên ảnh: C"
     },
-    "244": {
+    "249": {
       "sourceSlide": 249,
       "text": "Điề u này ts lỗi được giới thiệu bởi vì một số phầ n dân số từ chố i trả lời các câu hỏi của bạn\n\nA. Lỗi bao gồ m\n\nB. Lỗi không trả lời\n\nC. Lỗi xén\n\nD. Lỗi đo\n\nĐáp án trên ảnh: B"
     },
-    "245": {
+    "250": {
       "sourceSlide": 250,
       "text": "Đây là lỗi được đưa ra bởi vì cách bạn đặt câu hỏi sẽ bỏ lỡ một số lượng lớn lợi ích của bạn\n\nA. Lỗi đo\n\nB. Lỗi không trả lời\n\nC. Comment\n\nD. Lỗi xén\n\nĐáp án trên ảnh: D"
     },
-    "246": {
+    "251": {
       "sourceSlide": 251,
       "text": "Câu 1\n\nKhách hàng của bạn muố n bạn tiế n hành một cuộc kiểm tra người dùng của họ trước khi\nđưa vào\n\nNguyên mẫ u để tìm những vấ n đề giao diện quan trọng nhấ t cầ n được sửa chữa trước khi\nsản phẩm được phát hành. Loại thử nghiệm nào người dùng là khách hàng yêu cầ u bạn thực\nhiệ n?\n\nA. Tóm tắ t\n\nB. Định dạng\n\nC. Thi đấ u\n\nD. A/B\n\nĐáp án trên ảnh: B"
     },
-    "247": {
+    "252": {
       "sourceSlide": 252,
       "text": "Câu 2\n\nAnh đang cố gắ ng đánh giá khả năng sử dụng của một thiế t bị y tế .\n\nVì lý do chính đáng, bạn cầ n chứng minh 99% các chuyên gia y tế có thể thực hiện một công\nviệc nào đó trong vòng một phút.\n\nA. So sánh\n\nB. Định dạng\n\nC. Benchmark\n\nD. Khả năng vi mô\n\nĐáp án trên ảnh: C"
     },
-    "248": {
+    "253": {
       "sourceSlide": 253,
       "text": "LONG"
     },
-    "249": {
+    "254": {
       "sourceSlide": 254,
       "text": "Mục đích của việc dùng phép ẩn dụ trong thiế t kế UX là gì?\n\nA. Để tạo ra sự nhầ m lẫ n\n\nB. Để sử dụng các biểu tượng lạ\n\nC. Để giúp người dùng hiểu hệ thố ng lạ bằ ng cách sử dụng khái niệm quen thuộc\n\nD. Để tập trung vào các khía cạnh kỹ thuật chỉ\n\nĐáp án trên ảnh: C"
     },
-    "250": {
+    "255": {
       "sourceSlide": 255,
       "text": "Lợi ích chính của việc sử dụng nhân cách trong thiế t kế UX là gì?\n\nA. Để thu thập dữ liệu nhân khẩu học và phân tích các mẫ u người dùng\n\nB. Để tạo thiế t kế kiểu dáng người dùng\n\nC. Để thực hiện khả năng sử dụng thử nghiệm trên các nguyên mẫ u đầ u tiên\n\nD. Để thiế t kế giao diện thẩm mỹ với sự thu hút thị giác\n\nĐáp án trên ảnh: B"
     },
-    "251": {
+    "256": {
       "sourceSlide": 256,
       "text": "Câu 5\n\nĐiề u gì khiế n ví dụ cho thấ y hữu hiệu trong việc truyề n đạt dòng chảy của sự định hướng?\n\nA. Nó chỉ định nơi người dùng nên nhắ p vào để tiế n hành màn hình kế tiế p.\n\nB. Nó là một nguyên mẫ u kỹ thuật số\n\nC. Nó chứa đoạn giữ chỗ\n\nĐáp án trên ảnh: A"
     },
-    "252": {
+    "257": {
       "sourceSlide": 257,
       "text": "Điề u gì khiế n những câu hỏi nghiên cứu này trở thành một nghiên cứu cầ n thiế t?\n\nA. Họ đang mở kế t thúc, không phải là chỉ huy\n\nB. Họ muố n tìm hiểu về những vấ n đề có với các giải pháp hiện tại\n\nC. Đó là những câu hỏi có thể được trả lời bằ ng cách phỏng vấ n dân số người dùng đích\n\nD. Họ sẽ giúp các nhà nghiên cứu tìm hiểu làm thế nào người dùng hiện tại hoàn thành hoạt\nđộng mà thiế t kế của họ sẽ cố gắ ng cải thiện\n\nE. Tấ t cả những người khác\n\nĐáp án trên ảnh: E"
     },
-    "253": {
+    "258": {
       "sourceSlide": 258,
       "text": "Câu 2\n\nBạn có thể chạy thử nghiệm người dùng với mẫ u này và nhận được dữ liệu hữu ích để thông\nbáo cho thiế t kế của bạn?\n\nA. Có, bấ t kỳ loại nguyên mẫ u có thể được sử dụng cho thử nghiệm người dùng\n\nB. Không, chỉ có các mẫ u thử nghiệm kỹ thuật số tương tác đầ y đủ sẽ cung cấ p cho bạn dữ liệu\nhữu ích\n\nC. Không, thử nghiệm người dùng là hiệu quả nhấ t khi bạn sử dụng các nguyên mẫ u vẽ tay\nhơn là những người được tạo ra với phầ n mề m thiế t kế đồ họa\n\nD. Không, bạn không nên sử dụng một nguyên mẫ u để tiế n hành thử nghiệm người dùng\n\nĐáp án trên ảnh: A"
     },
-    "254": {
+    "259": {
       "sourceSlide": 259,
       "text": "eee một 1.3 phương pháp\n\nA. Không, kiểm tra người dùng phải tập trung vào chỉ một nhiệm vụ\n\nPhạ m vi đánh giá\n\nVâng, nó có người dùng kiểm tra các chức năng lõi của các\n\nPhạm vi đánh giá bao gồ m các chức năng thường xuyên nhấ t của ứng dụng, đó là: Không, một\nthử nghiệm người dùng cầ n để so sánh hai khác nhau\n\nHãy báo cáo một sự kiện khi một người khác là nạn nhân của vụ cướp. e kiểm tra bản đồ để\nxem nơi nào nguy hiểm. <b> Bảo vệ bản thân trong trường hợp họ là nạn nhân của vụ cướp\nđiệ n thoạ i thông minh.\n\nD. Không,\n\nmột điện\n\ndữ liệu\n\nĐáp án trên ảnh: B"
     },
-    "255": {
+    "260": {
       "sourceSlide": 260,
       "text": "teppi82@ gmail. com\n\nTìm 1. Không có tùy chọn xoá hay sửa đổi mục nhập Timeet.\n\nĐộ xói mòn: 4 tính chấ t tiên tiế n: Di chuyển\n\nĐiề u này vi phạ m điề u gì?\n\nTrong khi nguyên mẫ u đã có hiển thị danh sách các mục nhập thời gian trên thẻ Time Sheet,\nnó không cung cấ p một tùy chọn sửa đổi hay xoá mục thời gian. Nó là thiế t yế u khi cho phép\nngười dùng làm gì đó để cho phép họ tìm đường tới UNDO hoặc sửa chữa một cái gì đó đã\nlàm lỗi.\n\nA. Tầ m nhìn về trạ ng thái hệ thố ng\n\nB. Người dùng điề u khiển và tự do\n\nC. Gặp lỗi trong việc ngăn ngừa tai nạn nhà\n\nTrạng thái Gj Pav E24-7018 — bắ t buộc phải phục tùng bởi 7/5/2018 (phục tùng)\n\nAnh đã bị theo dõi 1 tiế ng 34 phút kể từ 9 giờ01 sáng.\n\nD. Hình phạt chố ng lại sự nhớ lại\n\nNgày tháng và giờ bắ t đầ u mã thời gian Q 6/24/2018 giờ W3 9 giờ 3 giờ chiề u 3:04pm 6 Q\n6/2018 giờ W3 9:01am 6 Q 6/26/2018 giờ w307am 11:59pm 3 Q 6/25/18 PICKPm 3 gi ờ chiề u 3 giờ\nchiề u"
     },
-    "256": {
+    "261": {
       "sourceSlide": 261,
       "text": "(chapes'l enevy) Phầ n 1: khung dây\n\nTrong số những công việc sau là\n\nNhận diện tác vụ phím 1. 1. 0\n\nĐể hiểu tấ t cả chức năng của ứng dụng này, _GN xác định các công việc then chố t mà ứng\ndụng nên sử dụng\n\nThực hiện mục tiêu của người dùng.\n\nA. Tùy chỉnh các hàm tự động, Trợ giúp, Ghi ra trên bảng kế tiế p bạn có thể tìm thấ y các công\nviệc phím và mô tả ngắ n các công việc mà người dùng sẽ có thể\n\nB. Kiểm tra bản đồ , tạo một bưu điện, đăng nhập _salen\n\nKhông. Mô tả tác vụ Koy\n\nC. Thay đổi mã nhị phân. Tạo một bưu điện. Hãy kiểm tra các sự kiện gầ n đây được ủy nhiệm\nđể phục vụ dịch vụ, đăng ký số điện thoại di động,\n\nID cá nhân và email\n\n1. đăng ký và đăng nhập\n\nD. Kiểm tra bản đồ . Trợ giúp. Kích hoạt hàm kích hoạt “Robbery, đặt mật mã cầ n thiế t để thay\nđổi thiế t lập và"
     },
-    "257": {
+    "262": {
       "sourceSlide": 262,
       "text": "( Chọn 1 câu trả lời)\n\nGương này rấ t có thể là một thí dụ về (chọn cách phản ứng tố t nhấ t)\n\nA. Khung dây\n\nB. Kiểu ổ cắ m Lo-Fi\n\nC. Kiểu mẫ u nhập vào bộ nhớ tạm\n\nD. Vâng, khung dây cầ n phải trông giố ng như một sản phẩm hoàn thiện\n\nĐáp án trên ảnh: C"
     },
-    "258": {
+    "263": {
       "sourceSlide": 263,
       "text": "Mục đích của nghiên cứu này là nghiên cứu cách người ta giặt đồ và nế u cảm biế n được đề\nxuấ t sẽ tăng năng suấ t.\n\nA. Họ sẽ giúp + Những thói quen của những người giặt là là là gì? nhà nghiên cứu + những\nvấ n đề làm người, những người giặt ủi, hiện nay đố i mặt với lear như thế nào khi cố gắ ng để\nhoàn thành nhiệm vụ của họ? nỗi đau + những thực hành nào để thông báo như thế nào và\ntại sao những người, rửa sạch quầ n áo của họ, làm việc giặt quầ n áo như thế nào? hoạt động\n+ những hạn chế của thông minh Laundy hiện nay công nghệ Appliance của họ? + những gì\nngười sử dụng công nghệ thông minh tính năng sẽ tìm thấ y hữu ích nhấ t p= để làm việc giặt\nủi?\n\nB. Đó là những câu hỏi có thể được trả lời bằ ng cách phỏng vấ n dân số người dùng đích\n\nC. Họ là nhân viên kỹ thuật và những người lập trình đã kế t thúc, chứ không phải là những\nnhân vật hàng đầ u:\n\nD. Họ tìm kiế m + các thiế t bị giặt đồ để leam về những gì vấ n đề + sở hữu thiế t bị giặt có +\ntruy cập để giặt ủi\n\nCác thiế t bị hiện hữu ngoài nơi Mạng * Công nghệ Nhà Thông Minh\n\nĐáp án trên ảnh: ABCD"
     },
-    "259": {
+    "264": {
       "sourceSlide": 264,
       "text": "Có vấ n đề gì với mô tả công việc sau đây?\n\n“ Hãy đế n coursera.org / vi. Bỏ qua cái nút “Exrecire “Exre chăm sóc tấ t cả coursera ”, rồ i nhấ n\nvào \"Excre all of coursera\".\n\nA. Không thực tế chút nào.\n\nB. Không thể xác minh được.\n\nC. Nó “dỗ - dành người làm chứng ”\n\nD. Nó không phải là cách hiệu quả nhấ t để đăng ký khóa học coursera - B. Nó không phải là\ncách hiệu quả nhấ t để kiểm chứng (\"Đi đế n coursera.org) và tìm một khóa học có vẻ thú vị đố i\nvới bạn.) C. Nó “dẫ n dắ t nhân chứng ” (Go to coursera.org). Qua cái nút“ Hãy tìm kiế m tấ t cả\ncác khóa học, rồ i nhấ n vào “Exrecrere of coursera há.\n\nĐáp án trên ảnh: C"
     },
-    "260": {
+    "265": {
       "sourceSlide": 265,
       "text": "Có vấ n đề gì với mô tả công việc sau đây? “Hãy đế n coursera.org và tìm một đường lố i có vẻ\nthú vị đố i với bạn.\n\nA. Không thực tế chút nào.\n\nB. Không thể xác minh được.\n\nC. Nó “dỗ - dành người làm chứng ”\n\nD. Đó không phải là cách hiệu quả nhấ t để học về khóa học coursera\n\nĐáp án trên ảnh: B"
     },
-    "261": {
+    "266": {
       "sourceSlide": 266,
       "text": "Vấ n đề chính là gì với “Một quy mô phản ứng đồ ng ý/Disagree?\n\nA. Quá quen thuộc với những người trả lời, dẫ n đế n sự thỏa mãn\n\nB. Dẫ n đế n khuynh hướng thiên vị\n\nC. Gánh nặng liên tục\n\nD. Không hiểu được những người trả lời\n\nĐáp án trên ảnh: B"
     },
-    "262": {
+    "267": {
       "sourceSlide": 267,
       "text": "Phân tích dữ liệu định tính là gì?\n\nA. Phân tích chính thức của dữ liệu mà không phải là tấ t cả được định lượng hoặc định\nlượng\n\nB. Phân tích chính thức của thông tin số\n\nC. Phân tích chính thức chấ t lượng sản phẩm\n\nD. Phân tích chính thức về việc nó tố t như thế nào.\n\nĐáp án trên ảnh: A"
     },
-    "263": {
+    "268": {
       "sourceSlide": 268,
       "text": "Vấ n đề chính của thang phản ứng \"Agree/Disagree\" là gì?\n\nA. Quá quen thuộc với những người trả lời, dẫ n đế n sự thỏa mãn\n\nB. Dẫ n đế n khuynh hướng thiên vị\n\nC. Gánh nặng liên tục\n\nD. Không hiểu được những người trả lời\n\nĐáp án trên ảnh: B"
     },
-    "264": {
+    "269": {
       "sourceSlide": 269,
       "text": "Câu 10\n\nNhững gì người dùng thử nghiệm đặc biệt thích hợp để cho bạn biế t?\n\nA. Bao nhiêu người sẽ mua sản phẩm của anh.\n\nB. Nhu cầ u chưa thỏa mãn nhấ t của người dùng.\n\nC. Cho dù người dùng có thể thực hiện thành công các công việc mà bạn\n\nđã thiế t kế hệ thố ng để hỗ trợ.\n\nD. Những gì người dùng sẽ làm với hệ thố ng một khi họ có nó trong của họ\n\nchính tay mình.\n\nĐáp án trên ảnh: C"
     },
-    "265": {
+    "270": {
       "sourceSlide": 270,
       "text": "Câu 6\n\nLợi ích chủ yế u của việc thu thập dữ liệu định lượng trong quá trình thử nghiệm của người\ndùng là gì?\n\nA. Theo thố ng kê, nó giúp bạn hiểu rằ ng hệ thố ng này tố t hơn so với đố i thủ.\n\nB. Nó không cầ n bấ t kỳ phân tích nào, vì vậy nó tiế t kiệm thời gian so với các loại dữ liệu khác\n\nC. Nó giúp bạn hiểu tại sao những người tham gia thử nghiệm gặp khó khăn khi sử dụng hệ\nthố ng\n\nD. Nó cho phép bạn đánh giá chấ t lượng toàn bộ hệ thố ng đang được thử nghiệm\n\nĐáp án trên ảnh: C"
     },
-    "266": {
+    "271": {
       "sourceSlide": 271,
       "text": "Vấ n đề chính của câu hỏi thăm dò sau là gì?\n\n“ Bạn có bao giờ tham gia vào một khóa học trực tuyế n trong tương lai không?\n\n[Rấ t có thể] [Một số khả năng]\n\nA. Các phân loại phản ứng không khớp với gố c câu hỏi.\n\nB. Nguồ n gố c câu hỏi không bao gồ m cả hai cực của quy mô\n\nC. Cái này nên được dàn dựng như một cái cân không có sóng.\n\nD. Câu hỏi này không có gì sai\n\nĐáp án trên ảnh: B"
     },
-    "267": {
+    "272": {
       "sourceSlide": 272,
       "text": "Tn-e-e-e-eeee-S là một nố t chung là gì?\n\nA. Ghi chú dính trên đó bạn viế t bit phù hợp từ ghi chú phỏng vấ n/bản ghi âm và có lẽ liên\nquan đế n người dùng cầ n đánh giá\n\nB. Trong một cuộc phỏng vấ n, bạn viế t một đề tài phổ biế n, lặp đi lặp lại.\n\nC. Tóm tắ t ngắ n gọn bao gồ m phân tích của bạn về một cuộc phỏng vấ n duy nhấ t.\n\nD. Một thông điệp theo sau từ người tham gia cuộc phỏng vấ n chứa thêm thông tin\n\nĐáp án trên ảnh: A"
     },
-    "268": {
+    "273": {
       "sourceSlide": 273,
       "text": "Giá trị của một câu hỏi phóng đại trong thủ tục phỏng vấ n là gì?\n\nA. Nó cung cấ p một tập trung cho cuộc phỏng vấ n mà người phỏng vấ n ghi nhớ trong đầ u\ntrong suố t cuộc phỏng vấ n\n\nB. Nó là một câu hỏi bắ t được tấ t cả để hỏi vào cuố i một cuộc phỏng vấ n\n\nC. Thật là một câu hỏi mở đầ u hay khi được phỏng vấ n.\n\nD. Đó là một cách hay để tóm tắ t suy nghĩ của người tham gia cuộc phỏng vấ n.\n\nĐáp án trên ảnh: A"
     },
-    "269": {
+    "274": {
       "sourceSlide": 274,
       "text": "Một trong những đức tính phân biệt cuộc phỏng vấ n bán kế t cấ u với các loại phỏng vấ n khác\nlà gì?\n\nA. Một nửa của cuộc phỏng vấ n sẽ là một câu hỏi, nửa còn lại sẽ được mở ra\n\nB. Một nửa của cuộc phỏng vấ n sẽ là một câu hỏi, nửa còn lại sẽ dựa trên một giao thức\nphỏng vấ n.\n\nC. Trong khi người phỏng vấ n sử dụng một thủ tục phỏng vấ n như là một đường chỉ dẫ n,\ncuộc phỏng vấ n sẽ tự nó sẽ thường đi off-script.\n\nNgười phỏng vấ n và người tham gia phỏng vấ n nên mong đợi mỗi người sẽ nói khoảng một\nnửa thời gian.\n\nĐáp án trên ảnh: C"
     },
-    "270": {
+    "275": {
       "sourceSlide": 275,
       "text": "Bước đầ u tiên để thực hiện việc đánh giá tính khả quan là gì?\n\nA. Tạo danh sách các vấ n đề được ưu tiên\n\nB. Chọn màn hình hay tương tác riêng để tập trung vào\n\nC. Trình phỏng vấ n người dùng điề u khiển\n\nD. Kiểm tra tố c độ hệ thố ng\n\nĐáp án trên ảnh: B"
     },
-    "271": {
+    "276": {
       "sourceSlide": 276,
       "text": "Các nhà nghiên cứu UX có thể làm gì để giảm thiểu ảnh hưởng của thành kiế n xác nhận?\n\nA. Bấ t cứ nơi nào có thể, hãy cho người dùng kiểm tra được thực hiện bởi trung lập bên thứ\nba những người không có đầ u tư vào kế t quả của bài kiểm tra\n\nB. Chỉ có gia đình và bạn bè tham gia, vì họ sẽ thành thật hơn về cảm xúc của mình\n\nC. Các nhà nghiên cứu nên tin cậy trực giác của mình khi phân tích kế t quả thử nghiệm, thay\nvì cố gắ ng có hệ thố ng và không thiên vị\n\nD. Hãy hỏi những người tham gia cùng một câu hỏi ít nhấ t 3 lầ n, để xác nhận rằ ng câu trả lời\nphản ánh chính xác cảm xúc của họ\n\nĐáp án trên ảnh: A"
     },
-    "272": {
+    "277": {
       "sourceSlide": 277,
       "text": "Khái niệm về “những đặc điểm liên quan đế n sự tự do ý chí cảnh báo chúng ta điề u gì khi áp\ndụng cho việc thử nghiệm người dùng?\n\nA. Những người tham gia sẽ làm khác đi khi được quan sát hơn là khi họ được một mình\n\nB. Những người tham gia rấ t có thể sẽ nói cho chúng ta những gì họ nghĩ chúng ta muố n nghe\n\nC. Những người tham gia nhận được tiề n bồ i thường thường sẽ làm tố t hơn trong công việc so\nvới những người không\n\nD. Các nhà nghiên cứu không nên yêu cầ u những người tham gia làm bấ t cứ điề u gì đặc biệt,\nthay vào đó họ nên để cho những người tham gia quyế t định phải làm gì\n\nĐáp án trên ảnh: B"
     },
-    "273": {
+    "278": {
       "sourceSlide": 278,
       "text": "Sự trừu tượng và độ chính xác trong một bản tóm tắ t về những bức tường liên kế t có nghĩa\ngì?\n\nA. Tóm lại là không nên quá dài cũng không quá ngắ n.\n\nB. Tóm tắ t nên sử dụng một số từ vựng tương tự được sử dụng trong các ghi chú trong cụm\n\nC. Lời tóm lược nên áp dụng cho hầ u hế t nhưng không phải tấ t cả các ghi chú trong cụm.\n\nD. Bản tóm lược nên đại diện cho tấ t cả các ghi chú trong cụm trong khi càng cụ thể và sâu sắ c\ncàng tố t.\n\nĐáp án trên ảnh: D"
     },
-    "274": {
+    "279": {
       "sourceSlide": 279,
       "text": "Câu 4\n\nTrong suố t cuộc phỏng vấ n, bạn nên nhớ điề u gì?\n\nA. Câu hỏi phóng đại của anh.\n\nB. \"The Force\" trong Star Wars.\n\nC. Tên của người tham gia cuộc phỏng vấ n.\n\nD. Câu hỏi tiế p theo trong quy trình phỏng vấ n.\n\nĐáp án trên ảnh: A"
     },
-    "275": {
+    "280": {
       "sourceSlide": 280,
       "text": ""
     },
-    "276": {
+    "281": {
       "sourceSlide": 281,
       "text": "Câu 7\n\nCách tiế p cận của bạn nên là gì trong một cuộc phỏng vấ n bán kế t cấ u?\n\nA. Hãy giữ giọng nói trò chuyện và dùng thủ tục phỏng vấ n như một lời chỉ dẫ n lỏng lẻo.\n\nB. Hãy giữ giọng chính thức và đọc chính xác các câu hỏi về thủ tục phỏng vấ n theo thứ tự\nđược liệt kê.\n\nC. Hãy giữ giọng thư giãn và thảo luận bấ t cứ điề u gì người tham gia cuộc phỏng vấ n cảm\nthấ y thích hợp.\n\nD. Hãy giữ giọng chuyên nghiệp và đừng bao giờ nhắ c đế n cuộc phỏng vấ n\n\nThủ tục.\n\nĐáp án trên ảnh: A"
     },
-    "277": {
+    "282": {
       "sourceSlide": 282,
       "text": "Câu 8\n\nBạn nên viế t một lưu ý mới (sau khi thu thập dữ liệu là\n\nhoàn tấ t) trong việc xây dựng một bức tường liên kế t?\n\nA. Một bản tóm tắ t về kiế n thức trong cụm liên quan.\n\nB. Chính tả hoặc sửa ngữ pháp cho ghi chú tương thích.\n\nC. Một câu hỏi mới để hỏi trong tương lai người dùng cầ n đánh giá.\n\nD. Một bảng xế p hạng của các ghi chú hòa hợp trong các liên hệ\n\ncụm lại.\n\nĐáp án trên ảnh: A"
     },
-    "278": {
+    "283": {
       "sourceSlide": 283,
       "text": "Bạn nên làm gì khi tạo ra những cụm trong một bức tường liên kế t?\n\nA. Tránh những lỗi lầ m, vì một khi đã hình thành một cụm, nó không thể bị hủy bỏ\n\nB. Tạo ra các cụm có hơn bảy nố t liên quan.\n\nC. Đặt tấ t cả các ghi chú sử dụng cùng một từ trong một cụm.\n\nD. Hãy sẵ n sàng di chuyển ghi chú và tái tạo nhóm.\n\nĐáp án trên ảnh: D"
     },
-    "279": {
+    "284": {
       "sourceSlide": 284,
       "text": "Anh nên làm gì trong quá trình suy nghĩ?\n\nA. Hãy để những người tham gia nghe những gì bạn đang suy nghĩ trong khi bạn quan sát họ\n\nB. Hãy thúc giục người dùng truyề n đạt tư tưởng của họ một cách lớn tiế ng bằ ng những câu\nhỏi ngắ n.\n\nC. Hãy trả lời những người tham gia bằ ng cách cho biế t những gì họ nói là đúng hay sai.\n\nD. Ngồ i yên và quan sát, ngay cả khi người tham gia không nói gì\n\nỞ Ri id bh eZ be bh ish ee ish Bhs med ee mb IA\n\nĐáp án trên ảnh: B"
     },
-    "280": {
+    "285": {
       "sourceSlide": 285,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "281": {
+    "286": {
       "sourceSlide": 286,
       "text": "Điề u nào sau đây là một thực hành tố t nhấ t để viế t một câu hỏi khảo sát mở?\n\nA. Hỏi nhiề u câu hỏi trong cùng một mục\n\nB. Cung cấ p một kế t quả câu hỏi mơ hồ\n\nC. Dùng các thăm dò không gợi ý\n\nD. Buộc người đáp ứng phải chọn trong danh sách\n\nĐáp án trên ảnh: C"
     },
-    "282": {
+    "287": {
       "sourceSlide": 287,
       "text": "Điề u nào dưới đây là đặc điểm của một câu hỏi phỏng vấ n hay trong nghiên cứu UX?\n\nA. Dẫ n người tham dự đế n một câu trả lời cụ thể\n\nB. Đang mở để khuyế n khích các câu trả lời chi tiế t\n\nC. Trở nên phức tạp và kỹ thuật\n\nD. Hỏi có hay không\n\nĐáp án trên ảnh: B"
     },
-    "283": {
+    "288": {
       "sourceSlide": 288,
       "text": "Điề u sau đây là lý do tại sao bạn có thể sử dụng không-\n\nMẫ u xác suấ t thay vì mẫ u xác suấ t?\n\nA. Có khả năng đại diện cho dân số tố t hơn.\n\nB. Chấ t lượng dữ liệu\n\nC. Chi phí\n\nD. Khả năng nhận thêm phản hồ i\n\n© năm 2006- 2007 của © năm 2006 của tôi.\n\nĐáp án trên ảnh: C"
     },
-    "284": {
+    "289": {
       "sourceSlide": 289,
       "text": "Câu 9\n\nBạn nên tránh điề u nào sau đây khi viế t sự liên kế t\n\nghi chép?\n\nA. Hãy tự làm cho mỗi nố t có thể hiểu được.\n\nB. Cụ thể vào.\n\nC. Nhắ m vào một ghi chú đồ ng nhấ t mỗi phút của cuộc phỏng vấ n.\n\nD. Giải thích chi tiế t và tỉ mỉ.\n\nĐáp án trên ảnh: D"
     },
-    "285": {
+    "290": {
       "sourceSlide": 290,
       "text": "Câu 2\n\nTrong số những loại đầ u vào đầ u vào người dùng sau đây là gì?\n\nA. GPS\n\nB. Trường văn bản nơi người dùng gõ câu trả lời dạng tự do\n\nC. Name\n\nD. Nhập giọng nói, như đánh vầ n\n\nE. Mọi tùy chọn trong danh sách này ngoại trừ GPS\n\nĐáp án trên ảnh: E"
     },
-    "286": {
+    "291": {
       "sourceSlide": 291,
       "text": "Cách nào là tố t nhấ t để trả lời những câu hỏi nêu ra?\n\nA. Một nghiên cứu có tính chấ t như phỏng vấ n hoặc tập trung\n\nB. Nghiên cứu định lượng như khảo sát\n\nC. Nghiên cứu định lượng như kiểm tra A/B\n\nD. Một nghiên cứu có tính chấ t như là người dùng thử ra một nguyên mẫ u\n\nĐáp án trên ảnh: A"
     },
-    "287": {
+    "292": {
       "sourceSlide": 292,
       "text": "Trong những điề u sau đây là xem xét quan trọng nhấ t trong\n\nchọn loại câu hỏi nào cầ n sử dụng?\n\nA. Sự cấ u tạo dân số của bạn\n\nB. Loại phân tích bạn có kế hoạch thực hiện\n\nC. Kiểu mẫ u bạn đang sử dụng\n\nD. Chế độ khảo sát của bạn sẽ được chuyển vào\n\nĐáp án trên ảnh: B"
     },
-    "288": {
+    "293": {
       "sourceSlide": 293,
       "text": "Câu 5\n\nDưới đây là cách đúng đắ n để ghi chú?\n\nA. Để viế t chỉ các điểm then chố t trong cụm từ ngắ n.\n\nB. Để ghi lại những gì âm thanh chắ c chắ n sẽ không.\n\nC. Không có ai đúng cách để ghi chép.\n\nD. Để ghi lại những câu hỏi mà bạn muố n hỏi sau.\n\nĐáp án trên ảnh: C"
     },
-    "289": {
+    "294": {
       "sourceSlide": 294,
       "text": "Câu 9\n\nCâu hỏi nào trong những câu hỏi sau sẽ liên quan nhấ t đế n tiêu chuẩn UX của \"Sự khả thi\"?\n\nA. Người dùng hiện đang tìm kiế m sản phẩm hay dịch vụ như chúng tôi sẽ cung cấ p ở đâu?\n\nB. Người dùng có thích màu sắ c sáng hay mờ nhạt cho đồ họa trong phân loại sản phẩm này\nkhông?\n\nC. Người ta sẽ sẵ n sàng trả bao nhiêu cho sản phẩm hay dịch vụ mà chúng ta dự định sẽ cung\ncấ p?\n\nD. Có bao nhiêu phầ n trăm người ta thành công trong việc hoàn thành các công việc then chố t\nsử dụng sản phẩm?\n\nĐáp án trên ảnh: A"
     },
-    "290": {
+    "295": {
       "sourceSlide": 295,
       "text": "Câu 2\n\nCâu hỏi nào dưới đây không đúng về các câu hỏi sử dụng tiêu chuẩn như QUIS và PSSUQ?\n\nA. Mức độ đáng tin cậy được biế t đế n, cho phép bạn để đánh giá độ nhấ t quán của chúng trên\nhệ thố ng và nghiên cứu người tham gia\n\nB. Hầ u hế t đã được sử dụng trong nhiề u nghiên cứu, cho phép\n\nSo sánh qua hệ thố ng\n\nC. Một số trong số đó cho phép bạn \"gắ m vào\" các phầ n câu hỏi khác nhau để hỏi về các vấ n đề\nsử dụng cụ thể\n\nD. Chúng đắ t đế n nỗi chỉ được sử dụng trong những dự án lớn nhấ t, tài trợ cao nhấ t\n\nĐáp án trên ảnh: D"
     },
-    "291": {
+    "296": {
       "sourceSlide": 296,
       "text": "Câu 3\n\nLý do nào sau đây sẽ là lý do chính đáng để sử dụng phòng thí nghiệm có khả năng sử dụng\ncao với phòng kiểm soát riêng biệt và quan sát?\n\nA. Bạn sẽ cung cấ p một máy tính cho người tham gia sử dụng trong khi kiểm tra\n\nB. Bạn sẽ sử dụng các giao thức tư duy - thu nhỏ\n\nC. Anh đã lên kế hoạch để thực hiện một câu hỏi sau kỳ thi\n\nD. Bạn có kế hoạch để mời nhiề u người tham gia quan sát thử nghiệm\n\nphiên chạy\n\nĐáp án trên ảnh: D"
     },
-    "292": {
+    "297": {
       "sourceSlide": 297,
       "text": "Câu 7\n\nCái nào dưới đây không phải là đặc điểm của những nguyên mẫ u không trung thực?\n\nA. Chúng phải nhanh chóng tạo ra\n\nB. Chúng sẽ hỗ trợ cho chuỗi hành động cầ n thiế t để\n\nhoàn thành tác vụ\n\nC. Chúng phải thực tế .\n\nD. Chúng nên bao gồ m toàn bộ chức năng của hệ thố ng."
     },
-    "293": {
+    "298": {
       "sourceSlide": 298,
       "text": "Điề u nào sau đây là chính xác nhấ t?\n\nA. Các cuộc khảo sát diễn tả rộng về các nhóm, nhưng không đo lường chính xác.\n\nB. Các cuộc khảo sát phầ n lớn đã bị bỏ bê trong các nghiên cứu hiện đại\n\nbởi vì họ quá không chính xác.\n\nC. Không bao giờ nên kế t hợp các cuộc khảo sát với các loại khác\n\nPhương pháp.\n\nD. Các cuộc khảo sát rấ t giỏi trong việc đo lường kế t quả hành vi.\n\nĐáp án trên ảnh: A"
     },
-    "294": {
+    "299": {
       "sourceSlide": 299,
       "text": "Trong những kế t quả xã hội mong muố n nhấ t sau đây trong chế độ khảo sát có chữ viế t?\n\nA. Kế t quả có thể là thiên vị vì người ta muố n hòa hợp với người phỏng vấ n.\n\nB. Kế t quả có thể là thiên vị vì người phỏng vấ n sẽ tránh được những câu hỏi có thể gây lúng\ntúng.\n\nC. Kế t quả có thể là thiên vị bởi vì người bán ý thức ý chí\n\nCố gắ ng để được người phỏng vấ n chấ p nhận.\n\nD. Kế t quả có thể thiên vị vì một số người phỏng vấ n nhiề u hơn\n\ncó thể khiế n mọi người làm khảo sát.\n\nĐáp án trên ảnh: C"
     },
-    "295": {
+    "300": {
       "sourceSlide": 300,
       "text": "Trong những kế t quả xã hội mong muố n nhấ t sau đây trong chế độ khảo sát có chữ viế t?\n\nA. Kế t quả có thể là thiên vị vì người ta muố n hòa hợp với người phỏng vấ n.\n\nB. Kế t quả có thể là thiên vị vì người phỏng vấ n sẽ tránh được những câu hỏi có thể gây lúng\ntúng.\n\nC. Kế t quả có thể thiên vị vì một số người phỏng vấ n có nhiề u khả năng để người ta khảo sát\nhơn.\n\nD. Kế t quả có thể là thiên vị bởi vì người bán ý thức ý chí\n\nCố gắ ng để được người phỏng vấ n chấ p nhận.\n\nĐáp án trên ảnh: D"
     },
-    "296": {
+    "301": {
       "sourceSlide": 301,
       "text": "Trong những câu sau đây, câu nào đúng nhấ t về cách mọi người nhớ mọi thứ?\n\nA. Mọi người nhớ rõ hành vi của họ trong quá khứ đủ để trả lời chính xác về các cuộc khảo\nsát.\n\nB. Trí nhớ có thể được hướng dẫ n trở lại chính xác qua những lời nhắ c nhở cẩn thận.\n\nC. Trí nhớ phai mờ theo thời gian, nhưng mọi người đề u giỏi\n\nHãy nhớ lại những hành động thông thường.\n\nD. Trí nhớ phai mờ theo thời gian, và thường không bắ t máy\n\nhành động.\n\nĐáp án trên ảnh: D"
     },
-    "297": {
+    "302": {
       "sourceSlide": 302,
       "text": "Trong số những câu hỏi sau đây, câu nào được miêu tả là gố c rễ của câu hỏi?\n\nA. Đó là hướng dẫ n tùy chọn để trả lời câu hỏi.\n\nB. Nó là tập hợp các phản ứng mà một người trả lời có thể cho.\n\nC. Đó là câu hỏi để vận hành khái niệm về sự quan tâm và thúc đẩy câu trả lời.\n\nD. Đó là một chuỗi các câu hỏi được sử dụng cùng nhau để tạo thành một quy mô.\n\nĐáp án trên ảnh: C"
     },
-    "298": {
+    "303": {
       "sourceSlide": 303,
       "text": "Những ví dụ nào về nhân cách có thể hiệu quả hơn\n\nhướng dẫ n một giải pháp thiế t kế ?\n\nA. Số 2 bởi vì nó bao gồ m thông tin dân số liên quan,\n\nĐộng lực và nhu cầ u liên quan đế n vấ n đề thiế t kế , và đặc điểm có thể ép buộc cá nhân sử\ndụng một hệ thố ng.\n\nB. # 1 bởi vì có nhiề u nhân cách hơn và họ ở trong hình thức đoạn văn\n\nC. # 1 bởi vì bức ảnh ở số 2 đang làm phân tâm\n\nĐáp án trên ảnh: A"
     },
-    "299": {
+    "304": {
       "sourceSlide": 304,
       "text": "Nguyên mẫ u nào dưới đây có thể giúp các nhà thiế t kế kiểm tra?\n\nA. Khái niệm về thiế t kế tổng thể\n\nB. Chức năng của các thành phầ n khác nhau của hệ thố ng\n\nC. Bố trí màn hình\n\nD. Người dùng tương tác\n\nE. Tấ t cả những người khác\n\nĐáp án trên ảnh: E"
     },
-    "300": {
+    "305": {
       "sourceSlide": 305,
       "text": "SS nào trong số những lời miêu tả tố t nhấ t sau đây cho biế t tại sao bạn có thể chọn một bảng\nđiề u khiển cho những người tuyển dụng?\n\nA. Để giảm chi phí tuyển dụng\n\nB. Để chắ c chắ n bạn có được những người có kinh nghiệm trong việc trả lời các cuộc khảo sát\n\nC. Để tăng chấ t lượng\n\nD. Để tránh có một mẫ u tiện lợi\n\nĐáp án trên ảnh: A"
     },
-    "301": {
+    "306": {
       "sourceSlide": 306,
       "text": "Cái nào sau đây đại diện cho tình trạng của hệ thố ng:\n\nA. Thông tin về vị trí hiện thời của người dùng\n\nB. Thông tin hồ sơ người dùng\n\nC. Quy tắ c cho việc cung cấ p thông tin phản hồ i cho người dùng\n\nD. Giá trị hiện tại của mọi đầ u vào và biế n hệ thố ng, và quy tắ c để hoạt động trên những giá\ntrị đó\n\nĐáp án trên ảnh: D"
     },
-    "302": {
+    "307": {
       "sourceSlide": 307,
       "text": "tiế n trình trả lời 1s của bạn\n\nTrong những phương pháp nghiên cứu dưới đây, phương pháp nào có thể áp dụng trong việc\nnghiên cứu hình thức?\n\nPhỏng vấ n\n\nQuan sát\n\nHỏi bạn bè và người thân trong gia đình về những nhóm thiế t kế tham gia\n\nTấ t cả những người khác\n\nKhông ai trong số những người khác\n\nĐáp án trên ảnh: E"
     },
-    "303": {
+    "308": {
       "sourceSlide": 308,
       "text": "Công việc nào sau đây đại diện cho loại công việc liên quan đế n việc nghiên cứu về định\nlượng?\n\nA. Điề u khiển phỏng vấ n về cách người ta sử dụng bảng tính nâng cao\n\nB. Phân tích dữ liệu thố ng kê về việc viế ng thăm Amazon\n\nC. Viế t phầ n mề m để phân loại những người dùng trên Facebook\n\nD. Chạy một thử nghiệm thử nghiệm để xem nế u người dùng như Google với quảng cáo băng\ncờ\n\nĐáp án trên ảnh: A"
     },
-    "304": {
+    "309": {
       "sourceSlide": 309,
       "text": "Trong số những câu hỏi sau đây, câu nào được miêu tả là gố c rễ của câu hỏi?\n\nA. Đó là hướng dẫ n tùy chọn để trả lời câu hỏi.\n\nB. Nó là tập hợp các phản ứng mà một người trả lời có thể cho.\n\nC. Đó là câu hỏi có tác động đế n khái niệm về sự chú ý và thúc đẩy người ta hưởng ứng.\n\nD. Đó là một chuỗi các câu hỏi được sử dụng cùng nhau để hình thành một quy mô\n\nĐáp án trên ảnh: C"
     },
-    "305": {
+    "310": {
       "sourceSlide": 310,
       "text": "Câu hỏi nào sau đây là một câu hỏi mở để hỏi trong một cuộc phỏng vấ n bán kế t cấ u?\n\nA. Anh dùng thiế t bị GPS bao nhiêu lầ n một tuầ n?\n\nB. Anh có thể kể cho tôi nghe về khoảng thời gian gầ n đây nhấ t khi anh dùng thiế t bị GPS\nkhông?\n\nC. Có phải giao diện GPS không được thiế t kế kỹ?\n\nD. Tại sao anh không sử dụng các nét đặc trưng trên thiế t bị GPS của anh?\n\nĐáp án trên ảnh: B"
     },
-    "306": {
+    "311": {
       "sourceSlide": 311,
       "text": "Ví dụ nào sau đây là một ví dụ về việc lấ y mẫ u huyế t thanh?\n\nA. Yêu cầ u các bạn nữ trả lời một cuộc khảo sát qua Facebook và Twitter\n\nB. Hỏi những người dùng xe bán đồ của trang web cảm thấ y thế nào về kinh nghiệm đó\n\nC. Gửi thư điện tử cho những nhân viên đã bắ t đầ u tại công ty năm nay dựa trên danh sách do\nHR cung cấ p\n\nD. Yêu cầ u một nhóm người trả lời để tiế p tục cuộc thăm dò mời họ đế n với mạng xã hội\n\nĐáp án trên ảnh: B"
     },
-    "307": {
+    "312": {
       "sourceSlide": 312,
       "text": "Câu nào sau đây chính xác nhấ t?\n\nA. Lỗi có thể được giảm bằ ng cách thiế t kế khảo sát cũng như có thể trong hạn chế tài nguyên\n\nB. Lỗi nên được giảm xuố ng zero trước khi khởi động một khảo sát\n\nC. Không thể ảnh hưởng đế n sai lầ m bằ ng cách này hay cách khác.\n\nD. Không bao giờ nên tin những cuộc khảo sát vì chúng liên quan đế n bao nhiêu lỗi lầ m\n\nĐáp án trên ảnh: A"
     },
-    "308": {
+    "313": {
       "sourceSlide": 313,
       "text": "Điề u nào sau đây là chính xác nhấ t?\n\nA. Các cuộc khảo sát diễn tả rộng các nhóm, nhưng không đo lường chính xác\n\nB. Các cuộc khảo sát phầ n lớn đã bị bỏ rơi trong các nghiên cứu hiện đại vì chúng quá không\nchính xác.\n\nC. Không bao giờ nên kế t hợp các cuộc khảo sát với những phương pháp khác.\n\nD. Các cuộc khảo sát rấ t giỏi trong việc đo lường kế t quả hành vi\n\nĐáp án trên ảnh: A"
     },
-    "309": {
+    "314": {
       "sourceSlide": 314,
       "text": "Những câu hỏi nào được giải đáp tố t nhấ t bởi một phương pháp nghiên cứu định tính?\n\nA. Tỷ lệ nào của Gatget X người dùng yêu mế n tính năng Y?\n\nB. Những cách khác nhau nào mà Gatget X làm người dùng thấ t vọng?\n\nC. Tổng doanh thu sẽ thay đổi như thế nào nế u giá của Gatget X giảm xuố ng 10%?\n\nD. Liệu Gatget X có khuynh hướng gia tăng tai nạn giao thông giữa các người dùng không?\n\nĐáp án trên ảnh: B"
     },
-    "310": {
+    "315": {
       "sourceSlide": 315,
       "text": "Câu hỏi nào dưới đây là một câu hỏi BD để hỏi trong khi người dùng cầ n phỏng vấ n?\n\nA. Bạn có thể cho tôi biế t về một thời gian gầ n đây khi bạn dùng “không dùng kỹ thuật này\nkhông?\n\nB. Hãy cho tôi biế t thêm -- bố i cảnh khi bạn dùng “không có chi tiế t?\n\nC. Bạn muố n có chức năng nào để hoàn thành công việc này?\n\nD. Có phải vì bạn không biế t gì về tính năng “không thể hoàn thành nhiệm vụ?\n\nĐáp án trên ảnh: D"
     },
-    "311": {
+    "316": {
       "sourceSlide": 316,
       "text": "Câu hỏi nào dưới đây là câu hỏi có kính hiển vi nhấ t cho một người dùng nhỏ cầ n dự án đánh\ngiá?\n\nA. Những loại vấ n đề mà người dùng phải đố i mặt khi sử dụng tính năng kiểm tra chính tả\ncủa Microsoft Word?\n\nB. Những loại vấ n đề mà người dùng phải đố i mặt khi sử dụng các sản phẩm Microsoft?\n\nC. Những loại vấ n đề mà người dùng phải đố i mặt khi sử dụng Microsoft Word?\n\nD. Những loại vấ n đề mà người dùng phải đố i mặt khi sửa lỗi chính tả được nhận diện bởi\ntính năng kiểm tra chính tả của Microsoft Word?\n\nĐáp án trên ảnh: D"
     },
-    "312": {
+    "317": {
       "sourceSlide": 317,
       "text": "Ví dụ nào sau đây là một cách sử dụng tố t của một câu hỏi sau cuộc kiểm tra?\n\nA. Hỏi những câu hỏi mở nơi người tham gia có thể đưa ra bấ t kỳ câu trả lời đế n với tâm trí\n\nB. Hỏi những câu hỏi tiế p theo để hiểu tại sao những người tham gia đưa ra câu trả lời mà họ\nđã làm\n\nC. Kế t hợp các biện pháp định lượng của phản ứng chủ quan đố i với việc sử dụng một hệ\nthố ng\n\nD. Xác định thời gian cầ n thiế t người tham gia để hoàn thành một công việc\n\nĐáp án trên ảnh: C"
     },
-    "313": {
+    "318": {
       "sourceSlide": 318,
       "text": "Định nghĩa tố t nhấ t của một mẫ u xác suấ t là gì?\n\nA. Hầ u hế t mọi thành viên trong dân số bạn đề u có cơ hội được chọn để tham khảo\n\nB. Chỉ những người có thể sẽ trả lời cuộc khảo sát được lấ y mẫ u từ dân số\n\nC. Mỗi thành viên trong số các bạn đề u có cơ hội được chọn để tham khảo\n\nD. Bạn mời mọi thành viên trong dân chúng tham gia khảo sát\n\nĐáp án trên ảnh: C"
     },
-    "314": {
+    "319": {
       "sourceSlide": 319,
       "text": "Trong những kế t quả xã hội mong muố n nhấ t sau đây trong chế độ khảo sát có chữ viế t?\n\nA. Kế t quả có thể là thiên vị bởi vì mọi người muố n được chấ p nhận với một người phỏng vấ n\n\nB. Kế t quả có thể là thiên vị vì người phỏng vấ n sẽ tránh được những câu hỏi có thể gây lúng\ntúng.\n\nC. Kế t quả có thể là thiên vị bởi vì người bán ý thức sẽ cố gắ ng để được chấ p nhận đố i với\nngười phỏng vấ n.\n\nD. Kế t quả có thể được thiên vị bởi vì một số người phỏng vấ n có nhiề u khả năng để làm cho\nmọi người để làm khảo sát\n\nĐáp án trên ảnh: C"
     },
-    "315": {
+    "320": {
       "sourceSlide": 320,
       "text": "một trong những cách tố t nhấ t sau đây miêu tả vai trò của người tham gia thử nghiệm người\ndùng là gì?\n\nA. Họ đang được đánh giá để xem họ có đủ khả năng sử dụng các thử nghiệm hệ thố ng\n\nB. Một khi đã đồ ng ý tham gia, họ có bổn phận phải hoàn thành mọi nhiệm vụ và trả lời mọi\ncâu hỏi, bấ t kể sự khó chịu của họ\n\nC. Họ là đố i tác với các nhà nghiên cứu thực hiện bài kiểm tra, làm việc cùng nhau để tìm\nnhững thiế u sót trong thiế t kế hệ thố ng\n\nD. Họ nên tiế p tục không biế t các mục tiêu của bài kiểm tra, để họ có thể cung cấ p cho nhiề u\nphản hồ i sáng tạo hơn và các đề nghị thiế t kế\n\nĐáp án trên ảnh: C"
     },
-    "316": {
+    "321": {
       "sourceSlide": 321,
       "text": "Đặc điểm nào ít quan trọng nhấ t khi chọn địa điểm tổ chức buổi thử nghiệm với người dùng?\n\nA. Không bị phân tâm\n\nB. Đủ yên tĩnh để người tham gia tập trung\n\nC. Được dành riêng cho việc thử nghiệm khả năng sử dụng\n\nD. Dùng cho các hoạt động khác nhau ngoài thử nghiệm\n\nĐáp án trên ảnh: C"
     },
-    "317": {
+    "322": {
       "sourceSlide": 322,
       "text": "Câu hỏi nào có thể được trả lời bởi một dàn dây?\n\nA. Phản hồ i âm thanh có thích hợp không?\n\nB. Người dùng có nên nhận tin nhắ n cấ p tiế n không?\n\nC. Làm thế nào để tạo ra báo cáo hiệu quả?\n\nD. Hệ thố ng có lưu tập tin theo định dạng đúng không?\n\nĐáp án trên ảnh: B"
     },
-    "318": {
+    "323": {
       "sourceSlide": 323,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "319": {
+    "324": {
       "sourceSlide": 324,
       "text": "Câu 10\n\nLàm sao anh đế n được hội trường Carnegie?\n\nA. Luyện tập, luyện tập, luyện tập!\n\nB. Xuố ng 3 dãy nhà và rẽ phải.\n\nC. Mua vé trực tuyế n đi.\n\nD. Dùng thiế t bị GPS.\n\nĐáp án trên ảnh: A"
     },
-    "320": {
+    "325": {
       "sourceSlide": 325,
       "text": "Có bao nhiêu nhân cách mà nhà thiế t kế nên tạo ra cho một dự án thiế t kế ?\n\nA. Thường chỉ cầ n một hoặc hai người là đủ\n\nB. Bao nhiêu nhân cách cũng cầ n có để đại diện cho mọi thứ mà các nhà thiế t kế đã học được\ntrong công việc định hình\n\nC. Số lượng người nên phù hợp với số lớp người dùng mục tiêu mà các nhà thiế t kế đã xác\nđịnh trong công việc định hình\n\nD. Càng nhân cách càng tố t\n\nE. Ba đế n bố n nhân vật thường là một vị trí dễ thương\n\nĐáp án trên ảnh: C"
     },
-    "321": {
+    "326": {
       "sourceSlide": 326,
       "text": "Câu 9\n\nKhi sử dụng các câu hỏi để thu thập đặc điểm, hành vi, và các dữ liệu cơ bản về những người\ntham gia thử nghiệm của bạn, tố t nhấ t là:\n\nA. Hãy hỏi tấ t cả những câu hỏi mà bạn có thể nghĩ đế n, bởi vì bạn không bao giờ biế t điề u gì\nsẽ có ích.\n\nB. Đừng hỏi gì cả, vì nó sẽ làm cho người tham gia bị phân tâm khỏi bài kiểm tra và khó chịu.\n\nC. Tập trung vào việc thu thập dữ liệu có thể giúp giải thích sự khác biệt trong kế t quả nhiệm\nvụ.\n\nD. Tập trung vào việc làm cho người dùng đánh giá chấ t lượng của hệ thố ng của bạn trên một\nthang 5 điểm.\n\nĐáp án trên ảnh: C"
     },
-    "322": {
+    "327": {
       "sourceSlide": 327,
       "text": "Khi thiế t kế tập hợp các công việc bạn sẽ sử dụng trong một bài kiểm tra, đó là một ý tưởng\ntố t để\n\nA. Ra lệnh cho họ từ khó khăn nhấ t để dễ dàng nhấ t, để có được những điề u khó khăn ra khỏi\ncon đường\n\nB. Ra lệnh cho họ từ dễ dàng nhấ t đế n khó khăn nhấ t, để những người tham gia của bạn cảm\nthấ y thoải mái hơn\n\nC. Yêu cầ u những người tham gia thực hiện một số nhiệm vụ tương tự hế t nhiệm vụ này đế n\nnhiệm vụ khác, để đảm bảo rằ ng họ thực hiện một cách nhấ t quán\n\nD. Kiểm tra kỹ càng mọi đường dẫ n khả thi mà người dùng có thể đi qua giao diện, ngay cả\nkhi nó có nghĩa là thử nghiệm với hàng tá người dùng\n\nĐáp án trên ảnh: B"
     },
-    "323": {
+    "328": {
       "sourceSlide": 328,
       "text": "Tại sao việc có người hỗ trợ cho một phiên họp động não là quan trọng?\n\nA. Để đảm bảo rằ ng mọi người không đi quá nhiề u tuyế n đường\n\nB. Để thông báo khi người tham gia phiên chạy cảm thấ y bị mắ c kẹt hoặc đã đạt một kế t thúc\nchế t, và để chuyển hướng phiên chạy bằ ng cách đưa ra một chủ đề mới cho động não bộ\n\nC. Để kiểm tra tỉ lệ các ý tưởng\n\nD. Để cờ nế u người tham gia kế t thúc lặn quá sâu vào một ý tưởng duy nhấ t\n\nE. Tấ t cả những người khác\n\nĐáp án trên ảnh: E"
     },
-    "324": {
+    "329": {
       "sourceSlide": 329,
       "text": "Tại sao yêu cầ u những người tham gia công bố khi họ tin rằ ng họ đã hoàn thành một nhiệm\nvụ là quan trọng?\n\nA. Nế u không sẽ không có cách nào để biế t họ đã hoàn thành chưa.\n\nB. Cho phép người điề u khiển công việc “làm xong việc là cho người tham gia biế t nhiề u thông\ntin hơn là họ có thể làm nế u thực hiện nhiệm vụ bên ngoài môi trường thử nghiệm\n\nC. Nói “Tôi làm xong rồ i ” cho người tham dự cảm giác thành công\n\nD. Nó cho phép chế độ chú ý ít hơn đế n nhiệm vụ hiện tại và bắ t đầ u chuẩn bị cho một nhiệm\nvụ tiế p theo\n\nĐáp án trên ảnh: B"
     },
-    "325": {
+    "330": {
       "sourceSlide": 330,
       "text": "Tại sao ý tưởng nhấ n mạnh tố c độ của thế hệ ý tưởng?\n\nA. Bởi vì những ý tưởng đầ u tiên xuấ t hiện trong đầ u thường là những ý tưởng tố t nhấ t\n\nB. Bởi vì chấ t lượng của các ý tưởng ban đầ u không quan trọng kể từ khi một giải pháp thiế t\nkế nhận được lặp lại một cách tinh tế nhiề u lầ n anyway\n\nC. Bởi vì các nhà thiế t kế thường làm việc theo lịch trình chặt chẽ\n\nD. Bởi vì thế hệ ý tưởng nhanh chóng giúp các nhà thiế t kế tạo ra rấ t nhiề u ý tưởng\n\nĐáp án trên ảnh: D"
     },
-    "326": {
+    "331": {
       "sourceSlide": 331,
       "text": "Tại sao một nhà thiế t kế lại tạo ra những bảng kể chuyện trái ngược với việc viế t kịch bản?\n\nA. Để tố t hơn đại diện cho môi trường vật lý nơi mà công nghệ sẽ được sử dụng\n\nB. Để thể hiện tố t hơn mố i quan hệ giữa nhiề u người.\n\nC. Để hình dung rõ hơn kích thước hoặc các hạn chế vật lý của công nghệ và sử dụng của nó\n\nD. Tấ t cả những người khác\n\nĐáp án trên ảnh: D"
     },
-    "327": {
+    "332": {
       "sourceSlide": 332,
       "text": "Trang minh họa hoặc chữ chưa nhận diện được; xem ảnh gố c phía trên."
     },
-    "328": {
+    "333": {
       "sourceSlide": 333,
       "text": "Một phương pháp được đề nghị để ủng hộ “sự linh hoạt và hiệu quả của việc sử dụng\nphương pháp này là:\n\nA. Dùng bàn phím “cho phép gõ tắ t"
     },
-    "329": {
+    "334": {
       "sourceSlide": 334,
       "text": "Trong số những câu trả lời của những người tham gia phỏng vấ n có liên quan đế n câu hỏi\nphóng đại của bạn, bạn nên đặc biệt chú ý đế n điề u gì?\n\nA. Những câu trả lời xác nhận những gì bạn biế t.\n\nB. Những lời giải đáp đáng ngạc nhiên hay bấ t ngờ.\n\nC. Câu trả lời không có cảm xúc.\n\nD. Câu trả lời thể hiện sự thông minh của người tham gia.\n\nĐáp án trên ảnh: B"
     },
-    "330": {
+    "335": {
       "sourceSlide": 335,
       "text": "Câu 5\n\nTheo những khám phá của Nielsen, \"các tiêu chuẩn đạo đức\" là quan trọng để hỗ trợ trong\nthiế t kế giao diện người dùng bởi vì:\n\nA. Tiêu chuẩn nề n tảng luôn tố t hơn bấ t cứ thứ gì bạn có thể tự tạo ra\n\nB. Hỗ trợ các tiêu chuẩn cho phép người dùng để đòn bẩy \"schemas\" họ đã phát triển thông\nqua những kinh nghiệm trước đây với hệ thố ng tương tự\n\nC. Chủ nề n tảng có thể từ chố i cho phép hệ thố ng của bạn chạy trên nề n tảng của họ nế u bạn\nkhông tuân theo\n\nD. Bạn có thể sử dụng các thư viện mã đã tồ n tại trước, để tiế t kiệm thời gian phát triển\n\nĐáp án trên ảnh: B"
     },
-    "331": {
+    "336": {
       "sourceSlide": 336,
       "text": "Bởi vì một số người dùng học cách sử dụng một hệ thố ng thông qua phép thử và lỗi, nó là\nquan trọng để:\n\nA. cung cấ p tài liệu mở rộng để đảm bảo rằ ng người dùng luôn luôn làm điề u đúng\n\nB. ép người dùng phải trải qua đào tạo trước khi sử dụng một hệ thố ng để họ không làm\nhỏng bấ t cứ điề u gì C_ cung cấ p cho người dùng chỉ một tùy chọn tại một thời điểm để họ\nkhông thể làm cho lỗi\n\nD. hỗ trợ “không nhận được tin nhắ n và“ giúp người dùng hồ i phục sau những lỗi lầ m\n\nĐáp án trên ảnh: D"
     },
-    "332": {
+    "337": {
       "sourceSlide": 337,
       "text": "Điề u khiển một cuộc phỏng vấ n bán kế t cấ u thực sự là nhấ t nhấ t nhấ t nhấ t nhấ t nhấ t nhấ t là\ngiố ng như những hoạt động sau đây?\n\nA. gôn, bởi vì các sự kiện tiêu cực có thể ảnh hưởng đế n hiệu suấ t của bạn\n\nB. Lái xe, bởi vì bạn phải định hướng những tình huố ng đố i kháng.\n\nC. Chơi nhạc jazz, bởi vì sự ứng biế n là bắ t buộc.\n\nD. Chạy marathon, bởi vì nó là mệt mỏi\n\nĐáp án trên ảnh: C"
     },
-    "333": {
+    "338": {
       "sourceSlide": 338,
       "text": "Những nhà thiế t kế thường nói đế n khái niệm “không gian thiế t kế ”.\n\nA. Không gian vật lý (như một xưởng thiế t kế ) nơi mà các hoạt động thiế t kế diễn ra\n\nB. Không gian vào đó thiế t kế phải vừa với (v. d. kích cỡ của màn hình của điện thoại di động)\n\nC. Thuộc tính của khoảng trố ng (v. d., vị trí, hình dạng phòng) nơi mà thiế t kế sẽ được dùng\n\nD. Phạm vi của những cách thay thế mà một giải pháp thiế t kế có thể làm việc\n\nĐáp án trên ảnh: D"
     },
-    "334": {
+    "339": {
       "sourceSlide": 339,
       "text": "Tải về # 1 như .pdf và đọc đầ y đủ để trả lời các câu hỏi_BAR_và 2. Mục đích của thử nghiệm\nnày là:\n\nBài kiểm tra được thiế t kế để xác thực mục đích chính của dự án đó là: \"Việc ký một phương\npháp có giá cả hợp lý và dễ dàng để lưu trữ các tập tin bảo hiểm có liên quan đế n điện tử\ntrong khi nhớ rằ ng môi trường có một kế t nố i internet không ổn định và khách hàng không\nthể đợi đế n khi tấ t cả các tài liệu được tải lên\".\n\nMặc dù đây là một khởi đầ u tố t, sau khi đọc qua kế hoạch và kịch bản của người dùng, lựa\nchọn nào cung cấ p một mục tiêu cụ thể hơn?\n\nMục tiêu là để khám phá công cụ duyệt web hay Dropbox dễ dàng hơn cho người dùng cầ n\nthiế t quản lý tập tin\n\nA. Mục tiêu là để có được người dùng để giải thích chính xác những gì chính xác lý tưởng hệ\nthố ng của họ sẽ là để các nhà nghiên cứu có thể thiế t kế mà cho họ\n\nB. Mục tiêu là để hiểu cách làm việc hiện tại của người dùng\n\nC. Mục tiêu là để khám phá cho dù người dùng như cách đó\n\nMao O'S. Oe Ake ong ne OR Pot be ee dk dk ee SD\n\nĐáp án trên ảnh: A"
     },
-    "335": {
+    "340": {
       "sourceSlide": 340,
       "text": "Câu 9\n\nTừ một quan điểm có thể sử dụng được, điề u quan trọng là sử dụng một thiế t kế có tính chấ t\nhữu dụng và tố i thiểu bởi vì:\n\nA. Một thiế t kế làm hài lòng có thể tăng sự nhận thức thương hiệu, mà có thể tăng doanh thu\n\nB. Giảm sự lộn xộn và tổ chức thông tin làm cho mọi người dễ dàng tìm thấ y những gì họ\nđang tìm kiế m\n\nC. Một thiế t kế đơn giản hơn là hiệu quả chi phí để phát triển và duy trì\n\nD. Một thiế t kế xấ u xí sẽ kích thích người dùng để thực hiện lỗi trong mục đích, như một hình\nthức phản đố i\n\nĐáp án trên ảnh: B"
     },
-    "336": {
+    "341": {
       "sourceSlide": 341,
       "text": "Câu 8\n\nVì mục đích của khóa học này, câu hỏi nào dưới đây là câu hỏi có kính hiển vi nhấ t cho một\nngười dùng nhỏ cầ n dự án đánh giá?\n\nA. Làm thế nào công tắ c \"on/off\" của thiế t bị bạn đang sử dụng có thể được thiế t kế tố t hơn để\nthích ứng với người dùng?\n\nB. Làm thế nào cửa hàng tạp hóa địa phương có thể được thiế t kế tố t hơn để cung cấ p chỗ ở\ncho khách hàng?\n\nC. Làm thế nào mà thành phố / thị trấ n bạn số ng lại được thiế t kế tố t hơn để cung cấ p chỗ ở\ncho cư dân?\n\nD. Làm thế nào khách hàng xế p hàng tại bưu điện cục bộ là\n\nđược thiế t kế tố t hơn để cung cấ p cho khách hàng?\n\nĐáp án trên ảnh: D"
     },
-    "337": {
+    "342": {
       "sourceSlide": 342,
       "text": "Câu 9\n\nVì mục đích của khóa học này, câu hỏi nào dưới đây là câu hỏi có kính hiển vi nhấ t cho một\nngười dùng nhỏ cầ n dự án đánh giá?\n\nA. Người dùng cảm thấ y thế nào về MOOCs (hình ảnh mở trực tuyế n\n\ncác khóa học?\n\nB. Người dùng cảm thấ y thế nào về giao diện cho câu hỏi này trong bài kiểm tra này?\n\nC. Người dùng cảm thấ y thế nào về trang web nói chung?\n\nD. Người dùng cảm thấ y thế nào về giao diện của coursera cho bài kiểm tra?\n\nĐáp án trên ảnh: D"
     },
-    "338": {
+    "343": {
       "sourceSlide": 343,
       "text": "Câu 10\n\nĐố i với các mục đích của khóa học này, mà sau đây là\n\nCâu hỏi có kính hiển vi tố t nhấ t cho một người dùng nhỏ cầ n dự án đánh giá?\n\nA. Làm thế nào nề n kinh tế thế giới có thể được cải thiện cho con người?\n\nB. Những người tham gia khóa học này muố n gì ở nó?\n\nC. Làm sao hệ mặt trời có thể được thiế t kế tố t hơn cho những du khách ngoài hành tinh?\n\nD. Các tạo vật có tri giác mong đợi gì nơi vũ trụ?\n\nĐáp án trên ảnh: B"
     },
-    "339": {
+    "344": {
       "sourceSlide": 344,
       "text": "Cái vịnh đánh giá nói đế n cái nào sau đây?\n\nA. Khả năng hiểu đầ u ra của hệ thố ng (v. g., các đồ thị mà hệ thố ng trình bày người dùng)\n\nB. Khả năng của người dùng để biế t hệ thố ng có làm những gì người dùng đang cố gắ ng làm\n\nC. Khả năng của người dùng để đánh giá nế u hệ thố ng là một phù hợp tố t với nhu cầ u của\nmình / cô ấ y\n\nD. Sự khác biệt giữa đánh giá người dùng của một ứng dụng trong cửa hàng ứng dụng và chấ t\nlượng thực tế của ứng dụng.\n\nĐáp án trên ảnh: B"
     },
-    "340": {
+    "345": {
       "sourceSlide": 345,
       "text": "Vịnh hành quyế t nói về cái nào sau đây?\n\nA. Thời gian cầ n một ứng dụng để thực hiện một số nhiệm vụ tính toán mạnh mẽ, như chạy\nmột mô hình thố ng kê\n\nB. Sự khác biệt giữa kế t xuấ t mà hệ thố ng cung cấ p và kế t xuấ t người dùng muố n\n\nC. Sự khác biệt giữa những gì người dùng đang cố gắ ng để làm và những gì ông/cô ấ y có thể\nlàm bằ ng cách sử dụng giao diện của hệ thố ng\n\nD. Thời gian giữa lúc người dùng đưa ra một lệnh cho hệ thố ng và khi hệ thố ng thực hiện\nlệnh đó (v. d., chậm trả lời một nút bấ m)\n\nĐáp án trên ảnh: C"
     },
-    "341": {
+    "346": {
       "sourceSlide": 346,
       "text": "Câu 10\n\nTrong bố i cảnh của bài học này, chúng ta nên dùng sự nhấ t quán, tiêu chuẩn và ẩn dụ vì:\n\nA. con người sợ những thứ mới mẻ và khác biệt.\n\nB. Họ cho phép một thiế t kế lợi dụng bản tóm lược hiện có của người dùng.\n\nC. chúng thường được yêu cầ u bởi các tài liệu hướng dẫ n nề n tảng.\n\nD. vay ý tưởng từ người khác thì dễ hơn là nghĩ ra\n\ncủa riêng bạn.\n\nĐáp án trên ảnh: B"
     },
-    "342": {
+    "347": {
       "sourceSlide": 347,
       "text": "Đây có phải là một phạm vi tố t cho một thử nghiệm người dùng?\n\nA. Vâng, nó có người dùng kiểm tra các chức năng lõi của ứng dụng\n\nB. Không, một bài kiểm tra người dùng cầ n bao gồ m việc kiểm tra mỗi tác vụ trong ứng dụng\nđể cung cấ p dữ liệu có giá trị\n\nC. Không, một thử nghiệm người dùng phải tập trung vào chỉ một nhiệm vụ\n\nD. Không, một thử nghiệm người dùng cầ n để so sánh hai hệ thố ng khác nhau\n\nĐáp án trên ảnh: A"
     },
-    "343": {
+    "348": {
       "sourceSlide": 348,
       "text": "Câu 10\n\nTrong đoạn phim chiế u trên tường liên quan đế n lò nướng bánh, tại sao hai ghi chú liên quan\nđế n việc đố t cháy cuố i cùng lại bị tách biệt?\n\nA. Bởi vì \"bánh mì nướng\" và \"các ngón tay bị cháy\" được liên kế t với hai khái niệm khác nhau\nmà có tác dụng tố t hơn với các ghi chú khác.\n\nB. Bởi vì cụm thiên hà đó đã phát triển đế n hơn bảy ghi chú thân thuộc.\n\nC. Bởi vì họ có khoảng hai người tham gia phỏng vấ n khác nhau.\n\nD. Bởi vì \"bánh mì nướng\" có xu hướng xảy ra trước khi các ngón tay bị cháy.\n\nĐáp án trên ảnh: A"
     },
-    "344": {
+    "349": {
       "sourceSlide": 349,
       "text": "Sử dụng mã hệ thố ng khó hiểu hoặc hình ảnh không trực quan để đại diện cho các tính năng\nvà phản hồ i của hệ thố ng và/hoặc phản hồ i vi phạm điề u nào?\n\nA. Người dùng điề u khiển và tự do\n\nB. Khả năng bay và hiệu quả của việc sử dụng\n\nC. Thiế t kế gây mê và tố i thiểu\n\nD. Khớp giữa hệ thố ng và thế giới thực\n\nĐáp án trên ảnh: D"
     },
-    "345": {
+    "350": {
       "sourceSlide": 350,
       "text": "Nhân vật đại diện cho người dùng mục tiêu và do đó, chủ yế u là một quá trình chưng cấ t các\nphát hiện từ công việc hình thành. kịch bản bắ t đầ u di chuyển nhà thiế t kế đế n một giải pháp\nthiế t kế .\n\nA. Bằ ng cách hình dung kỹ thuật có thể giải quyế t nhu cầ u được xác định trong công việc hình\nthành\n\nB. Bằ ng cách liệt kê các tính năng của công nghệ đang được thiế t kế\n\nC. Bằ ng cách nghệ thuật đánh đổi các giải pháp thiế t kế khác nhau\n\nD. Bằ ng cách cung cấ p những câu chuyện mà có thể đưa vào quảng cáo cho sản phẩm đang\nđược thiế t kế\n\nĐáp án trên ảnh: A"
     },
-    "346": {
+    "351": {
       "sourceSlide": 351,
       "text": "Nhân cách bao gồ m nhiề u loại thông tin khác nhau, từ nhân khẩu học đế n động lực và văn hóa\nxã hội nên quyế t định thế nào về thông tin cầ n bao gồ m?\n\nA. Họ nên tập trung vào việc làm cho thông tin càng đầ y đủ càng tố t\n\nB. Họ nên tập trung vào những đặc tính đặc trưng của những người mà họ gặp trong nghiên\ncứu hình thái để làm cho cá nhân số ng động nhấ t có thể\n\nC. Họ nên tập trung chủ yế u vào thông tin nhân khẩu học; các loại thông tin khác là thứ yế u\n\nD. Họ nên tập trung vào thông tin mà đóng góp cho các nhu cầ u riêng biệt và các rào cản tiề m\nnăng để và động lực để sử dụng mà mỗi lớp người dùng mục tiêu có liên quan đế n công nghệ\nđang được phát triển\n\nĐáp án trên ảnh: D"
     },
-    "347": {
+    "352": {
       "sourceSlide": 352,
       "text": "Một số hình thức web phản hồ i ngay lập tức về giá trị của dữ liệu nhập vào một trường đơn\nmỗi khi người dùng kiểu một nhân vật.\n\nA. Nó có thể được sử dụng để điề u khiển người dùng để cung cấ p dữ liệu mà họ không có ý\nđịnh cung cấ p\n\nB. Nó khuyế n khích người dùng tìm kiế m trợ giúp và tài liệu để hiểu hệ thố ng hoạt động như\nthế nào\n\nC. Nó giúp ngăn chặn lỗi lầ m trước khi chúng xảy ra.\n\nD. Nó giữ cho người dùng tập trung vào công việc hiện tại hơn là bị phân tâm\n\nĐáp án trên ảnh: C"
     },
-    "348": {
+    "353": {
       "sourceSlide": 353,
       "text": "Quá trình thiế t kế có tính lặp đi lặp lại cao.\n\nTừ ý tưởng đế n khung vấ n đề\n\nTừ việc tạo ra các kịch bản và bảng câu chuyện đế n ý tưởng từ việc tạo ra các kịch bản và\nbảng câu chuyện đế n khung vấ n đề từ mẫ u ra ý tưởng\n\nTấ t cả những người khác\n\nnn mo Oo DB >\n\nKhông ai trong số những người khác\n\nĐáp án trên ảnh: E"
     },
-    "349": {
+    "354": {
       "sourceSlide": 354,
       "text": "Phương pháp mà bạn học được trong ngành chuyên môn này thường được gọi là “con người\nquan trọng.\n\nA. Bởi vì nó không thể áp dụng cho động vật.\n\nB. Bởi vì nó đòi hỏi sự rèn luyện tâm trí và tập trung để thực hiện tố t\n\nC. Vì nó tập trung vào nhu cầ u, sở thích và quan điểm của người dùng (hoặc người dùng tiề m\nnăng).\n\nD. Bởi vì nó chỉ tập trung vào người dùng và lờ đi môi trường của người dùng.\n\nĐáp án trên ảnh: C"
     },
-    "350": {
+    "355": {
       "sourceSlide": 355,
       "text": "Câu 9\n\nĐề nghị \"giữ lại danh sách tùy chọn ngắ n\" được đưa ra bởi vì:\n\nA. Danh sách ngắ n tải nhanh hơn trên trang web.\n\nB. Thiế t kế danh sách dài tùy chọn là lãng phí thời gian vì hầ u hế t người dùng sẽ chỉ chọn một\nhoặc hai trong số họ.\n\nC. Vì những giới hạn của bộ nhớ ngắ n hạn, người dùng sẽ quên những mục đầ u tiên khi họ có\nđược một danh sách dài.\n\nD. Danh sách dài hơn phạm vi xem hữu ích của người dùng, và họ không thể quét chúng một\ncách hiệu quả\n\nĐáp án trên ảnh: C"
     },
-    "351": {
+    "356": {
       "sourceSlide": 356,
       "text": "Câu 3\n\nPhương pháp mà bạn học được trong khóa học này thường được đánh dấ u là \"quan điểm con\nngười.\" Tại sao?\n\nA. Bởi vì nó không thể áp dụng cho động vật.\n\nB. Bởi vì nó đòi hỏi sự rèn luyện tâm trí và tập trung để thi hành tố t.\n\nC. Vì nó tập trung vào nhu cầ u, sở thích và quan điểm của người dùng (hoặc người dùng tiề m\nnăng).\n\nD. Bởi vì nó chỉ tập trung vào người dùng và bỏ qua\n\nmôi trường của người dùng.\n\nĐáp án trên ảnh: C"
     },
-    "352": {
+    "357": {
       "sourceSlide": 357,
       "text": "Bạn đang kiểm tra trang web Nomaza.com. tấ t cả các thí nghiệm tham gia của bạn sẽ sử dụng\ncùng một máy tính, nằ m trong phòng thí nghiệm người dùng của bạn. điề u nào trong những\nđiề u sau đây bạn không nên lo lắ ng khi chuẩn bị cho mỗi phiên kiểm tra?\n\nA. để đảm bảo bộ nhớ tạm trình duyệt được xoá để những người dùng sau này không thấ y\nđường dẫ n nào đã được thăm\n\nB. Xoá dữ liệu đã được tạo ra bởi người dùng trước đó để tấ t cả những người tham gia nhìn\nthấ y cùng một điề u kiện bắ t đầ u\n\nC. Kiểm tra máy tính xách tay của người tham gia để đảm bảo trình duyệt mặc định của họ có\nkhả năng hiển thị Nomaza.com\n\nD. Cung cấ p cho tấ t cả người tham gia cùng một tài khoản khả năng và phương pháp thanh\ntoán để đảm bảo sự nhấ t quán\n\nĐáp án trên ảnh: C"
     },
-    "353": {
+    "358": {
       "sourceSlide": 358,
       "text": "Câu 10\n\nNói về những cuộc phỏng vấ n có cấ u trúc, thì trò đùa của hội trường Carnegie về thực hành có\ný nghĩa gì?\n\nA. Phỏng vấ n là một trạng thái tinh thầ n.\n\nB. Địa điểm mà bạn tiế n hành một cuộc phỏng vấ n cũng quan trọng như chính cuộc phỏng\nvấ n.\n\nC. Giố ng như bấ t cứ kỹ năng nào, luyện tập là cầ n thiế t.\n\nD. Nhạc sĩ là những người phỏng vấ n giỏi.\n\nĐáp án trên ảnh: C"
     }
