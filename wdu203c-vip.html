@@ -56,6 +56,7 @@
         .range-exam-cancel { border: 1px solid #475569; background: transparent; color: #e2e8f0; }
         .range-exam-start { border: 1px solid #7651d5; background: #6532d2; color: #fff; }
         .range-exam-start:hover { background: #7547df; }
+        .eos-exam-count-field { width: 100%; max-width: 240px; }
 
         .header-section { text-align: center; padding: 20px 20px 40px; }
         .super-title { font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; text-transform: uppercase; letter-spacing: -1px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.2)); }
@@ -514,7 +515,7 @@
         <div class="top-bar">
             <a href="index.html" class="btn-glass"><i class="fa-solid fa-arrow-left"></i> Về trang chủ</a>
             <div class="top-actions">
-                <button id="btnExamMode" class="btn-glass btn-exam"><i class="fa-solid fa-file-signature"></i> <span>Thi Thử EOS (50 Câu)</span></button>
+                <button id="btnExamMode" class="btn-glass btn-exam"><i class="fa-solid fa-file-signature"></i> <span>Thi Thử EOS</span></button>
                 <button id="btnRangeExam" class="btn-glass btn-range-exam"><i class="fa-solid fa-list-ol"></i> <span>Thi Theo Khoảng Câu</span></button>
                 <button id="btnToggleQuiz" class="btn-glass btn-quiz"><i class="fa-solid fa-gamepad"></i> <span>Luyện Thi: TẮT</span></button>
                 <button id="btnMusic" class="btn-glass btn-music"><i class="fa-solid fa-music"></i> <span>Lo-Fi: TẮT</span></button>
@@ -593,6 +594,24 @@
             <div class="range-exam-actions">
                 <button type="button" class="range-exam-cancel" id="btnCloseRangeExam">Hủy</button>
                 <button type="button" class="range-exam-start" id="btnStartRangeExam"><i class="fa-solid fa-play"></i> Bắt đầu thi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cài đặt số câu cho đề thi EOS -->
+    <div class="range-exam-overlay" id="eosExamSetup" role="dialog" aria-modal="true" aria-labelledby="eosExamTitle">
+        <div class="range-exam-panel">
+            <h2 id="eosExamTitle"><i class="fa-solid fa-file-signature"></i> Thi thử EOS</h2>
+            <p class="range-exam-description">Chọn số lượng câu hỏi cho đề thi. Hệ thống sẽ lấy ngẫu nhiên các câu đã có đáp án chuẩn.</p>
+            <label class="range-exam-field eos-exam-count-field" for="eosExamQuestionCount">
+                Số câu muốn thi
+                <input type="number" id="eosExamQuestionCount" min="2" max="358" value="50" inputmode="numeric">
+            </label>
+            <p class="range-exam-preview" id="eosExamPreview" aria-live="polite">Đang kiểm tra số câu khả dụng...</p>
+            <p class="range-exam-hint">Có thể chọn từ 2 câu trở lên. Các câu chưa được khai báo đáp án sẽ tự động bỏ qua.</p>
+            <div class="range-exam-actions">
+                <button type="button" class="range-exam-cancel" id="btnCloseEosExam">Hủy</button>
+                <button type="button" class="range-exam-start" id="btnStartEosExam"><i class="fa-solid fa-play"></i> Bắt đầu thi</button>
             </div>
         </div>
     </div>
@@ -858,11 +877,12 @@
             });
         });
 
-        document.getElementById('btnExamMode').addEventListener('click', () => {
-            const validCount = getValidExamQuestions().length;
-            if (confirm(`Hệ thống sẽ chọn ngẫu nhiên tối đa 50 câu có đáp án chuẩn (${validCount} câu khả dụng). Bắt đầu thi thử EOS ngay chứ?`)) {
-                startExamSession();
-            }
+        document.getElementById('btnExamMode').addEventListener('click', openEosExamSetup);
+        document.getElementById('btnCloseEosExam').addEventListener('click', closeEosExamSetup);
+        document.getElementById('btnStartEosExam').addEventListener('click', startEosExamFromSetup);
+        document.getElementById('eosExamQuestionCount').addEventListener('input', updateEosExamPreview);
+        document.getElementById('eosExamSetup').addEventListener('click', (event) => {
+            if (event.target.id === 'eosExamSetup') closeEosExamSetup();
         });
 
         document.getElementById('btnRangeExam').addEventListener('click', openRangeExamSetup);
@@ -1474,6 +1494,7 @@
     let currentExamMode = 'eos';
     let currentRangeStart = 1;
     let currentRangeEnd = 50;
+    let currentEosQuestionCount = 50;
 
     function isValidAnswerKey(questionNumber) {
         const answer = ANSWERS_DATA[questionNumber];
@@ -1522,6 +1543,35 @@
         document.getElementById('rangeExamSetup').style.display = 'none';
     }
 
+    function openEosExamSetup() {
+        const validCount = getValidExamQuestions().length;
+        const questionInput = document.getElementById('eosExamQuestionCount');
+        questionInput.max = String(validCount);
+        questionInput.value = String(Math.min(currentEosQuestionCount, validCount));
+        document.getElementById('eosExamSetup').style.display = 'flex';
+        updateEosExamPreview();
+    }
+
+    function closeEosExamSetup() {
+        document.getElementById('eosExamSetup').style.display = 'none';
+    }
+
+    function updateEosExamPreview() {
+        const validCount = getValidExamQuestions().length;
+        const requestedCount = Number(document.getElementById('eosExamQuestionCount').value);
+        const preview = document.getElementById('eosExamPreview');
+        const input = document.getElementById('eosExamQuestionCount');
+
+        input.max = String(validCount);
+        if (!Number.isInteger(requestedCount) || requestedCount < 2) {
+            preview.textContent = 'Vui lòng chọn ít nhất 2 câu.';
+        } else if (requestedCount > validCount) {
+            preview.textContent = `Hiện chỉ có ${validCount} câu được khai báo đáp án chuẩn.`;
+        } else {
+            preview.textContent = `Đề thi sẽ có ${requestedCount} câu ngẫu nhiên trong ${validCount} câu khả dụng.`;
+        }
+    }
+
     function updateRangeExamPreview() {
         const startValue = Number(document.getElementById('rangeStartQuestion').value);
         const endValue = Number(document.getElementById('rangeEndQuestion').value);
@@ -1546,6 +1596,7 @@
 
         document.getElementById('mainHomeView').style.display = 'none';
         document.getElementById('rangeExamSetup').style.display = 'none';
+        document.getElementById('eosExamSetup').style.display = 'none';
         document.getElementById('resultModal').style.display = 'none';
         document.getElementById('fptExamScreen').style.display = 'flex';
 
@@ -1576,15 +1627,28 @@
         renderQuestionGrid();
     }
 
-    function startExamSession() {
+    function startExamSession(questionCount = currentEosQuestionCount) {
         const validList = getValidExamQuestions();
-        if (validList.length === 0) {
-            alert('Chưa có câu hỏi nào được khai báo đáp án để tạo đề thi.');
+        if (validList.length < 2) {
+            alert('Cần ít nhất 2 câu hỏi có đáp án chuẩn để tạo đề thi.');
+            return;
+        }
+
+        const requestedCount = Number(questionCount);
+        if (!Number.isInteger(requestedCount) || requestedCount < 2 || requestedCount > validList.length) {
+            alert(`Vui lòng chọn từ 2 đến ${validList.length} câu.`);
             return;
         }
 
         currentExamMode = 'eos';
-        launchExamSession(shuffleArray(validList).slice(0, Math.min(50, validList.length)));
+        currentEosQuestionCount = requestedCount;
+        closeEosExamSetup();
+        launchExamSession(shuffleArray(validList).slice(0, requestedCount));
+    }
+
+    function startEosExamFromSetup() {
+        const requestedCount = Number(document.getElementById('eosExamQuestionCount').value);
+        startExamSession(requestedCount);
     }
 
     function startRangeExamSession() {
@@ -1617,7 +1681,7 @@
             launchExamSession(shuffleArray(validList));
             return;
         }
-        startExamSession();
+        startExamSession(currentEosQuestionCount);
     }
 
     function exitExam() {
