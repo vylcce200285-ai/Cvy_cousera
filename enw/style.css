@@ -183,3 +183,34 @@ kbd { background:#273650; padding:1px 5px; border-radius:4px; }
   .form h3 { font-size:14px; }
   .form .btn.subtle { padding:4px; }
 }
+#drop {
+  width:100%; min-height:134px; display:flex; flex-direction:column; gap:5px; align-items:center; justify-content:center;
+  margin:9px 0 14px; padding:18px; background:linear-gradient(120deg,#0c213a,#0c192c);
+  color:#c1d4eb; border:1.5px dashed #3977ac; border-radius:14px; font-size:14px;
+}
+#drop:hover,#drop.over {background:#103654; border-color:var(--cyan);}
+#drop:disabled {opacity:.6}
+#drop > * {pointer-events:none}
+#drop u,#drop svg,.doc-link {color:var(--cyan)}
+#drop small {font-size:13px}
+#transfers {font-size:14px; margin:8px 0; overflow-wrap:anywhere; color:var(--green)}
+#transfers.warn,#publishError {color:#ffb091}
+#posted {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:0 0 18px; background:#0e302d; color:#85f4db}
+#posted .btn {margin-left:auto}
+.doc-row.uploaded {grid-template-columns:minmax(0,1fr) auto 38px; align-items:center}
+.doc-link {font-weight:600; font-size:14px}
+#diff {max-height:32vh; overflow-y:auto; text-align:left; padding:8px 16px 8px 28px; border:1px solid var(--line); border-radius:12px; background:#0a1220; overflow-wrap:anywhere}
+dialog .actions {margin-top:20px; justify-content:flex-end}
+.viewer.paper {aspect-ratio:auto; height:clamp(460px,72vh,900px)}
+.access {display:grid;place-items:center; padding:20px}
+.access .panel {width:min(490px,100%); padding:clamp(22px,5vw,42px); font-size:16px;}
+.access .brand {margin-bottom:36px}
+.access p {color:#b7c7dd;margin:12px 0 25px}
+.access h1 {font-size:26px}
+.access .btn {display:flex;width:100%;font-size:15px;margin-top:12px}
+@media(max-width:520px) {
+ .doc-row.uploaded {grid-template-columns:1fr 38px;}
+ .doc-link {grid-row:2}
+ .doc-row.uploaded .btn {grid-column:2;grid-row:1}
+ #posted .btn {margin:0}
+}

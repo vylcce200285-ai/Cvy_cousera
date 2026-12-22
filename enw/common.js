@@ -1,5 +1,12 @@
 export const $ = selector => document.querySelector(selector);
-export const draftKey = "sourcefe-enw-draft-v1";
+export const draftKey = "sourcefe-enw-draft-v2";
+const onPages = location.hostname === 'vylcce200285-ai.github.io';
+export const apiBase = onPages ? 'https://enw-source-fe-vy.b-o-l-6622.chatgpt.site/api/' : '/api/';
+export const courseURL = (id = '') => 'https://vylcce200285-ai.github.io/Cvy_cousera/enw.html' + (id ? '#' + id : '');
+export const filePattern = /^[a-f0-9-]{36}\.(pdf|docx|doc)$/;
+export function attachment(file) {
+  return apiBase + 'files/' + file;
+}
 export const storage = {
   read(key) {
     try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
@@ -99,6 +106,11 @@ export function resources(lesson) {
   const id = youtubeId(lesson.youtube);
   if (id) items.push({video:true, label:'Video', url:lesson.youtube, embed:'https://www.youtube-nocookie.com/embed/' + id});
   for (const doc of lesson.documents) {
+    if (filePattern.test(doc.file || '')) {
+      const url = attachment(doc.file);
+      items.push({label:doc.name, url, file:doc.file, embed:doc.file.endsWith('.pdf') ? url : undefined});
+      continue;
+    }
     const u = urlOf(doc.url);
     if (u) items.push({label:doc.name.trim() || 'Tài liệu ' + (items.length + 1 - Number(!!id)), url:u.href, embed:docPreview(u.href)});
   }
@@ -122,17 +134,20 @@ export function valid(data) {
 export async function boot(start) {
   document.querySelectorAll('[data-icon]').forEach(el => el.replaceWith(icon(el.dataset.icon)));
   try {
-    const response = await fetch('./enw/course.json', {cache:'no-cache'});
+    const response = await fetch(apiBase+'course', {cache:'no-store', signal:AbortSignal.timeout(12000)});
     if (!response.ok) throw Error('HTTP ' + response.status);
-    const course = await response.json();
+    const {course, version} = await response.json();
     if (!valid(course)) throw Error('Invalid course data');
     const draft = storage.read(draftKey);
-    await start(course, valid(draft?.course) ? draft : null);
+    await start(course, valid(draft?.course) ? draft : null, version);
     $('#loading').hidden = true;
     $('main').hidden = false;
   } catch (error) {
     console.error(error);
-    $('#loading').textContent = 'Chưa tải được danh sách bài. Hãy tải lại trang hoặc kiểm tra tệp enw/course.json.';
+    $('#loading').textContent = 'Chưa tải được khóa học. ';
+    const retry = element('a','',onPages ? 'Mở trang học ENW trực tiếp' : 'Tải lại trang');
+    retry.href = onPages ? 'https://enw-source-fe-vy.b-o-l-6622.chatgpt.site/enw.html'+location.hash : location.href;
+    $('#loading').append(retry);
   }
 }
 
@@ -249,5 +264,5 @@ export function mount(course, {initial, show, isDone, toggle}) {
   $('#next').onclick = () => select(entries[current.index+1], true);
   const go = id => select(entries.find(e => e.lesson.id === id) || entries[0]);
   go(initial);
-  return {go,refresh};
+  return {go,refresh,refreshAll:()=>entries.forEach(refresh)};
 }

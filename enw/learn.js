@@ -1,4 +1,4 @@
-import { $, boot, storage, mount, resources, element, icon, notify } from './common.js';
+import { $, boot, storage, mount, resources, element, icon, notify } from './common.js?v=2';
 
 const progressKey = 'sourcefe-enw-progress-v1';
 const preview = new URLSearchParams(location.search).get('preview') === '1';
@@ -7,7 +7,11 @@ const links = $('#resources');
 
 function outside(item) {
   const a = element('a','btn',item.video ? 'Mở YouTube' : 'Mở tài liệu');
-  a.href = item.url;
+  if (item.file) {
+    a.textContent = 'Tải xuống';
+    a.href = item.url + '?download=1';
+    a.download = item.label;
+  } else a.href = item.url;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
   a.append(icon('external'));
@@ -19,6 +23,7 @@ function showMedia(lesson) {
   links.replaceChildren();
   viewer.replaceChildren();
   links.hidden = !items.length;
+  viewer.classList.remove('paper');
   if (!items.length) {
     const box = element('div','placeholder');
     box.append(element('div','illustration'),element('h3','',lesson.type === 'video' ?
@@ -39,6 +44,7 @@ function showMedia(lesson) {
     viewer.replaceChildren();
     buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(items[i] === item)));
     links.replaceChildren(tabs,outside(item));
+    viewer.classList.toggle('paper',Boolean(item.file && item.embed));
     if (item.embed) {
       const frame = element('iframe');
       frame.title = lesson.title + ' · ' + item.label;
@@ -49,7 +55,9 @@ function showMedia(lesson) {
       viewer.append(frame);
     } else {
       const box = element('div','placeholder');
-      box.append(element('div','illustration'),element('h3','',item.label),outside(item));
+      box.append(element('div','illustration'),element('h3','',item.label));
+      if (item.file) box.append(element('p','','Tải xuống để mở bằng Word.'));
+      box.append(outside(item));
       viewer.append(box);
     }
   }
