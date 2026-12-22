@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 220" fill="none">
+  <defs>
+    <linearGradient id="cover" x2=".25" y2="1"><stop stop-color="#60e7ff"/><stop offset="1" stop-color="#2671e1"/></linearGradient>
+    <linearGradient id="sheet" x2=".9" y2=".6"><stop stop-color="#f4ffff"/><stop offset=".75" stop-color="#c2e5ff"/><stop offset="1" stop-color="#8bb9ed"/></linearGradient>
+    <linearGradient id="paper" x2=".95" y2=".3"><stop stop-color="#b2d3fc"/><stop offset=".32" stop-color="#edfcff"/><stop offset="1" stop-color="#e9f7ff"/></linearGradient>
+    <linearGradient id="pencil" x2="1" y2="0"><stop stop-color="#ffb240"/><stop offset=".28" stop-color="#ffe691"/><stop offset="1" stop-color="#ff8940"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#071636"/><stop offset="1" stop-color="#071636" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="186" cy="191" rx="139" ry="19" fill="url(#shadow)"/>
+  <g stroke="#87dfff" opacity=".42" stroke-dasharray="3 7" stroke-linecap="round">
+    <ellipse cx="184" cy="108" rx="162" ry="54" transform="rotate(-15 184 108)"/>
+    <circle cx="183" cy="109" r="100"/>
+  </g>
+  <path fill="#7de4ff" d="m81 27 3 10 10 3-10 3-3 10-3-10-10-3 10-3zm231 89 3 8 8 3-8 3-3 9-3-9-8-3 8-3z"/>
+  <path fill="#ffd68a" d="m51 124 2 7 7 2-7 2-2 7-2-7-7-2 7-2zm171-102 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  <g transform="rotate(-6 184 117)">
+    <path fill="#204cae" d="M77 70q63-14 107 15 45-28 107-15l7 102q-66-8-107 18h-16q-46-26-105-18z"/>
+    <path fill="url(#cover)" d="M74 65q64-14 110 15 45-29 110-15l4 101q-66-8-107 18h-16q-46-26-105-18z"/>
+    <path fill="#75acdf" d="M82 61q54-12 102 18 47-30 102-18l3 98q-61-6-105 20-48-26-105-20z"/>
+    <path fill="url(#sheet)" d="M88 49q54-9 96 23v103q-38-28-101-24z"/>
+    <path fill="url(#paper)" d="M280 49q-54-9-96 23v103q38-28 101-24z"/>
+    <path stroke="#8cb7db" stroke-width="3" stroke-linecap="round" d="M102 92q29-1 62 15m-63-3q30 0 63 16m-64-4q31 0 63 16m-63-4q18 0 38 7m65-49q29-16 62-17m-62 30q29-16 62-17m-62 30q29-16 62-17m-62 30q29-16 62-17m-62 30q15-9 30-12"/>
+    <path stroke="#428ef2" stroke-width="8" stroke-linecap="round" d="M105 70q21 0 44 10"/>
+    <path fill="#27c1cb" d="M130 154q9 2 19 6v32l-10-10-9 6z"/>
+  </g>
+  <g transform="translate(273 18) rotate(32)">
+    <rect x="-10" y="0" width="20" height="107" rx="6" fill="#fb7c83"/>
+    <path fill="url(#pencil)" d="M-10 14h20v93l-10 5-10-5z"/>
+    <path fill="#eafaff" d="M-10 12h20v9h-20z"/>
+    <path fill="#ffd9af" d="m-10 107 5-3 5 3 5-3 5 3-10 23z"/>
+    <path fill="#214979" d="M-4 121h8l-4 9z"/>
+  </g>
+</svg>

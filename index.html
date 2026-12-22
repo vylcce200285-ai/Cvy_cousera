@@ -629,6 +629,7 @@
                     <button class="filter-btn" data-filter="2">Kỳ 2</button>
                     <button class="filter-btn" data-filter="3">Kỳ 3</button>
                     <button class="filter-btn" data-filter="4">Kỳ 4</button>
+                    <button class="filter-btn" data-filter="6">Kỳ 6</button>
                 </div>
             </div>
 
@@ -789,6 +790,24 @@
                     ],
                     action: "free_redirect",
                     targetUrl: "wed201c-free.html"
+                },
+                {
+                    id: "enw_standard",
+                    semester: "6",
+                    type: "standard",
+                    icon: "fa-solid fa-pen-nib",
+                    badge: "MỚI",
+                    title: "ENW492c & ENW493c",
+                    desc: "Research Methods & Academic Writing Skills",
+                    price: "FREE",
+                    unit: "",
+                    features: [
+                        "Tài liệu và video theo từng bài",
+                        "Ôn ngữ pháp, Reading và Writing",
+                        "Lưu tiến độ trên trình duyệt"
+                    ],
+                    action: "free_redirect",
+                    targetUrl: "enw.html"
                 }
             ];
 
@@ -875,7 +894,7 @@
                             <span class="price-val" ${p.price === 'FREE' ? 'style="color: var(--accent);"' : ''}>${p.price}</span>
                             <span class="price-unit">${p.unit}</span>
                         </div>
-                        ${socialProofHtml}
+                        ${p.buyers ? socialProofHtml : ''}
                         <ul class="feature-list">${featuresHtml}</ul>
                         ${actionAreaHtml}
                     `;

@@ -1,0 +1,427 @@
+{
+  "sections": [
+    {
+      "title": "Tài liệu học tập",
+      "lessons": [
+        {
+          "id": "enw-01",
+          "title": "Bài mở đầu",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-02",
+          "title": "Bài 1 · Các thì hiện tại",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-03",
+          "title": "Bài 2 · Các thì quá khứ (Past tense)",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-04",
+          "title": "Bài 3 · Các thì tương lai",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-05",
+          "title": "Bài 4 · Câu bị động (Passive voice)",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-06",
+          "title": "Bài 5 · Động từ khuyết thiếu (Modal verbs)",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-07",
+          "title": "Bài 6 · Các loại câu so sánh",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-08",
+          "title": "Bài 7 · Mệnh đề quan hệ",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-09",
+          "title": "Bài 8 · Câu điều kiện và câu ước",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-10",
+          "title": "Bài 9 · Linking verbs",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-11",
+          "title": "Bài 10 · Sự hòa hợp giữa chủ ngữ và động từ",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-12",
+          "title": "Bài 11 · Liên từ",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-13",
+          "title": "Bài 12 · How to paraphrase in writing",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-14",
+          "title": "200+ collocations theo chủ đề trong Writing",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Ôn tập và củng cố ngữ pháp",
+      "lessons": [
+        {
+          "id": "enw-15",
+          "title": "Bài mở đầu",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-16",
+          "title": "Bài 1 · Các thì hiện tại",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-17",
+          "title": "Bài 2 · Các thì quá khứ (Past tense)",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-18",
+          "title": "Bài 3 · Các thì tương lai",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-19",
+          "title": "Bài 4 · Câu bị động (Passive voice)",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-20",
+          "title": "Bài 5 · Động từ khuyết thiếu (Modal verbs)",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-21",
+          "title": "Bài 6 · Các loại câu so sánh",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-22",
+          "title": "Bài 7 · Mệnh đề quan hệ",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-23",
+          "title": "Bài 8 · Câu điều kiện (Conditional sentences)",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-24",
+          "title": "Bài 9 · Linking verbs",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-25",
+          "title": "Bài 10 · Sự hòa hợp giữa chủ ngữ và động từ",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-26",
+          "title": "Bài 11 · Liên từ",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-27",
+          "title": "Bài 12 · Cách paraphrase trong Writing",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        }
+      ]
+    },
+    {
+      "title": "Các dạng bài thường gặp và ôn thi",
+      "lessons": [
+        {
+          "id": "enw-28",
+          "title": "Dạng 1 · Advantages and disadvantages",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-29",
+          "title": "Dạng 2 · Discussion essay",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-30",
+          "title": "Dạng 3 · Causes and solutions",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-31",
+          "title": "Dạng 4 · Double questions",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-32",
+          "title": "Dạng 5 · Agree or disagree",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-33",
+          "title": "Dạng 1 · Advantages and disadvantages",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-34",
+          "title": "Dạng 2 · Discussion essay",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-35",
+          "title": "Dạng 3 · Causes and solutions",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-36",
+          "title": "Dạng 4 · Double questions",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-37",
+          "title": "Dạng 5 · Agree or disagree",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-38",
+          "title": "Reading ENW492c",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-39",
+          "title": "Ôn thi buổi 1",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-40",
+          "title": "Ôn thi buổi 2",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-41",
+          "title": "Ôn thi buổi 3",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-42",
+          "title": "Chữa đề Reading SP26",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-43",
+          "title": "Ôn thi buổi 1 · Phần 1",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-44",
+          "title": "Ôn thi buổi 2",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-45",
+          "title": "Ôn thi buổi 3",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-46",
+          "title": "Ôn thi buổi 3 · Phần 2",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-47",
+          "title": "Chữa đề Reading ENW493c kỳ SP26",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-48",
+          "title": "Ôn Reading và Writing SU26 · Buổi 1",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-49",
+          "title": "Tổng hợp đề Writing ENW",
+          "type": "document",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-50",
+          "title": "Ôn thi buổi 2 · Tổng ôn Writing",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        },
+        {
+          "id": "enw-51",
+          "title": "Ôn thi buổi 1 · Writing ENW492c và ENW493c FA26",
+          "type": "video",
+          "youtube": "",
+          "documents": [],
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="enw/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <title>Soạn bài ENW · Source FE</title>
+  <meta name="robots" content="noindex">
+  <script type="module" src="enw/editor.js"></script>
+</head>
+<body class="editor">
+  <header><div class="wrap row"><a class="brand" href="index.html" aria-label="Source FE – Trang chủ"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path fill="#3ac7ff" d="m1 11 17-9 17 9-17 9z"/><path fill="#2a91fc" d="M1 15l17 9 17-9v6l-17 9-17-9z"/><path fill="#2364e8" d="m1 25 17 9 17-9-17 6z"/></svg>SOURCE <em>FE</em></a><a class="btn" href="enw.html">Xem khóa học<i data-icon="external"></i></a></div></header>
+  <div id="message" role="status" hidden></div>
+<p id="loading" role="status">Đang tải danh sách bài học…</p>
+<noscript>Hãy bật JavaScript để xem khóa học.</noscript>
+  <main class="wrap" hidden>
+    <div class="course-head"><div><h1>Soạn bài ENW</h1><p id="draftState" role="status"></p></div>
+      <div class="actions"><button class="btn" id="preview"><i data-icon="play"></i>Xem thử</button><button class="btn primary" id="publish">Cập nhật lên web<i data-icon="next"></i></button></div>
+    </div>
+    <div class="layout">
+      <article id="lesson">
+        <section class="panel form">
+          <div class="row"><span id="meta"></span><a class="btn subtle" href="#outline" id="jump"><i data-icon="list"></i>Danh sách</a></div>
+          <h2 id="partTitle"></h2>
+          <div class="inputs">
+            <label>Tên bài học<input id="name" maxlength="180" required></label>
+            <label>Loại bài chính<select id="type"><option value="document">Tài liệu</option><option value="video">Video</option></select></label>
+          </div>
+          <label>Link YouTube<input id="youtube" type="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
+          <div class="row"><h3>Tài liệu đính kèm</h3><button id="addDoc" class="btn subtle"><i data-icon="add"></i>Thêm tài liệu</button></div>
+          <div id="docs"></div>
+          <label>Ghi chú cho người học<textarea id="note" rows="3" placeholder="Ví dụ, đọc phần lý thuyết trước khi xem video."></textarea></label>
+          <p id="error" role="alert" hidden></p>
+          <div class="row movement"><button class="btn" id="prev"><i data-icon="back"></i>Bài trước</button><button class="btn" id="next">Bài tiếp<i data-icon="next"></i></button></div>
+        </section>
+        <p class="fine">Bản nháp chỉ nằm trên trình duyệt này. Chỉ đưa lên web những nội dung bạn được phép chia sẻ công khai.</p>
+        <button id="reset" class="btn subtle"><i data-icon="reset"></i>Bỏ bản nháp và tải lại từ web</button>
+      </article>
+    <aside id="outline" class="panel">
+      <div class="aside-head">
+        <div class="row"><h2>Nội dung khóa học</h2><span id="total"></span></div>
+        <label class="search"><i data-icon="search"></i><input id="search" aria-label="Tìm bài học" type="search" placeholder="Tìm tên hoặc số bài…" autocomplete="off"></label>
+      </div>
+      <nav id="sections" aria-label="Các phần của khóa học"></nav>
+    </aside>
+    </div>
+    <dialog>
+      <div class="row"><h2>Đăng thay đổi lên GitHub</h2><button id="close" aria-label="Đóng" class="btn subtle"><i data-icon="close"></i></button></div>
+      <p>Bạn cần quyền ghi vào kho Cvy_cousera. Các liên kết sau khi đăng sẽ hiển thị công khai.</p>
+      <ol>
+        <li>Chọn <b>Sao chép dữ liệu</b> để lấy toàn bộ danh sách bài đã sửa.</li>
+        <li>Chọn <b>Mở GitHub</b>. Trong ô sửa <b>enw/course.json</b>, nhấn <kbd>Ctrl+A</kbd> rồi <kbd>Ctrl+V</kbd> để thay nội dung.</li>
+        <li>Chọn <b>Commit changes…</b> và xác nhận trên nhánh <b>main</b>. Đợi GitHub Pages cập nhật rồi mở trang học để kiểm tra.</li>
+      </ol>
+      <div class="actions"><button id="copy" class="btn primary"><i data-icon="copy"></i>Sao chép dữ liệu</button><a class="btn" href="https://github.com/vylcce200285-ai/Cvy_cousera/edit/main/enw/course.json" target="_blank" rel="noopener">Mở GitHub<i data-icon="external"></i></a></div>
+      <textarea readonly id="export" rows="6" hidden aria-label="Dữ liệu khóa học"></textarea><p id="copyStatus" role="status"></p>
+    </dialog>
+  </main>
+</body>
+</html>
