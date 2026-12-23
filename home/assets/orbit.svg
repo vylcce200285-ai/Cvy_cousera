@@ -1,0 +1,16 @@
+<svg width="1440" height="420" viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="edge"><stop stop-color="#57beff" stop-opacity="0"/><stop offset=".18" stop-color="#a7bcff" stop-opacity=".36"/><stop offset=".42" stop-color="#94c6ff" stop-opacity=".02"/><stop offset=".57" stop-color="#62c5ff" stop-opacity="0"/><stop offset=".8" stop-color="#7cc9ff" stop-opacity=".37"/><stop offset="1" stop-color="#57beff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#bff7ff" stop-opacity=".9"/><stop offset=".24" stop-color="#3cc6ff" stop-opacity=".46"/><stop offset="1" stop-color="#0d9ef5" stop-opacity="0"/></radialGradient>
+  <g id="pt"><circle r="11" fill="url(#glow)"/><circle r="2" fill="#a1e6ff"/></g>
+</defs>
+<g fill="none" stroke="url(#edge)" stroke-width=".9">
+  <ellipse transform="rotate(-9 720 160)" cx="720" cy="160" rx="622" ry="135"/>
+  <ellipse transform="rotate(9 720 160)" cx="720" cy="160" rx="650" ry="151" opacity=".75"/>
+  <ellipse transform="rotate(-9 720 160)" cx="720" cy="160" rx="689" ry="165" opacity=".44" stroke-dasharray="3 6"/>
+</g>
+<g transform="rotate(-9 720 160)">
+  <use href="#pt" x="282" y="64" opacity=".75"/><use href="#pt" x="1219" y="240.5" opacity=".9"/>
+</g>
+<g transform="rotate(9 720 160)"><use href="#pt" x="1092" y="36.24" opacity=".54"/><use href="#pt" x="359" y="285.5" opacity=".65"/></g>
+</svg>
