@@ -48,11 +48,11 @@ const courses = [
     action:'Học miễn phí', symbol:'book', link:base+'nwc204-free.html'
   },
   {
-    title:'WED201c Standard', term:'3', icon:'html', style:'blue',
-    description:'Tài liệu HTML và CSS cơ bản cho môn Thiết kế web.',
-    price:'FREE', students:912, free:true,
-    features:['Phân tích cấu trúc HTML và CSS', 'Thiết kế web trên nhiều cỡ màn hình'],
-    action:'Nhận tài liệu', symbol:'book'
+    title:'ENW FE', term:'6', icon:'exam', style:'blue',
+    description:'Ôn trắc nghiệm tiếng Anh học thuật theo từng câu hỏi.',
+    price:'100K', practice:true,
+    features:['Luyện theo khoảng câu và lưu tiến độ', 'Thi thử EOS có đếm giờ', 'Xem đáp án và ôn lại câu sai'],
+    action:'Vào ôn thi', symbol:'lock', link:'https://enw-source-fe-vy.b-o-l-6622.chatgpt.site/enw-fe.html'
   },
   {
     title:'ENW492c & ENW493c', term:'6', icon:'pen', style:'sky', flag:'MỚI',
@@ -64,6 +64,7 @@ const courses = [
 ];
 
 const symbols = {
+  exam:'<rect x="4" y="3.5" width="16" height="18" rx="2"/><path d="M9 2h6v4H9zM8 11l1.5 1.5 3-3M14.5 11H17M8 16l1.5 1.5 3-3M14.5 16H17"/>',
   crown:'<path d="m3 6 4.7 4.5L12 4l4.3 6.5L21 6l-2.3 11H5.3z" fill="currentColor" fill-opacity=".18"/><path d="M6.5 20h11"/>',
   bolt:'<path d="M14.6 1.8 4 13.4h6.9L9.5 22.2 20 10.5h-7z" fill="currentColor"/>',
   java:'<path d="M14 1c2 3-7.5 4.7-3 8.6M18.2 4.5c-9.7 3.1-2.8 5.2-5.7 7.2M8 10.6c-9.3 2.8 1.4 4.3 8.7 2.4M7.3 15.4c-4.9 2 6.3 2.2 8.4.9M8.7 18.4c-2.2 1.7 4.8 1.9 6.1 1M18.7 11.7c4.7-1.9 3.9 3.3-1 4.6M5.5 18.4C-6.5 22.9 19 23 21 19" stroke-width="1.35"/>',
@@ -214,7 +215,7 @@ function createCourse(c, i) {
   card.setAttribute('aria-labelledby','title-'+i);
   card.dataset.pattern = ['a','b','c'][i % 3];
   const tag = c.flag ? '<span class="ribbon">'+c.flag+'</span>' : '<span class="term">Kỳ '+c.term+'</span>';
-  const meta = c.students
+  const meta = c.practice ? icon('exam')+'<span>Đã bao gồm trong khóa ENW 150K</span>' : c.students
     ? '<span class="stars">'+icon('star').repeat(5)+'</span><span><b>'+c.students+'+</b> học viên</span>'
     : icon('book')+'<span><b>51</b> bài học</span>';
   const label = icon(c.symbol || 'lock') + (c.action || 'Mở khóa học');
